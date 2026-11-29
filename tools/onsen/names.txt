@@ -1,0 +1,248 @@
+# 시도|시군구|원래 이름|화면 한글 이름(비우면 원래 이름)|로마자 이름|d=온천지구(뒤에 Hot Spring/온천을 붙임) f=시설 이름 그대로
+서울|관악구|봉일스파랜드||Bongil Spa Land|f
+서울|광진구|우리유황온천||Uri Sulfur Hot Spring|f
+서울|노원구|서울하계/서울온천사우나|서울온천사우나(하계동)|Seoul Oncheon Sauna, Hagye-dong|f
+서울|서초구|양재|양재|Yangjae|d
+서울|서초구|반포|반포|Banpo|d
+부산|서구|부산광역시 서구 암남동|암남동 온천|Amnam-dong|d
+부산|영도구|태종대온천||Taejongdae Oncheon|f
+부산|부산진구|동의과학대학교 스포츠센터||Dong-eui Institute of Technology Sports Center|f
+부산|부산진구|국제온천||Gukje Oncheon|f
+부산|동래구|동래||Dongnae|d
+부산|남구|대영온천||Daeyeong Oncheon|f
+부산|북구|화명레포츠||Hwamyeong Leports|f
+부산|해운대구|해운대||Haeundae|d
+부산|해운대구|베스타온천||Vesta Oncheon|f
+부산|해운대구|부산센텀|센텀(스파랜드 센텀시티)|Centum (Spa Land Centum City)|f
+부산|해운대구|두산위브포세이돈||Doosan We've Poseidon|f
+부산|해운대구|에메랄드|에메랄드(재송동)|Emerald, Jaesong-dong|f
+부산|해운대구|베네시티||Benecity|f
+부산|사하구|승학온천||Seunghak Oncheon|f
+부산|사하구|다대온천||Dadae Oncheon|f
+부산|금정구|금정산 부곡온천||Geumjeongsan Bugok Oncheon|f
+부산|금정구|승산 스포렉스||Seungsan Sporex|f
+부산|연제구|목림|목림온천|Mongnim Oncheon|f
+부산|연제구|대영|대영(연산동)|Daeyeong, Yeonsan-dong|f
+부산|강서구|강서해수온천||Gangseo Haesu Oncheon|f
+부산|강서구|금샘온천||Geumsaem Oncheon|f
+부산|강서구|신호해수온천||Sinho Haesu Oncheon|f
+부산|수영구|신금련산온천||Sin-Geumnyeonsan Oncheon|f
+부산|수영구|광안온천/호텔아쿠아펠리스|호텔 아쿠아펠리스(광안온천)|Hotel Aqua Palace (Gwangan Oncheon)|f
+부산|수영구|광안해수월드||Gwangan Haesu World|f
+부산|사상구|에메랄드 사상해수온천||Emerald Sasang Haesu Oncheon|f
+부산|사상구|냉정온천||Naengjeong Oncheon|f
+부산|사상구|스파캐슬온천||Spa Castle Oncheon|f
+부산|사상구|새미랑 24시 온천||Saemirang 24-hour Oncheon|f
+부산|사상구|담덕엄궁온천||Damdeok Eomgung Oncheon|f
+부산|사상구|신모라목욕탕||Sinmora Bathhouse|f
+부산|기장군|베이사이드 GC||Bayside Golf Club|f
+부산|기장군|정관온천(화승스파)||Jeonggwan Oncheon (Hwaseung Spa)|f
+부산|기장군|라이프온천||Life Oncheon|f
+부산|기장군|아난티코브|아난티 코브|Ananti Cove|f
+부산|기장군|동부산관광호텔||Dongbusan Tourist Hotel|f
+부산|기장군|일광온천||Ilgwang Oncheon|f
+부산|기장군|하이리페리움||Hairiperium|f
+부산|기장군|빌라쥬드 아난티||Villa de Ananti|f
+대구|동구|팔공산온천관광호텔||Palgongsan Oncheon Tourist Hotel|f
+대구|동구|각산온천||Gaksan Oncheon|f
+대구|동구|팔공산 심천랜드온천||Palgongsan Simcheon Land Oncheon|f
+대구|동구|혁신온천||Hyeoksin Oncheon|f
+대구|남구|대덕온천/홈스파월드|대덕온천(홈스파월드)|Daedeok Oncheon (Home Spa World)|f
+대구|북구|서변온천||Seobyeon Oncheon|f
+대구|수성구|호텔수성||Hotel Susung|f
+대구|수성구|호텔인터불고||Hotel Interburgo|f
+대구|달서구|수목원 생활온천||Sumogwon Saenghwal Oncheon|f
+대구|달서구|미성온천||Miseong Oncheon|f
+대구|달서구|온천 엘리바덴||Oncheon Elibaden|f
+대구|달성군|스파밸리||Spa Valley|f
+대구|달성군|화원식염온천||Hwawon Sigyeom Oncheon|f
+대구|군위군|백송온천관광호텔||Baeksong Oncheon Tourist Hotel|f
+인천|강화군|해명온천||Haemyeong Oncheon|f
+인천|강화군|용궁온천||Yonggung Oncheon|f
+인천|강화군|석모에코종합온천단지|석모에코 온천단지(석모도)|Seokmo Eco Oncheon Complex (Seokmodo)|f
+인천|강화군|염암온천||Yeomam Oncheon|f
+인천|연수구|송도온천||Songdo Oncheon|f
+광주|동구|무등산온천지구|무등산온천|Mudeungsan|d
+광주|남구|봉선온천||Bongseon Oncheon|f
+대전|유성구|유성온천구역(덕명)|유성온천(덕명동)|Yuseong Oncheon, Deokmyeong-dong|f
+대전|유성구|유성온천지구|유성온천|Yuseong|d
+울산|남구|신정|신정(울산 남구)|Sinjeong|d
+울산|중구|태화||Taehwa|d
+울산|중구|울산 서동|서동(울산 중구)|Seodong|d
+울산|북구|강동||Gangdong|d
+울산|북구|호계||Hogye|d
+울산|울주군|울산|울산온천(온양읍)|Ulsan Oncheon, Onyang-eup|f
+울산|울주군|등억||Deungeok|d
+울산|울주군|서생 진하|진하(서생면)|Jinha|d
+울산|울주군|범서 중리|중리(범서읍)|Jungni, Beomseo|d
+울산|울주군|범서 구영|구영(범서읍)|Guyeong, Beomseo|d
+세종|세종|금강사우나||Geumgang Sauna|f
+세종|세종|세종스파||Sejong Spa|f
+세종|세종|코트야드 바이 메리어트 세종||Courtyard by Marriott Sejong|f
+경기|가평군|연인산 온천||Yeoninsan Oncheon|f
+경기|고양시|북한산 온천 비젠|북한산온천 비젠|Bukhansan Oncheon Bizen|f
+경기|김포시|김포약암온천지구|약암온천(김포)|Yagam, Gimpo|d
+경기|동두천시|생연동|생연동(동두천)|Saengyeon-dong, Dongducheon|d
+경기|동두천시|탑동동|탑동동(동두천)|Tapdong-dong, Dongducheon|d
+경기|부천시|웅진플레이도시||Woongjin Playdoci|f
+경기|수원시|수원 온수골 온천||Suwon Onsugol Oncheon|f
+경기|수원시|북수원스파플렉스|북수원온천(스파플렉스)|Buk-Suwon Oncheon (Spa Plex)|f
+경기|안산시|대부도온천(온천발견신고)|대부도온천|Daebudo|d
+경기|양평군|양평수입온천||Yangpyeong Suip Oncheon|f
+경기|용인시|신봉|신봉동(용인)|Sinbong-dong, Yongin|d
+경기|용인시|청덕(온천발견신고)|청덕동(용인)|Cheongdeok-dong, Yongin|d
+경기|이천시|신갈(테르메덴)|테르메덴|Termeden|f
+경기|이천시|어농온천||Eonong Oncheon|f
+경기|파주시|신촌|신촌동(파주)|Sinchon-dong, Paju|d
+경기|평택시|평택 후사리|후사리(평택)|Husa-ri, Pyeongtaek|d
+경기|포천시|산정온천|산정호수 온천|Sanjeong Oncheon|f
+경기|포천시|기산온천||Gisan Oncheon|f
+경기|화성시|사강온천||Sagang Oncheon|f
+강원|춘천시|신북산천|신북 산천(춘천)|Sinbuk Sancheon, Chuncheon|f
+강원|원주시|원주 단구|단구동(원주)|Dangu-dong, Wonju|d
+강원|원주시|월송온천|월송온천(오크밸리)|Wolsong Oncheon (Oak Valley)|f
+강원|강릉시|구라미온천||Gurami Oncheon|f
+강원|강릉시|노암온천||Noam Oncheon|f
+강원|강릉시|금진·심곡온천||Geumjin–Simgok Oncheon|f
+강원|강릉시|교동온천||Gyodong Oncheon|f
+강원|강릉시|옥계썬온천||Okgye Sun Oncheon|f
+강원|동해시|망상온천(동해보양온천)|동해보양온천(망상)|Donghae Health Spa (Mangsang)|f
+강원|속초시|척산온천||Cheoksan|d
+강원|속초시|설악한화프라자온천|설악워터피아(한화리조트)|Seorak Waterpia (Hanwha Resort)|f
+강원|속초시|설악힐링온천||Seorak Healing Oncheon|f
+강원|속초시|속초설악파인온천||Sokcho Seorak Pine Oncheon|f
+강원|속초시|LH 속초연수원||LH Sokcho Training Center|f
+강원|속초시|설악약수|설악약수온천|Seorak Yaksu Oncheon|f
+강원|속초시|속초청초호생활형숙박시설|청초호 생활형숙박시설(속초)|Cheongchoho Residence, Sokcho|f
+강원|삼척시|삼척 가곡|가곡온천(삼척)|Gagok, Samcheok|d
+강원|홍천군|홍천온천||Hongcheon|d
+강원|횡성군|횡성온천||Hoengseong|d
+강원|횡성군|동원썬밸리||Dongwon Sun Valley|f
+강원|철원군|한탄리버스파||Hantan River Spa|f
+강원|인제군|필례온천||Pilrye|d
+강원|고성군|원암온천|원암온천(소노펠리체 델피노)|Wonam Oncheon (Sono Felice Delpino)|f
+강원|고성군|파인리즈||Pine Ridge|f
+강원|양양군|오색온천||Osaek|d
+강원|양양군|스파트리빌온천||Spa Treville Oncheon|f
+강원|양양군|설해온천|설해온천(설해원)|Seolhae Oncheon (Seolhaewon)|f
+충북|청주시|오창로하스파||Ochang LOHAS Spa|f
+충북|청주시|청주온천 스파피아||Cheongju Oncheon Spapia|f
+충북|청주시|두진온천사우나||Dujin Oncheon Sauna|f
+충북|청주시|실크리버 클럽||Silk River Club|f
+충북|청주시|충북온천||Chungbuk Oncheon|f
+충북|충주시|수안보||Suanbo|d
+충북|충주시|능암|능암탄산온천|Neungam Carbonated|d
+충북|충주시|중원|중원온천(앙성)|Jungwon, Angseong|d
+충북|충주시|문강|문강유황온천|Mungang Sulfur|d
+충북|충주시|연수|연수동(충주)|Yeonsu-dong, Chungju|d
+충남|천안시|천안종합휴양관광지|천안종합휴양관광지(태조산)|Cheonan Resort Park|f
+충남|공주시|동학사|동학사 온천|Donghaksa|d
+충남|공주시|금강|금강온천(공주)|Geumgang, Gongju|d
+충남|아산시|온양||Onyang|d
+충남|아산시|도고||Dogo|d
+충남|아산시|아산|아산온천(아산스파비스)|Asan Oncheon (Asan Spavis)|f
+충남|아산시|충무|충무(모종동)|Chungmu, Mojong-dong|d
+충남|아산시|탕정|탕정(아산)|Tangjeong|d
+충남|홍성군|홍성|홍성(내포)|Hongseong|d
+충남|예산군|덕산||Deoksan|d
+전북|군산시|힐스톤|힐스톤(군산)|Hillstone, Gunsan|f
+전북|김제시|김제온천||Gimje|d
+전북|완주군|보엠스파앤리조트|보엠 스파앤리조트|Boem Spa & Resort|f
+전북|장수군|나봄온천||Nabom Oncheon|f
+전북|순창군|강천힐링스파||Gangcheon Healing Spa|f
+전북|고창군|석정온천||Seokjeong|d
+전남|순천시|낙안|낙안온천|Nagan|d
+전남|담양군|원율|담양온천(원율)|Damyang (Wonyul)|d
+전남|구례군|지리산온천||Jirisan|d
+전남|화순군|도곡온천지구|도곡온천|Dogok|d
+전남|화순군|화순온천지구|화순온천|Hwasun|d
+전남|영암군|월출산온천||Wolchulsan|d
+전남|영광군|석구미||Seokgumi|d
+경남|창원시|마금산||Mageumsan|d
+경남|창원시|소답|소답동(창원)|Sodap-dong, Changwon|d
+경남|창원시|상남|상남동(창원)|Sangnam-dong, Changwon|d
+경남|창원시|동산웰빙|동산웰빙온천|Dongsan Wellbeing Oncheon|f
+경남|창원시|진북황실|진북황실온천|Jinbuk Hwangsil Oncheon|f
+경남|창원시|유산|유산온천(구산면)|Yusan, Gusan-myeon|d
+경남|창원시|녹산|녹산(진해)|Noksan, Jinhae|d
+경남|창원시|오렌지|오렌지온천(진해)|Orange Oncheon, Jinhae|f
+경남|진주시|진주윙스온천||Jinju Wings Oncheon|f
+경남|진주시|진주남강워터피아||Jinju Namgang Waterpia|f
+경남|김해시|남강스파앤피트니스||Namgang Spa & Fitness|f
+경남|김해시|한양더파크||Hanyang The Park|f
+경남|김해시|김해롯데워터파크||Gimhae Lotte Water Park|f
+경남|밀양시|밀양온천관광호텔||Miryang Oncheon Tourist Hotel|f
+경남|거제시|거제도해수보양온천|거제도해수온천|Geojedo Haesu|d
+경남|거제시|계룡산온천|계룡산온천(거제)|Gyeryongsan Oncheon, Geoje|f
+경남|거제시|리베라호텔온천||Riviera Hotel Oncheon|f
+경남|양산시|통도해운온천||Tongdo Haeun Oncheon|f
+경남|양산시|천성산온천레포츠||Cheonseongsan Oncheon Leports|f
+경남|양산시|에덴밸리리조트온천||Eden Valley Resort Oncheon|f
+경남|양산시|힐링스포렉스온천||Healing Sporex Oncheon|f
+경남|창녕군|부곡||Bugok|d
+경남|창녕군|초곡|초곡온천(창녕)|Chogok|d
+경남|고성군|옥수온천||Oksu Oncheon|f
+경남|거창군|가조||Gajo|d
+제주|제주시|연동지구|연동 온천(제주시)|Yeon-dong, Jeju City|d
+제주|제주시|선흘지구|선흘 온천|Seonheul|d
+제주|서귀포시|사계지구(산방산탄산온천)|산방산탄산온천|Sanbangsan Carbonated|d
+제주|서귀포시|상천지구|상천 온천(안덕)|Sangcheon|d
+제주|서귀포시|호근지구|호근(오레브 핫스프링 앤 스파)|Hogeun (Oreb Hot Spring & Spa)|f
+제주|서귀포시|나인브릿지골프클럽|나인브릿지 골프클럽|The Nine Bridges Golf Club|f
+경북|포항시|양학||Yanghak|d
+경북|포항시|신광||Singwang|d
+경북|포항시|영일만||Yeongilman|d
+경북|포항시|용흥||Yongheung|d
+경북|포항시|연산|연산(송라면)|Yeonsan, Songna|d
+경북|포항시|성곡|성곡(흥해)|Seonggok, Heunghae|d
+경북|포항시|병포|병포(구룡포)|Byeongpo, Guryongpo|d
+경북|포항시|이동스포렉스||Idong Sporex|f
+경북|포항시|문덕|문덕(오천)|Mundeok, Ocheon|d
+경북|포항시|건강랜드|포항 건강랜드|Pohang Health Land|f
+경북|포항시|인덕|인덕(포항)|Indeok|d
+경북|포항시|복금건강(바덴바덴)|바덴바덴(복금건강)|Baden-Baden (Bokgeum Geongang)|f
+경북|포항시|양덕광천수(죽천온천)|양덕 광천수(죽천온천)|Yangdeok Gwangcheonsu (Jukcheon Oncheon)|f
+경북|포항시|원동온천||Wondong Oncheon|f
+경북|포항시|우현광천수||Uhyeon Gwangcheonsu|f
+경북|경주시|보문||Bomun|d
+경북|경주시|경주|경주온천(영불로)|Gyeongju Oncheon, Yeongbul-ro|f
+경북|경주시|양북(문무대왕온천)|문무대왕온천(양북)|Munmu Daewang Oncheon|f
+경북|경주시|효동(청학씨앤디)|효동온천(양남)|Hyodong, Yangnam|d
+경북|경주시|양남(양남해수온천랜드)|양남해수온천랜드|Yangnam Haesu Oncheon Land|f
+경북|경주시|감포(에스지빌라앤호텔)|감포 온천(에스지빌라앤호텔)|Gampo (SG Villa & Hotel)|f
+경북|경주시|입실(입실온천)|입실온천|Ipsil|d
+경북|김천시|김천온천니아||Gimcheon Oncheon Nia|f
+경북|안동시|안동(학가산온천)|학가산온천(안동)|Hakgasan Oncheon, Andong|f
+경북|안동시|운흥|운흥(안동)|Unheung, Andong|d
+경북|안동시|남광|남광(안동)|Namgwang, Andong|d
+경북|안동시|성곡|성곡(안동)|Seonggok, Andong|d
+경북|구미시|금오산|금오산온천(구미)|Geumosan|d
+경북|구미시|봉곡|봉곡동(구미)|Bonggok-dong, Gumi|d
+경북|구미시|발리스파||Bali Spa|f
+경북|영주시|풍기|풍기온천|Punggi|d
+경북|영주시|영주온천랜드||Yeongju Oncheon Land|f
+경북|영천시|사일온천||Sail Oncheon|f
+경북|영천시|광천온천||Gwangcheon Oncheon|f
+경북|문경시|문경온천||Mungyeong|d
+경북|문경시|문경 STX|문경STX 리조트 온천|Mungyeong STX Resort|f
+경북|경산시|경산|경산온천(남산면)|Gyeongsan, Namsan-myeon|d
+경북|경산시|옥산(시월온천)|시월온천(옥산)|Siwol Oncheon|f
+경북|경산시|백천(백자산)|백자산온천(백천동)|Baekjasan Oncheon|f
+경북|의성군|탑산약수|탑산약수온천|Tapsan Yaksu Oncheon|f
+경북|청송군|솔기온천||Solgi Oncheon|f
+경북|청송군|솔샘온천|솔샘온천(소노벨 청송)|Solsaem Oncheon (Sono Belle Cheongsong)|f
+경북|영덕군|부경온천||Bugyeong Oncheon|f
+경북|영덕군|칠보산온천||Chilbosan Oncheon|f
+경북|영덕군|메르센트||Mercent|f
+경북|청도군|청도용암온천||Cheongdo Yongam Oncheon|f
+경북|청도군|청도굿스파키즈풀빌라||Cheongdo Good Spa Kids Pool Villa|f
+경북|성주군|성주|성주온천|Seongju|d
+경북|칠곡군|도개|도개(석적)|Dogae, Seokjeok|d
+경북|칠곡군|북삼|북삼(칠곡)|Buksam, Chilgok|d
+경북|칠곡군|기성|기성(동명면)|Giseong, Dongmyeong|d
+경북|예천군|예천|예천온천|Yecheon|d
+경북|예천군|금빛물조은온천||Geumbit Mul Joeun Oncheon|f
+경북|울진군|백암온천||Baegam|d
+경북|울진군|덕구온천||Deokgu|d
+경북|울진군|죽변온천||Jukbyeon|d
+경북|울진군|후포|후포온천|Hupo|d
