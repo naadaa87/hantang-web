@@ -1,0 +1,232 @@
+@part 4 | Hot spring trips | By train and bus, from one day to two | hill-spa-dalmaji
+
+@chapter transit | Getting there at a glance | Chapter 9
+
+It is easy to assume you need a car for hot springs, but most of Korea's famous springs can be reached by train or bus. Here they are by starting point. Timetables are for the second half of 2026, so check the Korail app or bus booking apps again before you leave.
+
+@fig transit
+
+@table | How to get to each hot spring
+Hot spring | From | Transport | Time
+Onyang | Yongsan Station, Seoul | ITX or Mugunghwa train, Subway Line 1 | About 1 hr 30 min
+Suanbo | Pangyo Station | KTX-Eum (4 a day) | About 1 hr 20 min
+Deoksan | Seoul | Express bus, get off at "Deoksan Spa" | About 2 hrs
+Yuseong | Daejeon Station | Daejeon Metro Line 1 | About 20 min
+Dongnae, Haeundae | Central Busan | Busan Metro Lines 1 and 2 | A short ride
+Bugok | Daegu Seobu Bus Terminal | Intercity bus | About 1 hr
+Sokcho (Cheoksan, Seorak) | Seoul | Express bus | About 2 hrs 30 min
+Uljin (Deokgu, Baegam) | Bujeon Station (Busan), Gangneung | Donghae Line train + rural bus | Half a day
+@end
+
+@chapter courses | Suggested trips | Chapter 10
+
+One hot spring is lovely on its own, but combine it with historic sites, markets, mountains or the sea and the trip becomes much richer. Here are six trips we recommend.
+
+@route Day trip from Seoul: Onyang, the kings' hot spring
+09:00 | Take the ITX from Yongsan Station to Onyangoncheon Station.
+10:30 | Warm up at the foot bath in the station square.
+11:00 | See the Sinjeong stele and Yeonggoedae at the Onyang Tourist Hotel.
+12:30 | Lunch at Onyang Oncheon Market.
+14:00 | A long, slow soak at a hot spring bathhouse near the station.
+16:30 | If you have time, take a bus to Hyeonchungsa.
+18:30 | Back to Seoul.
+@end
+
+@route Two days: Suanbo and Mungyeong Saejae
+Day 1 AM | KTX-Eum from Pangyo Station to Suanbooncheon Station.
+Day 1 PM | Stroll through Multang Park and the foot-bath path, then check in at a hot spring hotel.
+Day 1 eve | Pheasant for dinner, and one more soak at night.
+Day 2 AM | Morning soak, then bus or taxi to Mungyeong Saejae.
+Day 2 PM | Walk the old road the scholars took, and return by train from Mungyeong Station.
+@end
+
+@route A day in Busan: two city hot springs
+09:30 | Get off at Oncheonjang Station (Line 1) and stop at the Dongnae open-air foot bath.
+10:00 | Ride the Geumgang Park cable car for views over Geumjeongsan.
+12:00 | Dongnae pajeon for lunch.
+13:30 | Soak at Heosimcheong or another Dongnae bathhouse.
+16:00 | Take Line 2 to Haeundae and walk along the beach.
+17:30 | Finish with a sunset soak at a Haeundae bathhouse or Club D Oasis.
+@end
+
+@route Half a day in Daejeon: Yuseong
+13:00 | Daejeon Metro Line 1 from Daejeon Station to Yuseong Spa Station.
+13:30 | Dip your feet in the free open-air foot bath in Yuseong Hot Spring Park.
+14:30 | Soak at a hot spring hotel or bathhouse.
+17:00 | In May, walk under the blossoming fringe trees and enjoy the festival.
+@end
+
+@route Two days: the Donghae Line to Uljin
+Day 1 AM | Board a Donghae Line train at Bujeon Station in Busan or at Gangneung.
+Day 1 PM | Bus or taxi from Heungbu Station to Deokgu, then walk the valley trail to the source.
+Day 1 eve | Soak in naturally flowing water and have Uljin snow crab for dinner.
+Day 2 AM | Move towards Pyeonghae Station for a morning soak at Baegam.
+Day 2 PM | Ride the train home along the East Sea.
+@end
+
+@route A day on Jeju: volcanic fizz
+10:00 | Explore Sanbangsan and the Yongmeori Coast in the southwest of the island.
+12:30 | Black pork for lunch.
+14:00 | Relax in the Sanbangsan Carbonated Hot Spring outdoor pool facing the mountain.
+17:00 | Head to Seogwipo for dinner and end the day.
+@end
+
+@chapter seasons | A hot spring calendar | Chapter 11
+
+You can enjoy hot springs all year round, but each season suits different places.
+
+@fig calendar
+
+**Winter (December–February)** is high season. Soaking outdoors while looking at snowy mountains or a cold sea is a pleasure only winter can give. Weekends and holidays are crowded, so aim for weekdays.
+
+**Spring (March–May)** brings festivals to the spa towns. The Suanbo Hot Spring Festival and the Bugok Hot Spring Festival are usually held in spring, and the Yuseong Hot Spring Culture Festival in May, when Yuseong's white fringe trees are also at their best.
+
+**Summer (June–August)** is the time for hot spring water parks in swimsuits. The Baegam Hot Spring Festival in Uljin also takes place in summer. We recommend evenings rather than the heat of midday.
+
+**Autumn (September–November)** is perfect for combining autumn-leaf hikes with a soak. Mountain springs such as Osaek on Seoraksan, Deokgu and Baegam in Uljin, and Suanbo with Mungyeong Saejae are at their best.
+
+Festival dates change every year, so check the local government websites.
+
+@part 5 | With HANTANG | The easiest way into Korean bath culture | yangnam-haesu-oncheon
+
+@chapter hantang | About HANTANG | Chapter 12
+
+HANTANG is a guide that explains, in your own language, what you need to know the first time you use a Korean bathhouse, jjimjilbang, sauna or hot spring. The name 韓湯 (hantang) simply means "the Korean bath".
+
+## Why we made HANTANG
+
+Korean bathhouses are fascinating, and a little daunting, for visitors. Can I really go in naked? Will they turn me away because of my tattoos? What do I say at the counter? How much does it cost? Many travellers turn back at the door. HANTANG exists to remove that hesitation.
+
+@fig platform
+
+## What you can do on HANTANG
+
+**5,640 bathhouses and jjimjilbangs.** Every business listed as open in the Ministry of the Interior and Safety's licensing data, by region, with map links and a Korean address card to show taxi drivers.
+
+**Hot Spring Atlas.** All 438 sites from the government report behind this book, filterable by temperature, water type, pH and visitors.
+
+**Eight languages.** First visits, etiquette, tattoo rules, body scrubs and overnight stays, explained in English, Japanese, Traditional and Simplified Chinese, Vietnamese, Thai, Russian and Korean.
+
+**Show-This cards.** Just show your screen at the counter and it says "I'd like a body scrub" or "One more towel, please" for you.
+
+**Community.** Travellers ask and answer questions about bathhouses and hot springs. Write in any language.
+
+**HANTANG Online.** A browser game set in a pixel-art bathhouse, where you learn Korean bath culture by playing.
+
+**Free listings.** Owners of bathhouses, jjimjilbangs and hot springs can list their business for free.
+
+## Our principles
+
+- Every piece of information shows its source and the date we checked it.
+- We start from published sources, and mark separately the places we have visited ourselves, thermometer in hand.
+- Listings appear in random order. Nobody can pay to be placed at the top.
+- Every listing states its tattoo rule.
+
+@qrs
+https://hantang.kr/ | HANTANG home | Find a bathhouse or jjimjilbang
+https://hantang.kr/baths/hot-spring-atlas/ | Hot Spring Atlas | 438 sites: water and visitors
+https://hantang.kr/baths/hot-springs/ | Hot spring map | Spa towns and foot baths
+https://hantang.kr/guide/hot-spring-water/ | Reading the water | Signs, labels and pH
+https://hantang.kr/guide/hot-spring-trips/ | Hot springs by train | Routes by starting point
+https://hantang.kr/guide/first-visit/ | First visit | The whole visit, step by step
+https://hantang.kr/guide/phrases/ | Korean phrases | What to say at the counter
+https://hantang.kr/board/ | Community | Ask and answer
+https://hantang.kr/play/ | HANTANG Online | The bathhouse game
+@end
+
+## Tell us about your hot spring
+
+If you visit a hot spring in this book, leave a short note in the HANTANG community. How was the water? How was the journey? What did you enjoy, and what was hard? Your story becomes a guide for the next traveller.
+
+@appendix phrases | Korean for the hot spring | Appendix A
+
+Phrases you can use right away at the counter or in the bath.
+
+@table | At the counter and in the bath
+Korean | Say it | Meaning
+어른 한 명이요. | eoreun han myeong-iyo | One adult, please.
+수건 하나 더 주세요. | sugeon hana deo juseyo | One more towel, please.
+세신 받고 싶어요. | sesin batgo sipeoyo | I'd like a body scrub.
+가족탕 있어요? | gajoktang isseoyo? | Do you have a family bath?
+수영복 입어야 해요? | suyeongbok ibeoya haeyo? | Do I need a swimsuit?
+문신 있어도 괜찮아요? | munsin isseodo gwaenchanayo? | Is it OK if I have tattoos?
+몇 시까지 해요? | myeot sikkaji haeyo? | What time do you close?
+족욕장이 어디예요? | jogyokjang-i eodiyeyo? | Where is the foot bath?
+시원하다! | siwonhada! | "Ahh, that feels good!" (said in hot water)
+@end
+
+@appendix glossary | Hot spring glossary | Appendix B
+
+@table | Words worth knowing
+Word | Meaning
+Oncheon (온천, 溫泉) | Hot spring: water from underground at 25°C or above that meets the legal standards
+Wonsu (원수) | Source water, straight from the well
+Oncheon-gong (온천공) | A well bored to bring hot spring water up
+Wontang (원탕) | The original source, or a bath fed directly with source water
+Daeyokjang (대욕장) | The large communal bath of a hotel or resort
+Nocheontang (노천탕) | Open-air bath
+Gajoktang (가족탕), doktang (독탕) | Private family bath rented by the hour
+Jogyokjang (족욕장) | Foot bath; many are free
+Ontang, yeoltang, naengtang | Warm, hot and cold pools
+Seshin (세신) | Body scrub, a paid service by a scrub attendant
+Jjimjilbang (찜질방) | Mixed, clothed rest area with heated rooms; often attached to hot springs
+National health hot spring | A hot spring facility designated by the government for its water, equipment and setting
+Hot Spring City | An area designated by the government to grow around its hot springs
+Onhaeng, ongung | A Joseon king's trip to a hot spring; a palace built at a hot spring
+@end
+
+@appendix top20 | The 20 busiest hot springs in 2025 | Appendix C
+
+@table | Ministry of the Interior and Safety, 2026 National Hot Spring Status
+Rank | District | Location | Source | Visits
+1 | Onyang | Asan, S. Chungcheong | 54.5°C | 3.52M
+2 | Bugok | Changnyeong, S. Gyeongsang | 78°C | 3.01M
+3 | Seokjeong | Gochang, N. Jeolla | 25.4°C | 2.73M
+4 | Dongnae | Busan | 70.3°C | 1.96M
+5 | Deoksan | Yesan, S. Chungcheong | 51.4°C | 1.94M
+6 | Bomun | Gyeongju, N. Gyeongsang | 35.2°C | 1.84M
+7 | Yuseong | Daejeon | 56°C | 1.60M
+8 | Wondong | Pohang, N. Gyeongsang | 41.7°C | 1.58M
+9 | Suanbo | Chungju, N. Chungcheong | 53°C | 1.48M
+10 | Haeundae | Busan | 60°C | 1.29M
+11 | Baden-Baden (Bokgeum) | Pohang, N. Gyeongsang | 40.3°C | 1.28M
+12 | Asan | Asan, S. Chungcheong | 27.7°C | 1.28M
+13 | Dogo | Asan, S. Chungcheong | 28.8°C | 1.25M
+14 | Baegam | Uljin, N. Gyeongsang | 45.9°C | 0.94M
+15 | Bayside | Gijang, Busan | 26.8°C | 0.74M
+16 | Mageumsan | Changwon, S. Gyeongsang | 62.4°C | 0.73M
+17 | Deokgu | Uljin, N. Gyeongsang | 42.3°C | 0.67M
+18 | Chungmu | Asan, S. Chungcheong | 33.3°C | 0.61M
+19 | Daedeok | Daegu | 25.8°C | 0.56M
+20 | Centum | Busan | 28°C | 0.55M
+@end
+
+Rankings are by district. Several facilities may share the water of one district, and one facility may use several wells.
+
+@appendix sources | Sources and references | Appendix D
+
+- Ministry of the Interior and Safety, 2026 National Hot Spring Status (as of 31 Dec 2025), July 2026. Published on the Korea Hot Spring Association website.
+- Hot Springs Act and its Enforcement Decree.
+- Annals of the Joseon Dynasty (National Institute of Korean History); Academy of Korean Studies, Joseon Annals Dictionary, entries "Onyang haenggung" and "Onhaeng".
+- Encyclopedia of Korean Culture, entries "Yuseong Oncheon", "Suanbo Oncheon", "Baegam Oncheon", "Haeundae Oncheon".
+- National Archives of Korea, "Away with fatigue: hot springs".
+- Korea Policy Briefing, "Dongnae, Korea's fourth Hot Spring City", October 2026.
+- Busan Metropolitan City, press release on Dongnae's Hot Spring City designation, October 2026.
+- Korea Hot Spring Association, "Six hot springs for winter" (January 2026) and "Ten hot springs for summer" (July 2025).
+- Daejeon Museum of History, special exhibition "The Golden Age of Yuseong Hot Spring", 2024–2025.
+- Korea Tourism Organization, VisitKorea entries on the Dongnae Onjeong Gaegeonbi, Deoksan Hot Spring District and Deokgu Valley.
+- Korail timetables (second half of 2026) and local government websites.
+
+Figures and transport information were last checked in November 2026. If you notice anything that has changed, please tell us and we will fix it in the next edition: hello@hantang.kr
+
+@colophon
+Korea Hot Spring Guidebook
+From 1,700 years of stories to hot spring trips by train
+
+First edition, December 2026
+Published by HANTANG 한탕
+Website hantang.kr
+Contact hello@hantang.kr
+
+Illustrations by HANTANG. Statistics from the Ministry of the Interior and Safety, 2026 National Hot Spring Status.
+This book is free. Please share it freely, together with the HANTANG website address.

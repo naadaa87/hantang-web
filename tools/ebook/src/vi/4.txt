@@ -1,0 +1,232 @@
+@part 4 | Hành trình suối nước nóng | Bằng tàu và xe buýt, từ một đến hai ngày | hill-spa-dalmaji
+
+@chapter transit | Giao thông trong một trang | Chương 9
+
+Nhiều người nghĩ phải có ô tô mới đi suối nước nóng được, nhưng phần lớn suối nổi tiếng của Hàn Quốc đều đi được bằng tàu hoặc xe buýt. Dưới đây sắp xếp theo điểm xuất phát. Lịch chạy tính theo nửa cuối năm 2026, hãy kiểm tra lại trên ứng dụng Korail hoặc ứng dụng đặt vé xe buýt trước khi đi.
+
+@fig transit
+
+@table | Cách đến từng suối nước nóng
+Suối nước nóng | Xuất phát | Phương tiện | Thời gian
+Onyang | Ga Yongsan, Seoul | Tàu ITX, Mugunghwa, tàu điện ngầm tuyến 1 | Khoảng 1 giờ 30 phút
+Suanbo | Ga Pangyo | KTX-Eum (4 chuyến/ngày) | Khoảng 1 giờ 20 phút
+Deoksan | Seoul | Xe buýt cao tốc, xuống ở "Deoksan Spa" | Khoảng 2 giờ
+Yuseong | Ga Daejeon | Tàu điện ngầm Daejeon tuyến 1 | Khoảng 20 phút
+Dongnae, Haeundae | Trung tâm Busan | Tàu điện ngầm Busan tuyến 1, 2 | Rất gần
+Bugok | Bến xe Seobu, Daegu | Xe buýt liên tỉnh | Khoảng 1 giờ
+Sokcho (Cheoksan, Seorak) | Seoul | Xe buýt cao tốc | Khoảng 2 giờ 30 phút
+Uljin (Deokgu, Baegam) | Ga Bujeon (Busan), Gangneung | Tàu tuyến Donghae + xe buýt nông thôn | Nửa ngày
+@end
+
+@chapter courses | Lịch trình gợi ý | Chương 10
+
+Chỉ một suối nước nóng thôi cũng đã tuyệt, nhưng kết hợp với di tích, chợ, núi hay biển xung quanh thì chuyến đi sẽ phong phú hơn nhiều. Đây là sáu lịch trình HANTANG gợi ý.
+
+@route Đi trong ngày từ Seoul: Onyang, suối của vua
+09:00 | Từ ga Yongsan đi ITX đến ga Onyangoncheon.
+10:30 | Ngâm chân thư giãn ở quảng trường trước ga.
+11:00 | Tham quan bia Sinjeong và Yeonggoedae ở Onyang Tourist Hotel.
+12:30 | Ăn trưa ở chợ Onyang Oncheon.
+14:00 | Ngâm mình thong thả ở một nhà tắm suối nóng gần ga.
+16:30 | Nếu còn thời gian, đi xe buýt đến Hyeonchungsa.
+18:30 | Trở về Seoul.
+@end
+
+@route 2 ngày 1 đêm: Suanbo và đèo Mungyeong Saejae
+Ngày 1 sáng | Từ ga Pangyo đi KTX-Eum đến ga Suanbooncheon.
+Ngày 1 chiều | Dạo công viên Multang và đường ngâm chân, nhận phòng khách sạn suối nóng.
+Ngày 1 tối | Ăn tối món gà lôi, buổi tối ngâm suối thêm lần nữa.
+Ngày 2 sáng | Tắm suối buổi sáng rồi đi xe buýt hoặc taxi đến Mungyeong Saejae.
+Ngày 2 chiều | Đi bộ trên con đường xưa của sĩ tử, về bằng tàu từ ga Mungyeong.
+@end
+
+@route Một ngày ở Busan: hai suối nóng giữa thành phố
+09:30 | Xuống ga Oncheonjang (tuyến 1), ghé bể ngâm chân ngoài trời Dongnae.
+10:00 | Đi cáp treo công viên Geumgang ngắm núi Geumjeongsan.
+12:00 | Ăn trưa Dongnae pajeon.
+13:30 | Ngâm suối ở Heosimcheong hoặc một nhà tắm suối nóng ở Dongnae.
+16:00 | Đi tuyến 2 đến Haeundae, dạo bãi biển.
+17:30 | Khép lại ngày bằng ngâm suối ngắm hoàng hôn ở Haeundae hoặc Club D Oasis.
+@end
+
+@route Nửa ngày ở Daejeon: Yuseong
+13:00 | Từ ga Daejeon đi tàu điện ngầm tuyến 1 đến ga Yuseong Spa.
+13:30 | Ngâm chân ở bể ngoài trời miễn phí trong công viên suối nước nóng Yuseong.
+14:30 | Ngâm suối ở khách sạn hoặc nhà tắm suối nóng.
+17:00 | Nếu là tháng 5, dạo con đường hoa cây tuyết trắng và xem lễ hội.
+@end
+
+@route 2 ngày 1 đêm: theo tuyến Donghae đến Uljin
+Ngày 1 sáng | Lên tàu tuyến Donghae ở ga Bujeon (Busan) hoặc Gangneung.
+Ngày 1 chiều | Từ ga Heungbu đi xe buýt hoặc taxi đến Deokgu, đi bộ dọc thung lũng lên mạch nguồn.
+Ngày 1 tối | Ngâm mình trong nước tự phun, ăn tối với cua tuyết Uljin.
+Ngày 2 sáng | Di chuyển về phía ga Pyeonghae, tắm suối buổi sáng ở Baegam.
+Ngày 2 chiều | Đi tàu trở về dọc bờ biển phía đông.
+@end
+
+@route Một ngày ở Jeju: suối có ga của đảo núi lửa
+10:00 | Tham quan núi Sanbangsan và bờ biển Yongmeori ở tây nam đảo.
+12:30 | Ăn trưa thịt lợn đen.
+14:00 | Thư giãn ở bể ngoài trời của suối Sanbangsan, ngắm núi.
+17:00 | Về Seogwipo ăn tối, khép lại một ngày.
+@end
+
+@chapter seasons | Lịch suối nước nóng bốn mùa | Chương 11
+
+Suối nước nóng có thể tận hưởng quanh năm, nhưng mỗi mùa lại hợp với những nơi khác nhau đôi chút.
+
+@fig calendar
+
+**Mùa đông (tháng 12–2)** là mùa cao điểm. Ngâm mình trong bồn ngoài trời ngắm núi tuyết hay biển lạnh là thú vui chỉ mùa đông mới có. Cuối tuần và ngày lễ rất đông, hãy chọn ngày thường.
+
+**Mùa xuân (tháng 3–5)** là mùa lễ hội ở các thị trấn suối nóng. Lễ hội suối nước nóng Suanbo và Bugok thường diễn ra vào mùa xuân, lễ hội văn hóa suối nước nóng Yuseong vào tháng 5, cũng là lúc con đường hoa cây tuyết trắng ở Yuseong đẹp nhất.
+
+**Mùa hè (tháng 6–8)** là mùa của công viên nước suối nóng với đồ bơi. Lễ hội suối nước nóng Baegam ở Uljin cũng diễn ra vào mùa hè. Chúng tôi khuyên đi vào buổi tối hơn là giữa trưa nắng nóng.
+
+**Mùa thu (tháng 9–11)** là lúc tuyệt nhất để kết hợp leo núi ngắm lá đỏ với ngâm suối. Các suối gần núi như Osaek ở Seoraksan, Deokgu và Baegam ở Uljin, Suanbo cùng Mungyeong Saejae đang vào mùa đẹp nhất.
+
+Ngày tổ chức lễ hội thay đổi hằng năm, hãy xem trên trang web của chính quyền địa phương.
+
+@part 5 | Cùng HANTANG | Cách dễ nhất để làm quen văn hóa tắm Hàn Quốc | yangnam-haesu-oncheon
+
+@chapter hantang | Giới thiệu HANTANG | Chương 12
+
+HANTANG là dịch vụ giải thích bằng chính ngôn ngữ của bạn những gì cần biết khi lần đầu dùng nhà tắm, jjimjilbang, phòng xông hơi và suối nước nóng ở Hàn Quốc. Tên gọi 韓湯 (hantang) đơn giản có nghĩa là "nhà tắm Hàn Quốc".
+
+## Vì sao chúng tôi làm HANTANG
+
+Nhà tắm Hàn Quốc vừa thú vị vừa hơi đáng ngại với du khách. Có thật phải khỏa thân không? Có hình xăm có bị từ chối không? Ở quầy phải nói gì? Giá bao nhiêu? Không ít người quay ra ngay trước cửa. HANTANG ra đời để xóa đi sự ngập ngừng ấy.
+
+@fig platform
+
+## Bạn có thể làm gì trên HANTANG
+
+**5.640 nhà tắm và jjimjilbang.** Tổng hợp mọi cơ sở đang hoạt động trong dữ liệu cấp phép của Bộ Hành chính và An ninh, theo từng vùng, kèm liên kết bản đồ và thẻ địa chỉ tiếng Hàn để đưa tài xế taxi.
+
+**Bản đồ tổng hợp suối nước nóng.** 438 điểm trong báo cáo của chính phủ mà cuốn sách này dựa vào, lọc và sắp xếp được theo nhiệt độ, loại nước, pH và lượt khách.
+
+**8 ngôn ngữ.** Hướng dẫn lần đầu, phép lịch sự, quy định hình xăm, kỳ cọ và ngủ qua đêm bằng tiếng Anh, Nhật, Trung (phồn thể, giản thể), Việt, Thái, Nga và Hàn.
+
+**Thẻ "Show-This".** Chỉ cần đưa màn hình ở quầy, thẻ sẽ nói giúp bạn "Tôi muốn kỳ cọ" hay "Cho tôi thêm một chiếc khăn".
+
+**Cộng đồng.** Du khách hỏi đáp với nhau về nhà tắm và suối nước nóng, viết bằng ngôn ngữ nào cũng được.
+
+**HANTANG Online.** Trò chơi trên trình duyệt lấy bối cảnh nhà tắm pixel, vừa chơi vừa học văn hóa tắm Hàn Quốc.
+
+**Đăng ký miễn phí.** Chủ nhà tắm, jjimjilbang và suối nước nóng có thể đăng ký cơ sở miễn phí.
+
+## Nguyên tắc của HANTANG
+
+- Mọi thông tin đều ghi nguồn và ngày kiểm tra.
+- Chúng tôi tổng hợp tài liệu công khai trước, và đánh dấu riêng những nơi đã tự mình đến kiểm tra, mang theo nhiệt kế.
+- Danh sách được sắp xếp ngẫu nhiên. Không có chỗ nào trả tiền để được lên đầu.
+- Nơi nào cũng ghi rõ quy định hình xăm.
+
+@qrs
+https://hantang.kr/vi/ | Trang chủ HANTANG | Tìm nhà tắm, jjimjilbang
+https://hantang.kr/vi/baths/hot-spring-atlas/ | Bản đồ tổng hợp | 438 điểm: nước, lượt khách
+https://hantang.kr/vi/baths/hot-springs/ | Bản đồ suối nóng | Thị trấn suối nóng, ngâm chân
+https://hantang.kr/vi/guide/hot-spring-water/ | Đọc hiểu nước | Ký hiệu và pH
+https://hantang.kr/vi/guide/hot-spring-trips/ | Đi tàu đến suối nóng | Theo điểm xuất phát
+https://hantang.kr/vi/guide/first-visit/ | Lần đầu | Từng bước một
+https://hantang.kr/vi/guide/phrases/ | Câu tiếng Hàn | Nói gì ở quầy
+https://hantang.kr/vi/board/ | Cộng đồng | Hỏi và đáp
+https://hantang.kr/play/ | HANTANG Online | Trò chơi nhà tắm
+@end
+
+## Kể cho chúng tôi nghe về suối nước nóng của bạn
+
+Nếu bạn đến một suối nước nóng trong sách, hãy để lại vài dòng trên cộng đồng HANTANG. Nước thế nào? Đường đi ra sao? Điều gì thích, điều gì khó? Câu chuyện của bạn sẽ là người dẫn đường cho du khách tiếp theo.
+
+@appendix phrases | Tiếng Hàn ở suối nước nóng | Phụ lục A
+
+Những câu dùng được ngay ở quầy hay trong khu tắm.
+
+@table | Ở quầy và trong khu tắm
+Tiếng Hàn | Cách đọc | Nghĩa
+어른 한 명이요. | eoreun han myeong-iyo | Cho tôi một vé người lớn.
+수건 하나 더 주세요. | sugeon hana deo juseyo | Cho tôi thêm một chiếc khăn.
+세신 받고 싶어요. | sesin batgo sipeoyo | Tôi muốn kỳ cọ.
+가족탕 있어요? | gajoktang isseoyo? | Có phòng tắm gia đình không?
+수영복 입어야 해요? | suyeongbok ibeoya haeyo? | Có cần mặc đồ bơi không?
+문신 있어도 괜찮아요? | munsin isseodo gwaenchanayo? | Có hình xăm thì có được không?
+몇 시까지 해요? | myeot sikkaji haeyo? | Mở cửa đến mấy giờ?
+족욕장이 어디예요? | jogyokjang-i eodiyeyo? | Bể ngâm chân ở đâu?
+시원하다! | siwonhada! | "À, đã quá!" (khi ngâm nước nóng)
+@end
+
+@appendix glossary | Từ điển suối nước nóng | Phụ lục B
+
+@table | Những từ nên biết
+Từ | Nghĩa
+Oncheon (온천) | Suối nước nóng: nước từ lòng đất từ 25°C trở lên, đạt tiêu chuẩn thành phần theo luật
+Wonsu (원수) | Nước nguồn, lấy thẳng từ giếng
+Oncheon-gong (온천공) | Giếng khoan để lấy nước suối nóng
+Wontang (원탕) | Mạch nguồn ban đầu, hoặc bồn dẫn thẳng nước nguồn
+Daeyokjang (대욕장) | Khu tắm chung lớn của khách sạn, khu nghỉ dưỡng
+Nocheontang (노천탕) | Bồn tắm ngoài trời
+Gajoktang (가족탕), doktang (독탕) | Phòng tắm riêng thuê theo giờ
+Jogyokjang (족욕장) | Bể ngâm chân, nhiều nơi miễn phí
+Ontang, yeoltang, naengtang | Bồn ấm, bồn nóng, bồn lạnh
+Sesin (세신) | Kỳ cọ, dịch vụ tính phí do người kỳ cọ thực hiện
+Jjimjilbang (찜질방) | Khu nghỉ chung nam nữ mặc quần áo, có phòng xông; thường đi kèm suối nước nóng
+Suối dưỡng sinh quốc gia | Cơ sở suối nóng được chính phủ công nhận về nước, thiết bị và môi trường
+Thành phố suối nước nóng | Khu vực được chính phủ chọn để phát triển dựa vào suối nước nóng
+Onhaeng, ongung | Chuyến đi suối nóng của vua Joseon; hành cung xây ở suối nóng
+@end
+
+@appendix top20 | 20 suối nước nóng đông khách nhất năm 2025 | Phụ lục C
+
+@table | Bộ Hành chính và An ninh, "Hiện trạng suối nước nóng toàn quốc 2026"
+Hạng | Khu | Địa điểm | Nguồn | Lượt khách
+1 | Onyang | Asan, Nam Chungcheong | 54,5°C | 3,52 triệu
+2 | Bugok | Changnyeong, Nam Gyeongsang | 78°C | 3,01 triệu
+3 | Seokjeong | Gochang, Bắc Jeolla | 25,4°C | 2,73 triệu
+4 | Dongnae | Busan | 70,3°C | 1,96 triệu
+5 | Deoksan | Yesan, Nam Chungcheong | 51,4°C | 1,94 triệu
+6 | Bomun | Gyeongju, Bắc Gyeongsang | 35,2°C | 1,84 triệu
+7 | Yuseong | Daejeon | 56°C | 1,60 triệu
+8 | Wondong | Pohang, Bắc Gyeongsang | 41,7°C | 1,58 triệu
+9 | Suanbo | Chungju, Bắc Chungcheong | 53°C | 1,48 triệu
+10 | Haeundae | Busan | 60°C | 1,29 triệu
+11 | Baden-Baden (Bokgeum) | Pohang, Bắc Gyeongsang | 40,3°C | 1,28 triệu
+12 | Asan | Asan, Nam Chungcheong | 27,7°C | 1,28 triệu
+13 | Dogo | Asan, Nam Chungcheong | 28,8°C | 1,25 triệu
+14 | Baegam | Uljin, Bắc Gyeongsang | 45,9°C | 0,94 triệu
+15 | Bayside | Gijang, Busan | 26,8°C | 0,74 triệu
+16 | Mageumsan | Changwon, Nam Gyeongsang | 62,4°C | 0,73 triệu
+17 | Deokgu | Uljin, Bắc Gyeongsang | 42,3°C | 0,67 triệu
+18 | Chungmu | Asan, Nam Chungcheong | 33,3°C | 0,61 triệu
+19 | Daedeok | Daegu | 25,8°C | 0,56 triệu
+20 | Centum | Busan | 28°C | 0,55 triệu
+@end
+
+Xếp hạng tính theo khu. Nhiều cơ sở có thể dùng chung nước của một khu, và một cơ sở cũng có thể dùng nhiều giếng.
+
+@appendix sources | Nguồn và tài liệu tham khảo | Phụ lục D
+
+- Bộ Hành chính và An ninh, "Hiện trạng suối nước nóng toàn quốc 2026" (tính đến 31/12/2025), tháng 7/2026, đăng trên trang của Hiệp hội Suối nước nóng Hàn Quốc.
+- Luật Suối nước nóng và Nghị định thi hành.
+- Biên niên sử triều Joseon (Ủy ban Biên soạn Quốc sử); Từ điển Biên niên sử Joseon của Viện Nghiên cứu Hàn Quốc học, mục "Onyang haenggung", "Onhaeng".
+- Bách khoa toàn thư Văn hóa Dân tộc Hàn Quốc, các mục "Yuseong Oncheon", "Suanbo Oncheon", "Baegam Oncheon", "Haeundae Oncheon".
+- Cục Lưu trữ Quốc gia Hàn Quốc, "Mệt mỏi ơi, đi đi: suối nước nóng".
+- Korea Policy Briefing, "Đến Dongnae, thành phố suối nước nóng thứ tư", tháng 10/2026.
+- Thành phố Busan, thông cáo báo chí về việc công nhận Dongnae là thành phố suối nước nóng, tháng 10/2026.
+- Hiệp hội Suối nước nóng Hàn Quốc, "6 suối nóng nên đến mùa đông" (1/2026), "10 suối nóng nên đến mùa hè" (7/2025).
+- Bảo tàng thành phố Daejeon, triển lãm đặc biệt "Thời hoàng kim của suối nước nóng Yuseong", 2024–2025.
+- Tổng cục Du lịch Hàn Quốc, VisitKorea: bia Onjeong Gaegeonbi ở Dongnae, khu suối nước nóng Deoksan, thung lũng Deokgu.
+- Lịch tàu Korail (nửa cuối năm 2026) và trang web của chính quyền địa phương.
+
+Số liệu và thông tin giao thông được kiểm tra lần cuối vào tháng 11/2026. Nếu bạn thấy điều gì đã thay đổi, hãy báo cho chúng tôi để cập nhật ở lần tái bản: hello@hantang.kr
+
+@colophon
+Cẩm nang suối nước nóng Hàn Quốc
+Từ 1.700 năm câu chuyện đến những chuyến đi suối nóng bằng tàu
+
+Ấn bản đầu tiên, tháng 12/2026
+Xuất bản: HANTANG 한탕
+Trang web: hantang.kr
+Liên hệ: hello@hantang.kr
+
+Minh họa do HANTANG thực hiện. Số liệu theo "Hiện trạng suối nước nóng toàn quốc 2026" của Bộ Hành chính và An ninh.
+Cuốn sách này được phát hành miễn phí. Hãy thoải mái chia sẻ kèm địa chỉ trang web HANTANG.

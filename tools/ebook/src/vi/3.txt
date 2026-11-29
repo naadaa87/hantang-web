@@ -1,0 +1,223 @@
+@part 3 | Suối nước nóng HANTANG chọn | 15 suối đáng đi và gợi ý theo chủ đề | onyeon-private-villa-deoksan
+
+@chapter map | Suối nước nóng cả nước trên một tấm bản đồ | Chương 6
+
+Các suối nước nóng nổi tiếng của Hàn Quốc tập trung ở bốn khu vực: **vùng Chungcheong** gần Seoul (Onyang, Dogo, Asan, Deoksan, Suanbo, Yuseong), **vùng đông nam** quanh Busan (Dongnae, Haeundae, Bugok, Mageumsan), **bờ biển phía đông** với núi và biển (Sokcho, Uljin, Gyeongju, Pohang), và đảo núi lửa **Jeju**.
+
+@fig map
+
+Số trên bản đồ theo thứ tự giới thiệu ở Chương 7. Vùng Chungcheong cách Seoul một, hai giờ tàu nên đi trong ngày cũng thoải mái; vùng đông nam chỉ cần thêm một ngày vào chuyến đi Busan; còn bờ biển phía đông hợp với chuyến 2 ngày 1 đêm kết hợp núi và biển.
+
+@box link | Muốn xem cả 438 điểm
+Trên Bản đồ tổng hợp suối nước nóng của HANTANG, bạn có thể lọc và sắp xếp toàn bộ 438 điểm trong báo cáo của chính phủ theo vùng, loại nước, nhiệt độ và lượt khách. Mỗi suối đều có liên kết mở thẳng bản đồ.
+→ Bản đồ tổng hợp suối nước nóng | https://hantang.kr/vi/baths/hot-spring-atlas/
+→ Thị trấn suối nóng và bể ngâm chân | https://hantang.kr/vi/baths/hot-springs/
+@end
+
+@chapter spots | 15 suối nước nóng đáng đi | Chương 7
+
+Đây là 15 nơi HANTANG chọn: những suối đông khách, lịch sử lâu đời, những suối có nước đặc biệt, và những nơi dễ đi bằng phương tiện công cộng. Số liệu là của cả khu, theo "Hiện trạng suối nước nóng toàn quốc 2026".
+
+@spot 1
+# Suối nước nóng Onyang | Onyang Oncheon | Asan, Nam Chungcheong
+facts: Nguồn 54,5°C | Bicarbonat | pH 8,4 | 3,52 triệu lượt (2025)
+tags: Thành phố suối nước nóng · Đi bằng tàu điện ngầm · Suối của vua
+Một trong những suối nước nóng có ghi chép lâu đời nhất, nơi từng có hành cung "ongung" để các vua Joseon lưu lại chữa bệnh. Đến nay đây vẫn là suối nước nóng đông khách nhất Hàn Quốc. Quanh ga Onyangoncheon dày đặc khách sạn suối nóng và nhà tắm, bước ra khỏi ga là có thể vừa đi bộ vừa chọn chỗ tắm.
+**Đừng bỏ lỡ** Bia Sinjeong và Yeonggoedae trong khuôn viên Onyang Tourist Hotel trên nền hành cung, bể ngâm chân miễn phí ở quảng trường trước ga, và chợ Onyang Oncheon nối tiếp khu chợ xưa từng cung cấp thực phẩm cho hành cung.
+**Cách đi** Ga Onyangoncheon trên tuyến tàu điện ngầm số 1 và tuyến Janghang. Từ ga Yongsan đi tàu ITX hoặc Mugunghwa khoảng 1 giờ 30 phút.
+**Kết hợp** Đền Hyeonchungsa thờ đô đốc Yi Sun-sin, làng dân gian Oeam.
+@end
+
+@spot 2
+# Suối nước nóng Dogo và Asan | Dogo & Asan Oncheon | Asan, Nam Chungcheong
+facts: Nguồn 28,8–35,1°C | Bicarbonat, lưu huỳnh | 1,25 triệu (Dogo), 1,28 triệu (Asan) lượt
+tags: Suối dưỡng sinh quốc gia · Mùi lưu huỳnh · Công viên nước
+Đi về phía tây Onyang một đoạn là Dogo, suối nước nóng có mùi lưu huỳnh. Nơi đây từng là điểm hưởng tuần trăng mật nổi tiếng thập niên 1970–80, và tương truyền các đời tổng thống cũng rất thích. Paradise Spa Dogo, suối dưỡng sinh quốc gia đầu tiên của vùng Chungcheong, có khu tắm lớn cùng các bể trong nhà và ngoài trời phải mặc đồ bơi. Suối Asan ở Eumbong, phía đông Asan, cấp nước cho công viên nước Asan Spavis.
+**Đừng bỏ lỡ** Một trong số ít suối ghi riêng thành phần lưu huỳnh. Đi cùng gia đình thì kiểu công viên nước là tiện nhất.
+**Cách đi** Từ ga Onyangoncheon đi taxi hoặc xe buýt nội thành. Một số chuyến tàu tuyến Janghang cũng dừng ở ga Dogooncheon.
+@end
+
+@spot 3
+# Suối nước nóng Suanbo | Suanbo Oncheon | Chungju, Bắc Chungcheong
+facts: Nguồn 53°C | Bicarbonat | pH 8,3 | 1,48 triệu lượt (2025)
+tags: Thành phố suối nước nóng · KTX-Eum · Đường thi của sĩ tử
+Một ngôi làng suối nóng bao quanh bởi núi. Thành phố Chungju gom nước suối về một chỗ rồi dẫn ống đến từng nhà nghỉ và nhà tắm, nên cả làng dùng chung một nguồn nước. Ngoài biệt danh "suối nước nóng của vua", nơi đây còn lưu truyền chuyện các sĩ tử vượt đèo Mungyeong Saejae dừng chân nghỉ ngơi.
+**Đừng bỏ lỡ** Công viên Multang và đường ngâm chân miễn phí giữa làng, lễ hội suối nước nóng Suanbo vào mùa xuân, và đặc sản món gà lôi.
+**Cách đi** Từ ga Pangyo đi KTX-Eum tuyến Jungbu Naeryuk đến ga Suanbooncheon khoảng 1 giờ 20 phút, năm 2026 có 4 chuyến khứ hồi mỗi ngày. Từ ga đi xe buýt hoặc taxi vào làng.
+**Kết hợp** Đèo Mungyeong Saejae cùng tuyến tàu, hồ Chungjuho.
+@end
+
+@spot 4
+# Suối nước nóng Deoksan | Deoksan Oncheon | Yesan, Nam Chungcheong
+facts: Nguồn 51,4°C | Bicarbonat | pH 8,3 | 1,94 triệu lượt (2025)
+tags: Suối dưỡng sinh quốc gia · Công viên nước · Truyền thuyết hạc
+Tương truyền ở đây có con hạc bị thương ở cánh và chân đã tự chữa lành nhờ nước ấm. Deoksan được khai thác bài bản từ năm 1917; ngày nay các khách sạn suối nóng tụ quanh công viên nước Splash Resom, nơi đông khách nhất trong 9 suối dưỡng sinh quốc gia năm 2025.
+**Đừng bỏ lỡ** Ngày càng nhiều chỗ nghỉ có suối nóng ngay trong phòng, hợp với ai muốn một đêm yên tĩnh.
+**Cách đi** Xe buýt cao tốc từ Seoul. Chọn điểm đến "Deoksan Spa" để xuống ngay trước khu nghỉ dưỡng.
+**Kết hợp** Chùa Sudeoksa dưới chân núi Gayasan.
+@end
+
+@spot 5
+# Suối nước nóng Yuseong | Yuseong Oncheon | Daejeon
+facts: Nguồn 56°C | Clorua | pH 7,7 | 1,60 triệu lượt (2025)
+tags: Suối nóng trong thành phố · Ngâm chân ngoài trời miễn phí · Sát ga tàu
+Một suối nước nóng ngay giữa thành phố lớn. Sách "Sinjeung dongguk yeoji seungnam" chép rằng vua Taejo, người lập ra Joseon, đã tắm ở đây trên đường đến núi Gyeryongsan xem đất đóng đô mới. Khách sạn Yuseong mở cửa năm 1915 là gương mặt của suối này suốt 109 năm, cho đến khi đóng cửa vào tháng 3 năm 2024.
+**Đừng bỏ lỡ** Bể ngâm chân ngoài trời lớn, miễn phí ở công viên suối nước nóng Yuseong (07:00–22:00 hằng ngày). Tháng 5 có con đường hoa cây tuyết trắng và lễ hội văn hóa suối nước nóng Yuseong.
+**Cách đi** Từ Seoul đi KTX đến ga Daejeon hơn 1 giờ, rồi đi tàu điện ngầm Daejeon tuyến 1 đến ga Yuseong Spa khoảng 20 phút.
+@end
+
+@spot 6
+# Suối nước nóng Dongnae | Dongnae Oncheon | Busan
+facts: Nguồn 70,3°C | Clorua | pH 7,8 | 1,96 triệu lượt (2025)
+tags: Thành phố suối nước nóng (2026) · Từ thời Silla · Đi bằng tàu điện ngầm
+"Samguk yusa" ghi lại chuyện tể tướng Silla tắm ở đây; nhiệt độ nguồn đứng thứ hai cả nước. Ngày 1/10/2026, Dongnae trở thành thành phố suối nước nóng thứ tư. Nhà tắm tiêu biểu là Heosimcheong, rộng đến mức chứa được hàng nghìn người cùng lúc; ngay bên cạnh có bể ngâm chân ngoài trời miễn phí với nước nóng chảy ra từ đầu rồng.
+**Đừng bỏ lỡ** Bia Onjeong Gaegeonbi dựng năm 1766 ghi dấu việc tu sửa suối, với chiếc bồn đá cổ vẫn còn trước bia. Bánh xèo hành Dongnae pajeon sau khi tắm.
+**Cách đi** Đi bộ từ ga Oncheonjang, tàu điện ngầm Busan tuyến 1.
+**Kết hợp** Công viên Geumgang và cáp treo, núi Geumjeongsan được công nhận vườn quốc gia năm 2025.
+@end
+
+@spot 7
+# Suối nước nóng Haeundae | Haeundae Oncheon | Busan
+facts: Nguồn 60°C | Clorua | pH 7,8 | 1,29 triệu lượt (2025)
+tags: Suối nóng bên biển · Suối dưỡng sinh quốc gia (Club D Oasis)
+Nước suối nóng mặn trào lên ngay bên dưới bãi biển. Thời Silla nơi này gọi là suối Gunam, và tương truyền nữ vương Jinseong đã chữa khỏi căn bệnh thời nhỏ nhờ tắm ở đây. Các nhà tắm như Haeundae Spa Center, Halmae-tang và Club D Oasis, nơi mặc đồ bơi ngâm mình trong bể ngoài trời nhìn ra biển, đều dùng nguồn nước này.
+**Đừng bỏ lỡ** Tắm suối nóng sau buổi dạo biển sáng sớm. Phòng tắm gia đình ở Halmae-tang rất đắt khách, nên hỏi sớm. Spaland Centum City trong Shinsegae Centum City (0,55 triệu lượt năm 2025) dùng giếng riêng.
+**Cách đi** Ga Haeundae hoặc ga Centum City, tàu điện ngầm Busan tuyến 2.
+@end
+
+@spot 8
+# Suối nước nóng Bugok | Bugok Oncheon | Changnyeong, Nam Gyeongsang
+facts: Nguồn 78°C | Sunfat, ít lưu huỳnh | pH 8,6 | 3,01 triệu lượt (2025)
+tags: Thành phố suối nước nóng · Nước nóng nhất Hàn Quốc · Phòng tắm gia đình
+Với 78°C, Bugok có nước nguồn nóng nhất Hàn Quốc. Việc khai thác bắt đầu từ năm 1972, và thị trấn có thời hoàng kim cùng Bugok Hawaii mở cửa năm 1979. Bugok Hawaii đóng cửa năm 2017 nhưng thị trấn vẫn đông vui; năm 2025 chỉ đứng sau Onyang về lượt khách.
+**Đừng bỏ lỡ** Phòng tắm gia đình thuê theo giờ, bể ngâm chân cuối tuần. Mùa đông cả thị trấn mờ hơi nước.
+**Cách đi** Từ bến xe Seobu ở Daegu đi xe buýt liên tỉnh khoảng 1 giờ, từ bến Nambu ở Seoul khoảng 4 giờ 30 phút. Từ Busan đi tàu đến ga Miryang rồi đi taxi.
+@end
+
+@spot 9
+# Suối nước nóng Mageumsan | Mageumsan Oncheon | Changwon, Nam Gyeongsang
+facts: Nguồn 62,4°C | Clorua | pH 7,7 | 0,73 triệu lượt (2025)
+tags: Suối dưỡng sinh quốc gia (Wontang) · Phòng tắm gia đình 24 giờ
+Một làng suối nóng yên tĩnh ở Buk-myeon, Changwon, với nước nguồn nóng thứ ba cả nước. Mageumsan Wontang, nơi dẫn thẳng nước nguồn vào bồn, mở phòng tắm gia đình 24 giờ.
+**Đừng bỏ lỡ** Dạo núi Mageumsan sau khi tắm, và làn nước nóng của wontang lấy thẳng từ nguồn.
+**Cách đi** Từ trung tâm Changwon hoặc ga Changwon đi ô tô, taxi khoảng 20 phút; cũng có xe buýt nội thành.
+@end
+
+@spot 10
+# Suối nước nóng Cheoksan và Seorak | Cheoksan & Seorak | Sokcho, Yangyang, Gangwon
+facts: Nguồn 37,6–53,3°C | Bicarbonat, silica; cacbonic (Osaek) | 0,31 triệu (Cheoksan), 0,43 triệu (Seorak Waterpia) lượt
+tags: Núi Seoraksan · Biển · Suối dưỡng sinh quốc gia (Seorak Waterpia)
+Cheoksan (53,3°C), mở cửa năm 1973, là suối nước nóng đầu tiên của Gangwon. Nơi đây có phòng tắm gia đình, và từ tháng 3 đến tháng 11 người dân điều hành một công viên ngâm chân. Seorak Waterpia (50,9°C) là suối dưỡng sinh quốc gia phải mặc đồ bơi, còn suối Osaek ở cửa nam núi Seoraksan là suối cacbonic mà khách leo núi hay ghé. Ở suối Wonam (Goseong) và Seolhae (Yangyang), bạn có thể ngâm mình ngoài trời ngắm núi hoặc biển.
+**Đừng bỏ lỡ** Ngâm suối sau khi leo Seoraksan, và gà rán sốt ngọt dakgangjeong ở chợ trung tâm Sokcho.
+**Cách đi** Từ Seoul đi xe buýt cao tốc đến Sokcho khoảng 2 giờ 30 phút, rồi taxi hoặc xe buýt nội thành đến Cheoksan và Seorak Waterpia.
+@end
+
+@spot 11
+# Suối nước nóng Deokgu | Deokgu Oncheon | Uljin, Bắc Gyeongsang
+facts: Nguồn 42,3°C | Bicarbonat | pH 8,5 | 0,67 triệu lượt (2025)
+tags: Suối tự phun duy nhất · Suối dưỡng sinh quốc gia · Đường đi bộ đến mạch nguồn
+Nước tự trào lên, không bơm cũng không đun, và Deokgu được giới thiệu là suối nước nóng tự phun duy nhất ở Hàn Quốc. Truyền thuyết kể rằng cuối thời Goryeo, thợ săn tìm ra suối khi đuổi theo một con lợn rừng bị thương. Năm 2015, nơi đây trở thành suối dưỡng sinh đầu tiên của Bắc Gyeongsang.
+**Đừng bỏ lỡ** Con đường dọc thung lũng lên tới mạch nguồn (khứ hồi khoảng 8 km, chừng 2 giờ 30 phút), bên cạnh mạch nguồn có bể ngâm chân giữa rừng. Mùa đông thì đừng quên cua tuyết Uljin.
+**Cách đi** Đi tuyến Donghae (thông xe năm 2025) đến ga Heungbu ở Uljin, rồi xe buýt nông thôn hoặc taxi. Suối cách ga hơn 10 km.
+@end
+
+@spot 12
+# Suối nước nóng Baegam | Baegam Oncheon | Uljin, Bắc Gyeongsang
+facts: Nguồn 45,9°C | Bicarbonat | pH 8,9 | 0,94 triệu lượt (2025)
+tags: Từ thời Silla · Truyền thuyết con hươu · Làng suối nóng trong núi
+Một làng suối nóng lâu đời, tương truyền thời Silla có thợ săn tìm thấy suối ở nơi con hươu trúng giáo từng nằm. "Pyeonghae oncheon" trong "Goryeosa" và địa lý chí của "Biên niên sử vua Sejong" được cho là chính nơi này. Làng nằm dưới chân núi Baegamsan nên rất hợp kết hợp leo núi và ngâm suối.
+**Đừng bỏ lỡ** Làn nước kiềm mượt mà, và lễ hội suối nước nóng Baegam vào mùa hè.
+**Cách đi** Từ ga Pyeonghae trên tuyến Donghae, đi xe buýt nông thôn hướng Onjeong.
+@end
+
+@spot 13
+# Suối cacbonic Sanbangsan và O'reve ở Jeju | Sanbangsan & O'reve | Seogwipo, Jeju
+facts: Nguồn 25,3–39,7°C | Cacbonic | 0,50 triệu (Sanbangsan), 0,075 triệu (O'reve) lượt
+tags: Suối có ga trên đảo núi lửa · Bể ngoài trời · Suối dưỡng sinh quốc gia (O'reve)
+Đảo núi lửa Jeju có những suối cacbonic với bọt li ti bám trên da. Suối Sanbangsan (31°C, pH 9,12) có khu tắm trong nhà và bể ngoài trời nhìn ra núi Sanbangsan; ở bể ngoài trời phải mặc đồ bơi. O'reve ở Seogwipo là suối dưỡng sinh quốc gia lấy nước cacbonic hơi axit từ giếng sâu nhất Hàn Quốc, 2.003 m.
+**Đừng bỏ lỡ** Bể ngoài trời ngắm cả núi Sanbangsan lẫn biển, và thịt lợn đen Jeju sau khi tắm.
+**Cách đi** Cả hai nằm ở phía tây nam đảo, cách thành phố Jeju khoảng 1 giờ đi ô tô. Có xe buýt nhưng mất khá nhiều thời gian.
+@end
+
+@spot 14
+# Suối nước nóng ở Seoul và vùng lân cận | Seoul & around | Seoul, Gyeonggi, Incheon
+facts: Nguồn 25,8–32,6°C | Bicarbonat; clorua (Seokmodo)
+tags: Đi trong ngày · Nhà tắm suối nóng khu phố · Bồn ngoài trời bên biển
+Ngay trong Seoul cũng có vài nhà tắm được cấp phép dùng nước suối nóng. Tiêu biểu là Uri Sulphur Hot Spring ở Jayang-dong, quận Gwangjin (32,6°C, pH 9,37), không phải khu nghỉ dưỡng mà chỉ là một nhà tắm khu phố bình thường. Gần Seoul có suối Buksuwon ngay trước ga Sungkyunkwan University (tuyến 1) và Terme Den ở Icheon, khu nghỉ dưỡng suối nóng kiểu Đức phải mặc đồ bơi (pH 9,67). Suối khoáng Seokmodo ở Ganghwa cho bạn ngâm nước suối mặn trong bồn ngoài trời nhìn ra biển; phải mặc đồ bơi và nghỉ thứ Ba (năm 2026).
+**Đừng bỏ lỡ** Nửa ngày ngâm suối vào hôm cuối của chuyến đi, trước khi ra sân bay.
+**Cách đi** Buksuwon đi tàu điện ngầm; Terme Den và Seokmodo đi ô tô thuận tiện hơn. Kiểm tra trước giờ xe đưa đón và xe buýt.
+@end
+
+@spot 15
+# Bomun ở Gyeongju và Pohang | Gyeongju Bomun & Pohang | Bắc Gyeongsang
+facts: Nguồn 35,2–41,7°C | Clorua (Bomun), sunfat (Pohang) | 1,84 triệu (Bomun), 1,58 triệu (Wondong) lượt
+tags: Cố đô lịch sử · Bên biển · Suối nóng khu nghỉ dưỡng
+Các khách sạn nghỉ dưỡng quanh hồ Bomun ở Gyeongju dùng chung nước suối mặn 35,2°C, rất hợp để khép lại một ngày khám phá cố đô Silla. Pohang có nhiều suối trên 40°C như Wondong (41,7°C), Baden-Baden (40,3°C); phần lớn là nhà tắm khu phố nên bạn sẽ ngâm mình giữa người dân địa phương.
+**Đừng bỏ lỡ** Ngâm suối sau buổi dạo đêm ở Gyeongju, và bánh Hwangnam, đặc sản nhân đậu đỏ của Gyeongju.
+**Cách đi** Đi KTX đến ga Singyeongju hoặc ga Pohang, rồi xe buýt hoặc taxi.
+@end
+
+@chapter themes | Chọn suối nước nóng theo chủ đề | Chương 8
+
+Cùng là suối nước nóng, nhưng đi với ai, đi lúc nào và muốn gì sẽ quyết định nơi phù hợp. Dưới đây là gợi ý cho từng tình huống.
+
+@fig chooser
+
+## Suối nước nóng không cần ô tô
+
+Suối nước nóng Hàn Quốc dễ đi bằng phương tiện công cộng hơn bạn nghĩ. Đây là những nơi đi bộ từ ga được, hoặc chỉ cần một chuyến xe buýt từ ga.
+
+@table | Suối nước nóng gần ga
+Suối nước nóng | Ga gần nhất | Từ ga
+Onyang | Onyangoncheon (tuyến 1, tuyến Janghang) | Đi bộ
+Yuseong | Yuseong Spa (tàu điện ngầm Daejeon tuyến 1) | Đi bộ vài phút
+Dongnae | Oncheonjang (tàu điện ngầm Busan tuyến 1) | Đi bộ
+Haeundae | Haeundae (tàu điện ngầm Busan tuyến 2) | Đi bộ
+Buksuwon | Sungkyunkwan Univ. (tuyến 1) | Ngay trước ga
+Suanbo | Suanbooncheon (tuyến Jungbu Naeryuk) | Xe buýt, taxi
+Suối cacbonic Neungam | Angseongoncheon (tuyến Jungbu Naeryuk) | Xe buýt, taxi
+Baegam | Pyeonghae (tuyến Donghae) | Xe buýt nông thôn
+@end
+
+## Nếu muốn nước thật nóng
+
+Ở nơi có nước nguồn nóng, bồn tắm được làm đầy mà không cần nồi hơi. Đây là 10 nguồn nóng nhất trong các suối có khách năm 2025.
+
+@fig hot10
+
+## Chọn theo tính chất nước
+
+@table | Chọn loại nước bạn muốn
+Nếu muốn | Hãy đến
+Nước nóng không cần đun | Bugok, Dongnae, Mageumsan, Haeundae, Yuseong, Onyang, Cheoksan, Suanbo
+Nước kiềm mượt mà | Cheoksan, Deokgu, Baegam, Terme Den, Uri Sulphur (Seoul)
+Suối nóng mặn bên biển | Haeundae, Seokmodo, suối nước biển Geojedo
+Bọt khí cacbonic bám người | Neungam (Angseong), Osaek, Sanbangsan, O'reve
+Thoảng mùi lưu huỳnh | Dogo, Uri Sulphur, Mungang
+Nước tự trào lên | Deokgu
+@end
+
+## Mùa đông, ngắm tuyết và biển
+
+Mùa đông là mùa cao điểm. Mùa đông 2026, Bộ Hành chính và An ninh cùng Hiệp hội Suối nước nóng Hàn Quốc chọn những suối có thể ngắm núi tuyết hoặc biển từ bồn ngoài trời: Pilrye ở Inje, Wonam ở Goseong (Sono Felice Delpino), Seolhae ở Yangyang (Seolhaeone), khu nghỉ dưỡng STX ở Mungyeong, Solsaem ở Cheongsong (Sono Belle Cheongsong) và Sanbangsan ở Jeju.
+
+@img hill-spa-dalmaji | Bồn tắm ngoài trời nhìn ra biển là một trong những thú vui lớn của mùa đông Hàn Quốc. (Minh họa: HANTANG)
+
+## Mùa hè, đến công viên nước suối nóng
+
+Mùa hè, các công viên nước suối nóng nơi mọi người mặc đồ bơi rất được ưa chuộng. Danh sách gợi ý mùa hè cùng năm gồm Spa Valley ở Daegu, Seorak Waterpia, Paradise Spa Dogo, Splash Resom, Kumda Spaland ở Gimje và Aquana ở Hwasun; còn Club D Oasis, Terme Den, Deokgu Spa World và O'reve được chọn vì cảnh đẹp.
+
+## Đi cùng gia đình hoặc người yêu
+
+Phòng tắm gia đình thuê theo giờ là lựa chọn tốt cho gia đình có con nhỏ, các cặp đôi và người ngại khỏa thân nơi công cộng. Bugok, Cheoksan, Mageumsan Wontang (24 giờ) và Halmae-tang ở Haeundae nổi tiếng với phòng tắm gia đình. Cuối tuần rất nhanh kín chỗ, hãy hỏi sớm.
+
+## Suối nước nóng gắn với lịch sử
+
+- **Onyang**: bia Sinjeong và Yeonggoedae ở Onyang Tourist Hotel, chợ Onyang Oncheon nối tiếp chợ xưa của hành cung.
+- **Dongnae**: bia Onjeong Gaegeonbi năm 1766 và bồn đá, cùng điện thờ rồng ở nơi từng bơm nước suối lên.
+- **Suanbo**: suối nước nóng của sĩ tử trên con đường thi cử qua đèo Mungyeong Saejae.
+- **Yuseong**: ghi chép về việc vua Taejo và Taejong ghé qua, và con phố suối nóng hơn trăm năm tuổi.
+
+## Ăn gì sau khi ngâm suối
+
+Ngâm nước nóng xong là thấy đói. Mỗi thị trấn suối nóng đều có món đáng thử: bánh xèo hành ở Dongnae, gà lôi ở Suanbo, cua tuyết ở Uljin, dakgangjeong ở chợ trung tâm Sokcho, bánh Hwangnam ở Gyeongju và thịt lợn đen ở Jeju. Đừng quên sữa chuối và sikhye (nước gạo ngọt) ở nhà tắm, hay trứng nướng trong lò của jjimjilbang.

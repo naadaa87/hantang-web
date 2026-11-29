@@ -1,0 +1,149 @@
+@part 2 | Enjoying hot springs the right way | Read the water, know the routine, relax | kto-701642
+
+@chapter water | How to read hot spring water | Chapter 4
+
+At a hot spring you will usually find a sign at the entrance or in the changing room. It is packed with numbers: temperature, components, pH and a long list of minerals. It looks like code at first, but once you know a few things you can guess how the water will feel and how it was handled before it reached the bath.
+
+## Source temperature is not bath temperature
+
+The figure on the sign is usually the **source temperature**, measured at the well. It is not the temperature of the bath you sit in. A source of 30°C does not mean only lukewarm baths, and 78°C does not mean you will be boiled.
+
+@fig thermo
+
+In a Korean public bath the "ontang" (warm bath) is usually 38–40°C and the "yeoltang" (hot bath) around 42°C. Water cooler than this is heated; hotter water is cooled or mixed. So a high source temperature really means "water that can fill the bath without a boiler". That is why hot spring fans care about it.
+
+## What does Na-HCO₃ mean?
+
+Government reports and signs describe the water with short formulas such as Na-HCO₃. Before the dash is the most abundant positive ion (cation) in the water, and after it the most abundant negative ion (anion).
+
+@fig label
+
+Brackets are sometimes added. Ca(Na)-Cl(HCO₃) means calcium and chloride are the main components, followed by sodium and hydrogen carbonate. These are the labels you will see most often.
+
+@table | Common labels on hot spring signs
+Label | Meaning | How the water feels
+Na, Ca, Mg | Sodium, calcium, magnesium (cations) |
+HCO₃ | Hydrogen carbonate (bicarbonate) | Smooth and soft
+Cl | Chloride | Salty; keeps you warm longer
+SO₄ | Sulphate | Rare water
+Sulphur (yuhwang) | Hydrogen sulphide | Smells of boiled eggs
+Carbonic, free CO₂ | Carbon dioxide dissolved in water | Tiny bubbles cling to the skin
+Silica, metasilicic acid | Silicon compounds |
+@end
+
+"Germanium hot spring" and similar phrases you see in adverts are not used in the government's water classification. Take them as the business's own description.
+
+## Four faces of Korean hot spring water
+
+Of the 235 springs that had visitors in 2025, hydrogen carbonate is the main component at 146, chloride at 64 and sulphate at 22. Six springs out of ten are bicarbonate springs.
+
+@fig types
+
+**Bicarbonate springs.** Sodium bicarbonate water, often called "alkaline hot spring", is the signature Korean water. It is usually clear and odourless and feels slippery on the skin. Onyang, Suanbo, Deoksan, Cheoksan, Seorak, Baegam and Deokgu all have this water.
+
+**Chloride springs.** Also called salt springs; the water tastes salty. They are common by the sea, as in Busan, but some hot inland springs are chloride springs too. Dongnae, Haeundae, Mageumsan, Yuseong and Bomun in Gyeongju belong here. A "haesu oncheon" (seawater hot spring) uses salty groundwater from a permitted well and is different from a "haesutang", which heats seawater pumped from the sea.
+
+**Sulphate springs.** Rare. Bugok, Korea's hottest spring, is a sodium sulphate spring with a little sulphur. Wondong and Baden-Baden in Pohang are also sulphate springs.
+
+**Sulphur and carbonated springs.** Only a few springs list sulphur separately: Dogo in Asan, Uri Sulphur Hot Spring in Jayang-dong, Seoul, and Mungang in Chungju. Carbonated springs are rarer still, and the water tends to be cool. The best known are Neungam in Angseong (Chungju), Osaek at the southern entrance to Seoraksan, and Sanbangsan and O'reve on Jeju.
+
+## pH: why the water feels silky
+
+pH 7 is neutral; higher numbers are alkaline and lower numbers acidic. Above 8.5 the water is clearly alkaline, and this is the water people describe as "soft" or "slippery".
+
+@fig ph
+
+Korean hot springs are mostly alkaline. Some are well above 9: Yeonsu-dong in Chungju (pH 9.96), Dadae in Busan (9.79), Solgi in Cheongsong (9.78) and Terme Den in Icheon (9.67). At the other end are slightly acidic carbonated springs: the Hogeun district (O'reve) on Jeju is pH 6.05 and Jungwon in Angseong 6.22. Most famous spa towns are between 7.5 and 9.
+
+## What does a national health hot spring stand for?
+
+The Ministry of the Interior and Safety designates some facilities as **national health hot springs**. The source must be 35°C or above, or 25°C or above with beneficial components above a set level. The facility must also have equipment such as exercise pools and lodging, and clean, quiet surroundings. Think of it as a quality mark for the whole facility. It is not recognition of any medical effect.
+
+@table | The nine national health hot springs (2026)
+Name | Location | Source | Visits in 2025
+Splash Resom | Deoksan, Yesan, S. Chungcheong | 49.6°C | 1.08M
+Paradise Spa Dogo | Dogo, Asan, S. Chungcheong | 35.1°C | 0.90M
+Deokgu Hot Spring Hotel & Resort | Uljin, N. Gyeongsang | 42.3°C | 0.67M
+Mageumsan Wontang Health Spa | Changwon, S. Gyeongsang | 50.1°C | 0.44M
+Seorak Waterpia | Sokcho, Gangwon | 50.7°C | 0.43M
+Geojedo Seawater Health Spa | Geoje, S. Gyeongsang | 34°C | 0.38M
+Donghae Health Spa Convention Hotel | Donghae, Gangwon | 25.7°C | 0.13M
+Club D Oasis | Haeundae, Busan | 42°C | 0.10M
+O'reve Hot Spring & Spa | Seogwipo, Jeju | 25.3°C | 0.075M
+@end
+
+The temperatures in this table are the values the report gives for each facility, so they can differ from the figure for the whole district.
+
+@box warn | A hot spring is not medicine
+Every spring has its stories: "good for nerve pain", "it cleared my skin". The government report does not claim that hot spring water cures anything, and this book only passes such stories on as stories. If you feel unwell, see a doctor first.
+@end
+
+@chapter howto | Your first Korean hot spring | Chapter 5
+
+Most Korean hot springs are run like bathhouses, so enjoying a hot spring is almost the same as using a Korean bathhouse. Once you know the order of things, even a first visit is easy.
+
+## Naked or swimsuit?
+
+This is the first thing to know. **Public baths**, separated by gender, are used **naked**. **Water parks and outdoor hot spring pools**, shared by men and women, require a **swimsuit**. Many large resorts have both.
+
+@fig swim
+
+If you are not ready to be naked in front of strangers, choose a hot spring water park or rent a **family bath (gajoktang)** by the hour. Family baths are common in spa towns such as Bugok, Cheoksan, Mageumsan and Haeundae, and they suit couples, families and travellers with tattoos.
+
+## Step by step
+
+@fig steps
+
+1. **Take off your shoes.** Put them in a shoe locker at the entrance and keep the small key.
+2. **Pay and get your key.** At the counter you hand in the shoe key and receive a clothes-locker key. At some places the wristband key records drinks or a scrub inside, and you pay for everything as you leave.
+3. **Undress completely.** No underwear in a public bath. Nobody stares, so don't worry.
+4. **Wash before you soak.** Sit at a shower station and wash your whole body with soap. This is the golden rule of the Korean bath.
+5. **Ease into the warm pool.** Start with the lukewarm bath and move to the hotter ones, so your body is not shocked.
+6. **Rest and repeat.** Move between hot pools, sauna, cold pool and rest in your own rhythm. Drink water along the way.
+7. **Get a scrub if you like.** A seshin (body scrub) is a paid service. Ask at the counter or ask the scrubber directly.
+8. **Rinse, dry off and leave.** Rinse off in the shower, then dry yourself before going back into the changing room.
+
+## Etiquette worth keeping
+
+@fig etiquette
+
+- Always wash before getting into a pool.
+- Keep your towel out of the water. Put it on your head or leave it by the pool.
+- Tie up long hair so it does not touch the water.
+- No soaping, shaving or washing clothes in the pools.
+- No photos or videos, and no phone cameras in the changing room either.
+- Dry yourself before you walk back into the changing room.
+- Keep your voice down. A quiet nod to the person next to you is perfectly natural.
+
+@box tip | If you have tattoos
+Tattoo rules vary from place to place in Korean bathhouses and hot springs. Neighbourhood public baths usually do not mind much, but some resorts and water parks ask you to cover tattoos or refuse entry. Every HANTANG listing states the tattoo rule for that place. If you are worried, renting a family bath is another option.
+@end
+
+## What to bring
+
+@table | Packing checklist
+Item | Where you need it | Note
+Swimsuit | Water parks, outdoor pools | Some places rent them, but bring your own to be safe
+Hair tie | Public baths | Long hair must be tied up
+Small towel | Free foot baths | To dry your feet afterwards
+Toiletries | Public baths | Soap and shampoo are usually provided; toothbrushes are often sold
+Water | Everywhere | Drink often, in and out of the pools
+Transit card, credit card | Travel, fees | Small bathhouses may take cash only
+@end
+
+## Soak with care
+
+Hot spring water is still hot water. Don't stay in too long at once: soak for 10 to 15 minutes, get out and rest, and repeat. Avoid the pools after drinking alcohol, when you are very hungry or right after a meal. If you feel dizzy or your heart races, get out at once, rest and drink water. If you have heart or blood pressure problems or are pregnant, talk to your doctor before you go.
+
+## Free foot baths
+
+Some places let you try hot spring water without undressing. There are free public foot baths at the square in front of Onyangoncheon Station, Multang Park in Suanbo, Yuseong Hot Spring Park, the Dongnae spa area, the Cheoksan foot bath park in Sokcho and the Bugok spa town. Even a short stop to dip your feet takes away a lot of travel fatigue. Opening hours and seasons vary, so check before you go.
+
+@img yeonnam-scrub | The seshin body scrub is the highlight of Korean bath culture, and you can get one at hot springs too. (Illustration: HANTANG)
+
+@box link | More on HANTANG
+Our guides explain your first visit step by step, tattoo rules, how to get a scrub and the Korean you will need, with pictures.
+→ Your first jjimjilbang, step by step | https://hantang.kr/guide/first-visit/
+→ The unwritten rules (etiquette) | https://hantang.kr/guide/etiquette/
+→ Tattoos at Korean bathhouses | https://hantang.kr/guide/tattoos/
+@end

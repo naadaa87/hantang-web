@@ -79,3 +79,14 @@ Short daily posts; each answers one question or explains one custom, with source
 ## For bathhouse owners (Korean)
 - [Register a bathhouse for free](https://hantang.kr/partner/)
 - [Welcoming foreign guests](https://hantang.kr/ko/guide/foreign-guests/), [Printable notices in 7 languages](https://hantang.kr/ko/guide/signs/)
+
+## Free e-book
+- [Korea Hot Spring Guidebook](https://hantang.kr/guide/hot-spring-ebook/): free illustrated e-book (PDF and Word, 8 languages) on Korean hot springs: history, water types, 15 picks, train and bus routes, seasonal calendar.
+- [English PDF](https://hantang.kr/ebook/hantang-korea-hot-spring-guidebook-en.pdf)
+- [日本語 PDF](https://hantang.kr/ebook/hantang-korea-hot-spring-guidebook-ja.pdf)
+- [繁體中文 PDF](https://hantang.kr/ebook/hantang-korea-hot-spring-guidebook-zh-hant.pdf)
+- [简体中文 PDF](https://hantang.kr/ebook/hantang-korea-hot-spring-guidebook-zh-hans.pdf)
+- [Tiếng Việt PDF](https://hantang.kr/ebook/hantang-korea-hot-spring-guidebook-vi.pdf)
+- [ภาษาไทย PDF](https://hantang.kr/ebook/hantang-korea-hot-spring-guidebook-th.pdf)
+- [Русский PDF](https://hantang.kr/ebook/hantang-korea-hot-spring-guidebook-ru.pdf)
+- [한국어 PDF](https://hantang.kr/ebook/hantang-korea-hot-spring-guidebook-ko.pdf)

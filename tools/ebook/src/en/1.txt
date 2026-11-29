@@ -1,0 +1,173 @@
+@front preface | Before you begin
+
+Many travellers are surprised to hear that Korea has hot springs. There are no active volcanoes here, and when people think of hot springs in Asia they usually think of Japan. Yet Koreans have been soaking in hot springs for more than 1,700 years. Kings stayed at hot springs to treat their illnesses, scholars rested at spring towns on their way to the civil service exams, and our parents' generation went to hot springs on their honeymoons. Today more than 60 million visits are made to Korean hot springs every year.
+
+HANTANG helps travellers enjoy Korea's bathhouses, jjimjilbangs and saunas with confidence. Every conversation about bathhouses sooner or later turns to hot springs. "Can I get to a hot spring by train from Seoul?" "How are Korean hot springs different from Japanese onsen?" "What does Na-HCO₃ on the sign mean?" We hear these questions often, and this book collects the answers in one place.
+
+The figures in this book come from the Ministry of the Interior and Safety's report 2026 National Hot Spring Status, published in July 2026 with data as of 31 December 2025. For history we used only what we could confirm in the Annals of the Joseon Dynasty, the Encyclopedia of Korean Culture, and materials from local governments and museums. Legends are labelled as legends, and health claims are reported only as things people say.
+
+You can read the book from start to finish, or, if you already know where you are going, jump straight to the hot spring profiles in Part 3. Scan any QR code to open the latest information on the HANTANG website. We hope that the moment you sink into the water becomes one of the warmest memories of your trip to Korea.
+
+The HANTANG team
+
+@front guide | How to use this book
+
+@table | Where the numbers come from
+Item | Source
+Number of hot springs, temperature, water type, pH | Ministry of the Interior and Safety, 2026 National Hot Spring Status (as of 31 Dec 2025)
+Visitor numbers | Annual visits in 2025 from the same report
+Transport | Timetables for the second half of 2026. Check the Korail or bus booking apps again before you go.
+Prices, opening hours | Not printed, because they change often. See each listing on the HANTANG website.
+@end
+
+**Source temperature** is the temperature of the water pumped from the well, not the temperature of the bath you get into. Chapter 4 explains the difference.
+
+**Visitor numbers** are totals for a whole hot spring district. One district may contain several hotels, public baths and water parks.
+
+**Hot spring names** follow the district names in the government report. Individual facilities within a district are introduced in the text.
+
+@qrs
+https://hantang.kr/ | HANTANG home | 5,640 baths, jjimjilbangs and hot springs
+https://hantang.kr/baths/hot-spring-atlas/ | Hot Spring Atlas | Temperature, water and visitors for 438 sites
+@end
+
+@toc
+
+@part 1 | Getting to know Korean hot springs | Numbers, the ground beneath, and 1,700 years of stories | kto-2757569
+
+@chapter numbers | Korean hot springs in numbers | Chapter 1
+
+How many hot springs does Korea have? The Ministry of the Interior and Safety surveys every hot spring in the country each year. Open the latest edition, 2026 National Hot Spring Status, and the picture becomes clear in a few numbers.
+
+@fig stats
+
+At the end of 2025 there were 438 places where hot spring water had been found. There were 1,111 hot spring wells, the bored holes that bring the water up, and 550 of them were in use. Some 566 businesses held permits to use hot spring water, and in 2025 they recorded 60.2 million visits. With a population of just over 51 million, that is more than one visit for every person in Korea.
+
+## Back to pre-pandemic levels
+
+Hot spring visits grew steadily for years. From 43.7 million in 1999 the number rose to 63.0 million in 2015 and peaked at 63.8 million in 2019. Then COVID-19 arrived, and by 2021 visits had dropped to 34.4 million, almost half the peak.
+
+@fig trend
+
+The recovery was fast. Visits reached 47.1 million in 2023, 59.1 million in 2024 and 60.2 million in 2025, almost exactly where they were before the pandemic. Even after Koreans could travel abroad freely again, more of them went to hot springs, not fewer.
+
+## Which regions are busiest?
+
+In 2025, 235 hot springs had visitors. Add up their visits by province and North Gyeongsang comes first with 13.5 million, followed by Busan (10.4 million), South Chungcheong (9.1 million) and South Gyeongsang (6.3 million). North Gyeongsang has well-known springs scattered across Gyeongju, Pohang and Uljin; Busan has two city hot springs, Dongnae and Haeundae; and South Chungcheong is a hot spring belt that includes Onyang, Dogo, Asan and Deoksan.
+
+@fig regions
+
+## Millions of visits to a single spring
+
+Looking at single districts, Onyang in Asan is the busiest with 3.52 million visits, followed by Bugok in Changnyeong (3.01 million), Seokjeong in Gochang (2.73 million), Dongnae in Busan (1.96 million) and Deoksan in Yesan (1.94 million). Seven of the top ten are old spa towns with decades of history.
+
+@fig top10
+
+## What a Korean hot spring looks like
+
+Sort the 566 permitted businesses by type and you find 204 bathhouses (36%), 170 that combine a bathhouse with lodging (30%) and 149 lodgings (26.3%). The rest are cosmetics factories, resorts and campsites, hospitals, golf courses and swimming pools.
+
+@fig facilities
+
+The message is clear. Most Korean hot springs are **bathhouses** or the **large communal baths of hot spring hotels**. Rather than a Japanese ryokan with a private outdoor tub for each room, picture a big public bath with several pools, saunas and a scrubbing table. Add to that the hot spring water parks, where everyone wears a swimsuit.
+
+@box tip | Not every "oncheon" sign means hot spring water
+Many old neighbourhood bathhouses have "oncheon" (hot spring) in their name. You cannot tell from the sign alone whether they use permitted hot spring water. HANTANG's Hot Spring Atlas lists only the districts in the government report and the places that use their water.
+@end
+
+@chapter geology | Hot springs without volcanoes | Chapter 2
+
+Korea has no active volcanoes. Jeju and Ulleungdo are volcanic islands, but they have been quiet for a very long time, and the hot springs on the mainland have almost nothing to do with volcanoes. Even so, dig deep enough and warm water comes up. The secret lies in the heat deep underground and in cracked rock.
+
+@fig geology
+
+## How rain becomes a hot spring
+
+The ground gets hotter the deeper you go, because of heat from the Earth's interior. Typically the temperature rises by about 25–30°C for every kilometre of depth. Rain and snowmelt seep slowly down through cracks in the rock, reach great depths and are heated there.
+
+Most Korean hot springs lie in granite. Even hard granite has cracks, faults and fractures created by movements of the earth over millions of years. The heated water rises again along these cracks. Long ago it reached the surface on its own, and people called such places "onjeong" (溫井), warm wells. Today most of it is pumped up through deep wells.
+
+## Most water is pumped from deep below
+
+Of the 550 wells in use, 381, or 69%, are deeper than 500 m. The older the spa town, the shallower the wells tend to be: the average depth is 207 m at Dongnae and 269 m at Onyang. The deepest is the Hogeun district in Seogwipo, Jeju, at 2,003 m.
+
+In a few places the water still rises by itself. Deokgu Hot Spring in Uljin, North Gyeongsang, is described as Korea's only naturally flowing hot spring. Water of about 42°C wells up at the source high in a valley of Eungbongsan and flows down through a pipe without being heated or cooled.
+
+## The legal definition: 25°C
+
+Korea's Hot Springs Act defines a hot spring as "warm water rising from underground at 25°C or above whose components meet the standards set by Presidential Decree". Harmful substances must stay under set limits, and a separate permit is needed to use the water commercially.
+
+25°C is far below body temperature. That is why many Korean springs are hot springs in law but feel lukewarm to the hand. Sorting all 1,111 wells by source temperature shows this clearly.
+
+@fig wells
+
+More than half, 615 wells, are between 25 and 30°C. This water is heated with a boiler before it goes into the baths. At the other end, 171 wells are hotter than 45°C, and that water has to be cooled or mixed before use. Among the springs that had visitors in 2025, the median source temperature is 28.5°C, and only 25 are above 40°C.
+
+@box note | Which hot spring is the hottest?
+Among the springs with visitors in 2025, the hottest source water is at Bugok in Changnyeong (78°C). Next come Dongnae in Busan (70.3°C), Mageumsan in Changwon (62.4°C), Haeundae in Busan (60°C), Yuseong in Daejeon (56°C), Onyang in Asan (54.5°C), Cheoksan in Sokcho (53.3°C) and Suanbo in Chungju (53°C). You will find this ranking as a chart again in Chapter 8.
+@end
+
+@chapter history | 1,700 years of hot spring stories | Chapter 3
+
+The recorded history of Korean hot springs goes back more than 1,700 years. Kings and scholars, colonial-era railway companies, honeymooners and school trips: in every age different people came to the springs for different reasons.
+
+@fig timeline
+
+## Hot springs shown by wounded animals
+
+Old hot springs share a familiar kind of legend. A wounded animal soaks in warm water, heals and leaves, and a person who saw it discovers the spring.
+
+In Dongnae, Busan, people tell of an old woman who saw a crane with an injured leg dip it in a spring and fly away healed, then cured her own sore leg in the same water. This is the "white crane legend". In Yuseong, Daejeon, a mother whose son had been badly wounded in the wars at the end of the Baekje kingdom saw a crane with a hurt wing bathe it in a pool of melted snow, and washed her son in the same water. In Deoksan, Yesan, a crane with injured wings and legs is said to have healed itself in warm water, a story said to appear in the writings of the scholar Yi I (Yulgok).
+
+It is not only cranes. At Baegam in Uljin, a hunter in the Silla period is said to have found a spring rising where a deer struck by his spear had lain down. At Deokgu, also in Uljin, hunters at the end of the Goryeo period followed a wounded wild boar that washed itself in a stream and ran off.
+
+## The first written records
+
+The earliest record appears in Dongsa gangmok, a history book of the late Joseon period, which says that a younger brother of King Seocheon of Goguryeo bathed in a hot spring around the year 286. Samguk yusa, the Memorabilia of the Three Kingdoms, says that in 683 Chungwon-gong, a high minister of Silla, bathed at the Dongnae hot spring.
+
+Sinjeung dongguk yeoji seungnam, an early Joseon geography, describes the Dongnae spring as hot enough to cook a chicken, and says the sick recover quickly after bathing in it. The geography section of the Annals of King Sejong lists 31 hot springs across the country. Place names you see all over Korea, such as Onyang (溫陽), Onsu (溫水), Onjeong-ri (溫井里) and Oncheon-dong (溫泉洞), mostly come from hot springs.
+
+## Onyang, the hot spring of kings
+
+The Goryeo royal family often visited the Pyeongju hot spring in Hwanghae Province, close to their capital Gaegyeong. The early Joseon kings also went to Pyeongju at first, but in 1396 King Taejo, the founder of Joseon, travelled to Onyang in Chungcheong Province, and the era of Onyang began.
+
+King Sejong, who suffered from several chronic illnesses, ordered a temporary palace with bath chambers to be built at Onyang, and it was completed in January 1433. A royal visit to a hot spring was called "onhaeng" (溫幸), and a palace built at a hot spring was called "ongung" (溫宮). According to the Annals, Sejong, Sejo, Hyeonjong, Sukjong and Yeongjo all visited Onyang.
+
+@box story | The Sinjeong stele and Yeonggoedae
+In 1463 King Sejo found a new spring near the Onyang palace and named it Sinjeong, the "sacred well". A stone stele recording the event was erected in 1476. In 1760 Crown Prince Sado practised archery while staying at Onyang, and in 1795 his son, King Jeongjo, raised a monument called Yeonggoedae on the spot. Both the stele and Yeonggoedae still stand in the grounds of the Onyang Tourist Hotel near Onyangoncheon Station.
+@end
+
+Royal visits were also a heavy burden on the region, which had to supply soldiers and food and repair roads and bridges. In return the kings held special civil service exams at Onyang or reduced local taxes.
+
+## Suanbo, on the scholars' road
+
+Suanbo in Chungju lay on the main road between the capital Hanyang (Seoul) and the Yeongnam region in the southeast. Scholars from Yeongnam travelling to the capital for the state exams are said to have chosen the Mungyeong Saejae pass on purpose, avoiding the Chupungnyeong and Jungnyeong passes. Chupungnyeong sounded like "falling like autumn leaves", and Jungnyeong like "sliding off like bamboo". After crossing Saejae, the scholars rested their tired bodies at Suanbo. That is why Suanbo is called the scholars' hot spring as well as "the king's hot spring".
+
+## Railways bring the modern spa
+
+From the late 19th century hot springs began to turn into tourist resorts. Japanese residents leased the Dongnae spring for development in 1898, and in 1907 a large inn, Bongnaegwan, opened at Dongnae. In 1915 a tram line began running between central Busan and the Dongnae spring. In the same year the Yuseong Hotel opened in Daejeon.
+
+At Onyang, Japanese capital built a hot spring inn on the old palace site in 1904. On 1 June 1922 a railway opened between Cheonan and Onyang Oncheon, together with Onyangoncheon Station; today's Janghang Line grew out of this line. In 1928 the railway company turned the inn on the palace site into a resort called Sinjeonggwan. The site later became a railway hotel and, in 1967, the Onyang Tourist Hotel.
+
+## Honeymoon hot springs
+
+After the Korean War, hot springs became the classic honeymoon destination. At a time when overseas travel was not free, newlyweds headed for Dongnae, Onyang, Dogo and later Bugok. Until Jeju Island took over as the honeymoon island in the 1980s, the inns in spa towns were always busy.
+
+Bugok in Changnyeong has a different story. Serious development began in 1972, after hot water was found under ground where falling snow melted at once. In 1979 Bugok Hawaii opened using this water. It was Korea's first all-in-one leisure resort, with a hotel, hot spring baths, indoor and outdoor pools and an amusement park, and "I went to Hawaii" became a joke meaning you had been to Bugok. As big water parks multiplied, Bugok Hawaii lost its visitors and closed in May 2017 after 38 years. The spa town itself is still busy: with about 3 million visits a year, it is Korea's second busiest hot spring.
+
+@img kto-128732 | Hot spring water parks started with Bugok Hawaii in 1979 and spread across the country. (Illustration: HANTANG)
+
+## New rules, and the crowds return
+
+The Hot Springs Act of 1981 brought hot springs under national regulation. In the 1990s new springs were developed all over the country and overseas travel became free, and the old spa towns lost visitors. Suanbo, which welcomed more than 3 million people a year in the 1980s and 1990s, saw its numbers fall sharply from this time. In March 2024 the 109-year-old Yuseong Hotel closed its doors.
+
+Meanwhile new schemes took hold. From 2009 the government began designating **national health hot springs** (gukmin boyang oncheon), facilities with the right water temperature and minerals, equipment and surroundings; there are nine as of 2026. In 2023 a new **Hot Spring City** scheme was launched to designate areas that can grow around their springs. Chungju (Suanbo), Asan (Onyang and Dogo) and Changnyeong (Bugok) were the first, and on 1 October 2026 Dongnae in Busan became the fourth.
+
+The springs have also come closer. At the end of 2024 Suanbooncheon Station opened on the Jungbu Naeryuk Line served by KTX-Eum trains, and on 1 January 2025 the Donghae Line began running through Uljin, so Deokgu and Baegam can now be reached by train.
+
+@box link | Read more on HANTANG
+Our hot springs guide tells more of this story with sources, and the bathhouse history guide continues with public baths and jjimjilbangs.
+→ Korean hot springs guide | https://hantang.kr/guide/hot-springs/
+→ History of the Korean bathhouse | https://hantang.kr/guide/history/
+→ Hot Spring Atlas | https://hantang.kr/baths/hot-spring-atlas/
+@end

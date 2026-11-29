@@ -252,6 +252,16 @@ D1 데이터베이스를 연결하기 전에는 로그인·후기·게시판 칸
 - 돌리는 순서: `tools/media/build.py` → `tools/cat/build.py` → `tools/onsen/build.py` → `tools/seo/build.py`.
 - 태국어·베트남어·러시아어 가이드는 원어민 검수를 거치지 않았습니다.
 
+## 온천 전자책 (tools/ebook/)
+
+무료 전자책 「한국 온천 가이드북」을 8개 언어 PDF·Word로 만들고 다운로드 페이지(`guide/hot-spring-ebook/`)를 생성합니다.
+
+- 원고: `tools/ebook/src/<언어>/1~4.txt` (지시어 문법은 `parse.py` 맨 위 설명 참고). 간체(zh-hans)는 `t2s.py`로 번체 원고에서 변환합니다.
+- 그림 글자·표지 문구: `tools/ebook/i18n/<언어>.json`, 그림 생성: `figs.py`
+- 빌드: `python3 tools/ebook/t2s.py && python3 tools/ebook/build.py en ja zh-hant zh-hans vi th ru ko` → `ebook/`에 PDF·DOCX 복사
+- 사이트 페이지·배너·사이트맵: `python3 tools/ebook/site.py`
+- Node 패키지(docx, qrcode, pretendard, @fontsource/hahmlet, @fontsource/noto-sans-thai)는 `EBOOK_NODE_MODULES` 경로에 있어야 합니다.
+
 ## 다음 단계 제안
 
 1. 도메인 연결 후 Google Search Console·네이버 서치어드바이저·Bing·다음·Yandex 등록과 sitemap 제출 (위 순서), 그리고 D1 연결로 회원·후기·게시판 켜기

@@ -1,0 +1,539 @@
+{
+ "lang": "en",
+ "html_lang": "en",
+ "font_body": "'Inter', 'Pretendard', sans-serif",
+ "font_head": "'Hahmlet', 'Inter', serif",
+ "font_fig": "Inter, Pretendard, sans-serif",
+ "docx_font": "Calibri",
+ "docx_font_head": "Georgia",
+ "title": "Korea Hot Spring Guidebook",
+ "subtitle": "From 1,700 years of stories to hot spring trips by train",
+ "cover_kicker": "HANTANG HOT SPRING GUIDEBOOK",
+ "edition": "First edition · December 2026",
+ "publisher": "HANTANG 한탕",
+ "cover_note": "438 hot springs · 15 top picks · 6 trips",
+ "footer": "Korea Hot Spring Guidebook · HANTANG",
+ "file": "hantang-korea-hot-spring-guidebook-en",
+ "toc": "Contents",
+ "part": "Part {n}",
+ "fig_label": "Figure",
+ "table_label": "Table",
+ "box": {
+  "tip": "Good to know",
+  "note": "One step further",
+  "story": "A story",
+  "warn": "Remember",
+  "link": "More on HANTANG"
+ },
+ "spot_go": "Getting there",
+ "route_label": "SUGGESTED TRIP",
+ "qr_hint": "Point your phone camera at a QR code to open the HANTANG website.",
+ "img_credit": "Illustration: HANTANG",
+ "unit_style": "mil",
+ "u_man": "",
+ "u_mil": "M",
+ "sido": {
+  "경북": "N. Gyeongsang",
+  "부산": "Busan",
+  "충남": "S. Chungcheong",
+  "경남": "S. Gyeongsang",
+  "전북": "N. Jeolla",
+  "강원": "Gangwon",
+  "경기": "Gyeonggi",
+  "대구": "Daegu",
+  "충북": "N. Chungcheong",
+  "대전": "Daejeon",
+  "전남": "S. Jeolla",
+  "울산": "Ulsan",
+  "제주": "Jeju",
+  "서울": "Seoul",
+  "인천": "Incheon",
+  "광주": "Gwangju",
+  "세종": "Sejong"
+ },
+ "onsen": {
+  "온양": "Onyang",
+  "부곡": "Bugok",
+  "석정": "Seokjeong (Gochang)",
+  "동래": "Dongnae",
+  "덕산": "Deoksan",
+  "보문": "Bomun (Gyeongju)",
+  "유성": "Yuseong",
+  "원동": "Wondong (Pohang)",
+  "수안보": "Suanbo",
+  "해운대": "Haeundae",
+  "마금산": "Mageumsan",
+  "척산": "Cheoksan",
+  "설악": "Seorak Waterpia",
+  "덕구": "Deokgu",
+  "백암": "Baegam",
+  "hogeun": "Hogeun (O'reve)",
+  "jungwon": "Jungwon",
+  "dongnae": "Dongnae",
+  "suanbo": "Suanbo",
+  "bugok": "Bugok",
+  "sanbang": "Sanbangsan",
+  "terme": "Terme Den",
+  "yeonsu": "Yeonsu"
+ },
+ "city": {
+  "seoul": "Seoul",
+  "busan": "Busan",
+  "daejeon": "Daejeon",
+  "daegu": "Daegu",
+  "jeju": "Jeju",
+  "pangyo": "Pangyo",
+  "gangneung": "Gangneung"
+ },
+ "spots_short": {
+  "1": "Onyang",
+  "2": "Dogo",
+  "3": "Suanbo",
+  "4": "Deoksan",
+  "5": "Yuseong",
+  "6": "Dongnae",
+  "7": "Haeundae",
+  "8": "Bugok",
+  "9": "Mageumsan",
+  "10": "Cheoksan · Seorak",
+  "11": "Deokgu",
+  "12": "Baegam",
+  "13": "Sanbangsan",
+  "14": "Seokmodo",
+  "15": "Bomun"
+ },
+ "figcap": {
+  "stats": "Korean hot springs in numbers (end of 2025)",
+  "trend": "Hot spring visits in Korea per year, 1999–2025",
+  "regions": "Hot spring visits by province (2025)",
+  "top10": "The ten busiest hot springs (2025)",
+  "facilities": "The 566 businesses permitted to use hot spring water, by type",
+  "geology": "How hot springs form without volcanoes",
+  "wells": "Hot spring wells by source temperature (1,111 nationwide)",
+  "timeline": "Korean hot spring history at a glance",
+  "thermo": "Source temperature and bath temperature are different",
+  "label": "How to read a hot spring analysis sign",
+  "types": "Hot springs by main component (235 springs with visitors in 2025)",
+  "ph": "Korean hot springs on the pH scale",
+  "swim": "Naked or swimsuit?",
+  "steps": "Using a hot spring in eight steps",
+  "etiquette": "Hot spring dos and don'ts",
+  "map": "HANTANG's 15 hot spring picks",
+  "chooser": "Find the right hot spring for you",
+  "hot10": "The ten hottest source waters (springs with visitors in 2025)",
+  "transit": "Hot springs by public transport",
+  "calendar": "Hot spring calendar by season",
+  "platform": "What you can do on HANTANG"
+ },
+ "fig": {
+  "stats": {
+   "items": [
+    [
+     "438",
+     "Sites with hot springs",
+     "In 17 provinces and cities"
+    ],
+    [
+     "60.2M",
+     "Visits in 2025",
+     "Back to pre-pandemic level"
+    ],
+    [
+     "1,111",
+     "Hot spring wells",
+     "550 in use"
+    ],
+    [
+     "566",
+     "Permitted businesses",
+     "Bathhouses, hotels, resorts"
+    ],
+    [
+     "28.5°C",
+     "Median source temp.",
+     "235 springs with visitors"
+    ],
+    [
+     "78°C",
+     "Hottest source water",
+     "Bugok, Changnyeong"
+    ]
+   ]
+  },
+  "trend": {
+   "title": "Visits per year",
+   "covid": "COVID-19"
+  },
+  "regions": {
+   "title": "Visits in 2025"
+  },
+  "top10": {
+   "title": "District · province, visits in 2025 (colour = source temperature)"
+  },
+  "hot10": {
+   "title": "Source temperature"
+  },
+  "facilities": {
+   "bath": "Bathhouse",
+   "both": "Bath + lodging",
+   "lodge": "Lodging",
+   "other": "Other",
+   "center": "businesses",
+   "desc": [
+    "Neighbourhood hot spring baths and saunas",
+    "Hot spring hotels and inns with a large bath",
+    "Hotels and condos using spring water in rooms",
+    "Cosmetics, resorts, hospitals, golf courses"
+   ]
+  },
+  "types": {
+   "bicarb": "Bicarbonate",
+   "chloride": "Chloride",
+   "sulfate": "Sulphate",
+   "unknown": "No record",
+   "center": "springs",
+   "desc": [
+    "Clear, silky signature Korean water. Onyang, Suanbo, Deoksan, Deokgu",
+    "Salty water. Dongnae, Haeundae, Yuseong, Mageumsan",
+    "Rare water. Bugok, Wondong in Pohang"
+   ]
+  },
+  "wells": {
+   "title": "Number of wells",
+   "use": [
+    "Heated before use",
+    "Warm pools heated, cool pools as is",
+    "Heated a little",
+    "Bath temperature without heating",
+    "Cooled or mixed before use"
+   ]
+  },
+  "thermo": {
+   "raw": "Source temperature (measured at the well)",
+   "legal": "25°C legal minimum",
+   "median": "28.5°C median",
+   "onyang": "54.5°C Onyang",
+   "dongnae": "70.3°C Dongnae",
+   "bugok": "78°C Bugok",
+   "bath": "Bath temperature (the water you get into)",
+   "cold": "Cold pool",
+   "hot": "Warm and hot pools",
+   "body": "Body 36.5°C",
+   "heat": "Cool sources are heated",
+   "cool": "Hot sources are cooled"
+  },
+  "label": {
+   "sign": "Hot spring analysis",
+   "r_temp": "Source temp.",
+   "r_type": "Water type",
+   "r_depth": "Well depth",
+   "read": "How to read it",
+   "cation": "Before the dash: main cation (sodium)",
+   "anion": "After the dash: main anion (bicarbonate)",
+   "paren": "Brackets show the second most abundant ions: mainly calcium and chloride, then sodium and bicarbonate."
+  },
+  "ph": {
+   "neutral": "Neutral",
+   "acid": "← Acidic",
+   "alk": "Alkaline →",
+   "silky": "pH 8.5+: silky alkaline water"
+  },
+  "swim": {
+   "a_title": "Public bath",
+   "a_sub": "Men and women separate; hot spring bath halls",
+   "a_rule": "Naked",
+   "a_note": "No swimsuit, no underwear. Wash before you get in.",
+   "b_title": "Water park · outdoor pool",
+   "b_sub": "Hot spring pools shared by men and women",
+   "b_rule": "Swimsuit",
+   "b_note": "Some require a swim cap. Check the sign at the entrance.",
+   "c_title": "Family bath (gajoktang)",
+   "c_note": "A private bath rented by the hour. Great for families, couples and the nudity-shy."
+  },
+  "steps": [
+   "Shoes off, into the shoe locker",
+   "Pay and get your key",
+   "Undress completely",
+   "Wash before you soak",
+   "Start with the warm pool",
+   "Pool, sauna, rest, repeat",
+   "Get a scrub if you like",
+   "Rinse, dry off, leave"
+  ],
+  "etiquette": {
+   "do_t": "Do",
+   "dont_t": "Don't",
+   "do": [
+    "Wash with soap before any pool",
+    "Tie up long hair",
+    "Drink water now and then",
+    "Dry off before the changing room"
+   ],
+   "dont": [
+    "Put your towel in the water",
+    "Take photos or videos",
+    "Soap or shave in the pool",
+    "Bathe after drinking alcohol"
+   ]
+  },
+  "timeline": {
+   "eras": {
+    "old": "Three Kingdoms · Goryeo",
+    "joseon": "Joseon",
+    "modern": "Modern",
+    "now": "Today"
+   },
+   "events": [
+    [
+     "286",
+     "Earliest record: a brother of King Seocheon of Goguryeo bathes in a hot spring",
+     "old"
+    ],
+    [
+     "683",
+     "Silla minister Chungwon-gong bathes at Dongnae (Samguk yusa)",
+     "old"
+    ],
+    [
+     "1396",
+     "King Taejo of Joseon travels to Onyang",
+     "joseon"
+    ],
+    [
+     "1433",
+     "Onyang royal hot spring palace completed under King Sejong",
+     "joseon"
+    ],
+    [
+     "1795",
+     "King Jeongjo builds Yeonggoedae at Onyang for Crown Prince Sado",
+     "joseon"
+    ],
+    [
+     "1915",
+     "Tram to Dongnae opens in Busan; Yuseong Hotel opens",
+     "modern"
+    ],
+    [
+     "1922",
+     "Onyangoncheon Station opens; start of today's Janghang Line",
+     "modern"
+    ],
+    [
+     "1972",
+     "Serious development begins at Bugok",
+     "now"
+    ],
+    [
+     "1979",
+     "Bugok Hawaii opens: the water park era",
+     "now"
+    ],
+    [
+     "1981",
+     "Hot Springs Act passed",
+     "now"
+    ],
+    [
+     "2009",
+     "First national health hot spring designated",
+     "now"
+    ],
+    [
+     "2023",
+     "Chungju, Asan, Changnyeong: first Hot Spring Cities",
+     "now"
+    ],
+    [
+     "2025",
+     "Donghae Line brings trains to Uljin's springs",
+     "now"
+    ],
+    [
+     "2026",
+     "Dongnae becomes the fourth Hot Spring City",
+     "now"
+    ]
+   ]
+  },
+  "geology": {
+   "rain": "Rain and snow soak into the ground",
+   "seep": "Water sinks deep through cracks in the rock",
+   "granite": "Granite",
+   "rise": "Heated water rises along a fault",
+   "well": "Pumped up through a well",
+   "spring": "Hot spring",
+   "heat": "Heat from the Earth",
+   "gradient": "About 25–30°C hotter for every kilometre down"
+  },
+  "map": {
+   "legend": "Four hot spring regions",
+   "chung": "Chungcheong: 1–2 hrs from Seoul",
+   "se": "Southeast: Busan and around",
+   "east": "East coast: mountains and sea",
+   "jeju": "Jeju: volcanic carbonated springs"
+  },
+  "chooser": [
+   [
+    "I don't have a car",
+    "Onyang, Yuseong, Dongnae, Haeundae (walk from the station)"
+   ],
+   [
+    "I'm not ready to be naked",
+    "Water parks or family baths: Deoksan, Dogo, Seorak, Bugok"
+   ],
+   [
+    "I want really hot water",
+    "Bugok 78°C, Dongnae 70.3°C, Mageumsan 62.4°C"
+   ],
+   [
+    "I want to relax in nature",
+    "Deokgu, Baegam, Cheoksan and Osaek, Suanbo"
+   ],
+   [
+    "I want unusual water",
+    "Carbonated: Sanbangsan, Neungam / Sulphur: Dogo"
+   ],
+   [
+    "I want some history too",
+    "Onyang palace site, Dongnae stele, Suanbo scholars' road"
+   ]
+  ],
+  "transit": {
+   "e_onyang": "Line 1 · ITX, 1 hr 30",
+   "e_deoksan": "Express bus, ~2 hrs",
+   "e_suanbo": "KTX-Eum, 1 hr 20",
+   "e_yuseong": "Metro, 20 min",
+   "e_bugok": "Intercity bus, 1 hr",
+   "e_busan": "Busan Metro Lines 1, 2",
+   "e_sokcho": "Express bus, 2 hrs 30",
+   "e_uljin": "Donghae Line + bus",
+   "e_ktx": "KTX ~1 hr",
+   "rail": "Train, subway",
+   "bus": "Bus",
+   "note": "Approximate times for the second half of 2026. Check again before you travel."
+  },
+  "calendar": {
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+   ],
+   "rows": [
+    [
+     "High season",
+     [
+      [
+       11,
+       1,
+       "Winter peak",
+       "winter"
+      ]
+     ]
+    ],
+    [
+     "Snow & sea views",
+     [
+      [
+       11,
+       1,
+       "Outdoor baths",
+       "winter"
+      ]
+     ]
+    ],
+    [
+     "Festivals",
+     [
+      [
+       2,
+       4,
+       "Suanbo, Bugok festivals",
+       "fest"
+      ],
+      [
+       7,
+       7,
+       "Baegam",
+       "fest"
+      ]
+     ]
+    ],
+    [
+     "Blossoms",
+     [
+      [
+       4,
+       4,
+       "Yuseong",
+       "spring"
+      ]
+     ]
+    ],
+    [
+     "Water parks",
+     [
+      [
+       5,
+       7,
+       "Swimsuit summer",
+       "summer"
+      ]
+     ]
+    ],
+    [
+     "Mountains",
+     [
+      [
+       8,
+       10,
+       "Autumn hikes + soak",
+       "autumn"
+      ]
+     ]
+    ]
+   ]
+  },
+  "platform": {
+   "items": [
+    [
+     "5,640",
+     "Baths & jjimjilbangs"
+    ],
+    [
+     "438",
+     "Hot Spring Atlas"
+    ],
+    [
+     "8 languages",
+     "First visit, etiquette, tattoos"
+    ],
+    [
+     "Show-This cards",
+     "Show your screen"
+    ],
+    [
+     "Community",
+     "Travellers' Q&A"
+    ],
+    [
+     "HANTANG Online",
+     "Bathhouse game"
+    ],
+    [
+     "Free listings",
+     "For owners"
+    ]
+   ]
+  }
+ }
+}

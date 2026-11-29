@@ -1,0 +1,149 @@
+@part 2 | Tận hưởng suối nước nóng đúng cách | Đọc hiểu nước, nắm thứ tự, thư thả ngâm mình | kto-701642
+
+@chapter water | Cách đọc thông tin về nước suối nóng | Chương 4
+
+Ở suối nước nóng, lối vào hoặc phòng thay đồ thường treo một bảng thông tin dày đặc con số: nhiệt độ, thành phần, pH và cả một danh sách dài tên khoáng chất. Thoạt nhìn như mật mã, nhưng chỉ cần biết vài điều, bạn có thể đoán nước sẽ mang lại cảm giác thế nào và đã được xử lý ra sao trước khi vào bồn.
+
+## Nhiệt độ nguồn không phải nhiệt độ bồn
+
+Con số trên bảng thường là **nhiệt độ nguồn**, đo tại giếng, không phải nhiệt độ của bồn bạn ngâm. Nguồn 30°C không có nghĩa chỉ có bồn âm ấm, và 78°C cũng không có nghĩa bạn phải ngâm trong nước sôi.
+
+@fig thermo
+
+Ở nhà tắm Hàn Quốc, "ontang" (bồn ấm) thường 38–40°C, "yeoltang" (bồn nóng) khoảng 42°C. Nước nguồn thấp hơn thì được đun nóng, cao hơn thì được làm nguội hoặc pha thêm. Vì vậy, nhiệt độ nguồn cao thực chất có nghĩa là "nước có thể vào thẳng bồn mà không cần nồi hơi". Đó là lý do những người mê suối nóng rất quan tâm đến con số này.
+
+## Na-HCO₃ nghĩa là gì?
+
+Báo cáo của chính phủ và bảng thông tin ghi tính chất của nước bằng ký hiệu ngắn như Na-HCO₃. Trước dấu gạch là ion dương (cation) nhiều nhất trong nước, sau dấu gạch là ion âm (anion) nhiều nhất.
+
+@fig label
+
+Đôi khi có thêm ngoặc đơn. Ca(Na)-Cl(HCO₃) nghĩa là thành phần chính là canxi và clorua, tiếp theo là natri và hydrocarbonat. Dưới đây là những ký hiệu hay gặp.
+
+@table | Ký hiệu thường gặp trên bảng thông tin
+Ký hiệu | Ý nghĩa | Cảm giác khi ngâm
+Na, Ca, Mg | Natri, canxi, magie (cation) |
+HCO₃ | Ion hydrocarbonat (bicarbonat) | Mượt, mềm
+Cl | Clorua | Mặn, giữ ấm lâu
+SO₄ | Sunfat | Loại nước hiếm
+Lưu huỳnh | Hydro sunfua | Mùi trứng luộc
+Cacbonic, CO₂ tự do | Khí CO₂ hòa tan trong nước | Bọt li ti bám trên da
+Silica, axit metasilicic | Hợp chất silic |
+@end
+
+Những cụm như "suối nóng germanium" thường thấy trên quảng cáo không được dùng trong cách phân loại nước của báo cáo chính phủ. Hãy xem đó là lời giới thiệu của cơ sở.
+
+## Bốn gương mặt của nước suối nóng Hàn Quốc
+
+Trong 235 suối có khách năm 2025, có 146 nơi thành phần chính là hydrocarbonat, 64 nơi là clorua và 22 nơi là sunfat. Cứ mười nơi thì sáu nơi là suối bicarbonat.
+
+@fig types
+
+**Suối bicarbonat.** Nước natri bicarbonat, thường được gọi là "suối nóng kiềm", là loại nước tiêu biểu của Hàn Quốc. Nước thường trong, không mùi, chạm vào da thấy trơn mượt. Onyang, Suanbo, Deoksan, Cheoksan, Seorak, Baegam và Deokgu đều là loại nước này.
+
+**Suối clorua.** Còn gọi là suối muối, nếm thấy mặn. Loại này phổ biến ở vùng biển như Busan, nhưng cũng có ở một số suối nóng trong nội địa. Dongnae, Haeundae, Mageumsan, Yuseong và Bomun ở Gyeongju đều là suối clorua. "Haesu oncheon" (suối nóng nước biển) dùng nước ngầm mặn từ giếng được cấp phép, khác với "haesutang" là bơm nước biển lên đun nóng.
+
+**Suối sunfat.** Loại hiếm. Bugok, suối nóng nhất Hàn Quốc, là suối natri sunfat có chút lưu huỳnh. Wondong và Baden-Baden ở Pohang cũng là suối sunfat.
+
+**Suối lưu huỳnh và suối cacbonic.** Không nhiều suối ghi riêng thành phần lưu huỳnh: Dogo ở Asan, suối Uri Sulphur ở Jayang-dong (Seoul) và Mungang ở Chungju. Suối cacbonic còn hiếm hơn và nước thường mát. Tiêu biểu là Neungam ở Angseong (Chungju), Osaek ở cửa nam núi Seoraksan, Sanbangsan và O'reve ở Jeju.
+
+## pH: vì sao nước trơn mượt
+
+pH 7 là trung tính; số càng lớn càng kiềm, càng nhỏ càng axit. Trên 8,5 là kiềm rõ rệt, và đó thường là thứ nước người ta khen "mềm", "trơn".
+
+@fig ph
+
+Suối nước nóng Hàn Quốc phần lớn có tính kiềm, có nơi vượt xa 9: Yeonsu-dong ở Chungju (pH 9,96), Dadae ở Busan (9,79), Solgi ở Cheongsong (9,78), Terme Den ở Icheon (9,67). Ở đầu bên kia là các suối cacbonic hơi axit: khu Hogeun (O'reve) ở Jeju pH 6,05, Jungwon ở Angseong 6,22. Phần lớn thị trấn suối nóng nổi tiếng nằm trong khoảng 7,5 đến 9.
+
+## Suối nước nóng dưỡng sinh quốc gia được công nhận điều gì?
+
+Bộ Hành chính và An ninh công nhận một số cơ sở là **suối nước nóng dưỡng sinh quốc gia**. Nước nguồn phải từ 35°C trở lên, hoặc từ 25°C trở lên và có thành phần có lợi đạt mức nhất định; cơ sở còn phải có bể tập vận động, chỗ lưu trú và môi trường xung quanh sạch, yên tĩnh. Có thể coi đây là nhãn chất lượng cho cả cơ sở, chứ không phải công nhận tác dụng chữa bệnh.
+
+@table | 9 suối nước nóng dưỡng sinh quốc gia (2026)
+Tên | Địa điểm | Nguồn | Lượt khách 2025
+Splash Resom | Deoksan, Yesan, Nam Chungcheong | 49,6°C | 1,08 triệu
+Paradise Spa Dogo | Dogo, Asan, Nam Chungcheong | 35,1°C | 0,90 triệu
+Deokgu Hot Spring Hotel & Resort | Uljin, Bắc Gyeongsang | 42,3°C | 0,67 triệu
+Mageumsan Wontang | Changwon, Nam Gyeongsang | 50,1°C | 0,44 triệu
+Seorak Waterpia | Sokcho, Gangwon | 50,7°C | 0,43 triệu
+Geojedo Seawater Health Spa | Geoje, Nam Gyeongsang | 34°C | 0,38 triệu
+Donghae Health Spa Convention Hotel | Donghae, Gangwon | 25,7°C | 0,13 triệu
+Club D Oasis | Haeundae, Busan | 42°C | 0,10 triệu
+O'reve Hot Spring & Spa | Seogwipo, Jeju | 25,3°C | 0,075 triệu
+@end
+
+Nhiệt độ trong bảng là giá trị báo cáo ghi cho từng cơ sở, nên có thể khác với nhiệt độ chung của cả khu.
+
+@box warn | Suối nước nóng không phải là thuốc
+Suối nào cũng có những lời đồn như "tốt cho đau dây thần kinh", "khỏi bệnh ngoài da". Nhưng báo cáo của chính phủ không nói nước suối nóng chữa được bệnh, và cuốn sách này cũng chỉ kể lại những lời đồn ấy như câu chuyện. Nếu thấy không khỏe, hãy đến bệnh viện trước.
+@end
+
+@chapter howto | Lần đầu đi suối nước nóng Hàn Quốc | Chương 5
+
+Phần lớn suối nước nóng Hàn Quốc vận hành theo kiểu nhà tắm công cộng, nên cách tận hưởng suối nước nóng gần giống hệt cách dùng nhà tắm Hàn Quốc. Chỉ cần biết thứ tự, lần đầu cũng chẳng khó.
+
+## Khỏa thân hay mặc đồ bơi?
+
+Điều đầu tiên cần biết: **khu tắm chung** chia riêng nam nữ thì **khỏa thân**, còn **công viên nước và bể suối nóng ngoài trời** dùng chung nam nữ thì **mặc đồ bơi**. Nhiều khu nghỉ dưỡng lớn có cả hai.
+
+@fig swim
+
+Nếu chưa quen khỏa thân trước người lạ, hãy chọn công viên nước suối khoáng nóng nơi mọi người mặc đồ bơi, hoặc thuê **phòng tắm gia đình (gajoktang)** theo giờ. Phòng tắm gia đình có nhiều ở các thị trấn suối nóng như Bugok, Cheoksan, Mageumsan, Haeundae, rất hợp cho cặp đôi, gia đình và du khách có hình xăm.
+
+## Các bước sử dụng
+
+@fig steps
+
+1. **Cởi giày.** Cất vào tủ giày ở lối vào và giữ chiếc chìa khóa nhỏ.
+2. **Trả tiền, nhận chìa khóa.** Ở quầy, bạn đưa chìa khóa tủ giày để đổi lấy chìa khóa tủ đồ. Có nơi dùng chìa khóa đeo tay để ghi lại tiền đồ uống hay kỳ cọ bên trong, ra về mới thanh toán một lần.
+3. **Cởi hết quần áo.** Ở khu tắm chung không mặc cả đồ lót. Chẳng ai nhìn đâu, đừng lo.
+4. **Tắm sạch trước khi ngâm.** Ngồi ở vòi sen và dùng xà phòng tắm sạch toàn thân. Đây là quy tắc quan trọng nhất của nhà tắm Hàn Quốc.
+5. **Ngâm mình vào bồn.** Bắt đầu từ bồn âm ấm rồi chuyển sang bồn nóng để cơ thể không bị sốc.
+6. **Nghỉ và lặp lại.** Đi lại giữa bồn nóng, phòng xông hơi, bồn lạnh và chỗ nghỉ theo nhịp của mình. Nhớ uống nước giữa chừng.
+7. **Kỳ cọ nếu muốn.** Kỳ cọ (sesin) là dịch vụ tính phí riêng. Đăng ký ở quầy hoặc với người kỳ cọ.
+8. **Tráng người, lau khô rồi ra.** Cuối cùng tráng lại dưới vòi sen và lau khô người trước khi vào phòng thay đồ.
+
+## Phép lịch sự nên giữ
+
+@fig etiquette
+
+- Luôn tắm sạch trước khi xuống bồn.
+- Không để khăn rơi vào nước; đội lên đầu hoặc để bên ngoài bồn.
+- Buộc tóc dài để tóc không chạm nước.
+- Không dùng xà phòng, cạo râu hay giặt đồ trong bồn.
+- Không chụp ảnh, quay phim; cũng không dùng camera điện thoại trong phòng thay đồ.
+- Lau khô người trước khi quay lại phòng thay đồ.
+- Nói nhỏ nhẹ. Gật đầu chào người bên cạnh là điều rất tự nhiên.
+
+@box tip | Nếu bạn có hình xăm
+Quy định về hình xăm ở nhà tắm và suối nước nóng Hàn Quốc mỗi nơi một khác. Nhà tắm khu dân cư thường không để ý mấy, nhưng một số khu nghỉ dưỡng và công viên nước yêu cầu che hình xăm hoặc từ chối vào. Trên thẻ thông tin của HANTANG, nơi nào cũng ghi rõ quy định hình xăm. Nếu lo lắng, bạn có thể thuê phòng tắm gia đình.
+@end
+
+## Nên mang theo
+
+@table | Danh sách đồ cần mang
+Đồ dùng | Cần ở đâu | Ghi chú
+Đồ bơi | Công viên nước, bể ngoài trời | Có nơi cho thuê, nhưng tự mang cho chắc
+Dây buộc tóc | Khu tắm chung | Tóc dài phải buộc lên
+Khăn nhỏ | Bể ngâm chân miễn phí | Để lau chân sau khi ngâm
+Đồ vệ sinh cá nhân | Khu tắm chung | Thường có xà phòng, dầu gội; bàn chải hay phải mua
+Nước uống | Mọi nơi | Uống thường xuyên, trong và ngoài bồn
+Thẻ giao thông, thẻ tín dụng | Di chuyển, trả tiền | Nhà tắm nhỏ có thể chỉ nhận tiền mặt
+@end
+
+## Ngâm mình mà vẫn giữ sức khỏe
+
+Nước suối nóng suy cho cùng vẫn là nước nóng. Đừng ngâm quá lâu một lần: ngâm khoảng 10–15 phút rồi lên nghỉ, sau đó lặp lại. Không nên xuống bồn sau khi uống rượu, khi quá đói hoặc ngay sau bữa ăn. Nếu chóng mặt hay tim đập nhanh, hãy lên ngay, nghỉ ngơi và uống nước. Người có vấn đề về tim mạch, huyết áp hoặc đang mang thai nên hỏi ý kiến bác sĩ trước.
+
+## Cũng có bể ngâm chân miễn phí
+
+Có những nơi bạn có thể trải nghiệm suối nước nóng mà không cần cởi đồ. Quảng trường trước ga Onyangoncheon, công viên Multang ở Suanbo, công viên suối nước nóng Yuseong, khu suối nóng Dongnae, công viên ngâm chân Cheoksan ở Sokcho và thị trấn suối nóng Bugok đều có bể ngâm chân ai cũng dùng được. Chỉ cần ghé ngâm chân một lát giữa hành trình là đã đỡ mỏi rất nhiều. Giờ mở cửa và mùa hoạt động mỗi nơi một khác, hãy kiểm tra trước.
+
+@img yeonnam-scrub | Kỳ cọ (sesin) là tinh hoa của văn hóa tắm Hàn Quốc, và ở suối nước nóng cũng có. (Minh họa: HANTANG)
+
+@box link | Xem thêm trên HANTANG
+Các bài hướng dẫn của chúng tôi giải thích từng bước cho lần đầu, quy định hình xăm, cách kỳ cọ và những câu tiếng Hàn cần dùng, kèm hình minh họa.
+→ Lần đầu đến jjimjilbang | https://hantang.kr/vi/guide/first-visit/
+→ Phép lịch sự ở nhà tắm | https://hantang.kr/vi/guide/etiquette/
+→ Hình xăm và nhà tắm Hàn Quốc | https://hantang.kr/vi/guide/tattoos/
+@end

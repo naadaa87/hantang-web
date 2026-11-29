@@ -1,0 +1,173 @@
+@front preface | Lời mở đầu
+
+Nhiều du khách ngạc nhiên khi biết Hàn Quốc có suối nước nóng. Ở đây không có núi lửa đang hoạt động, và nhắc đến suối nước nóng ở châu Á, người ta thường nghĩ ngay đến Nhật Bản. Thế nhưng người Hàn đã ngâm mình trong suối nước nóng hơn 1.700 năm. Các vị vua lưu lại suối nước nóng để chữa bệnh, các sĩ tử nghỉ chân ở làng suối nóng trên đường lên kinh ứng thí, còn thế hệ cha mẹ chúng tôi thì đi suối nước nóng hưởng tuần trăng mật. Ngày nay, suối nước nóng Hàn Quốc vẫn đón hơn 60 triệu lượt khách mỗi năm.
+
+HANTANG là dịch vụ giúp du khách nước ngoài tự tin tận hưởng nhà tắm công cộng, jjimjilbang và phòng xông hơi của Hàn Quốc. Nói chuyện về nhà tắm một lúc, câu chuyện nào rồi cũng chuyển sang suối nước nóng. "Từ Seoul có đi tàu đến suối nước nóng được không?" "Suối nước nóng Hàn Quốc khác onsen Nhật Bản ở điểm nào?" "Chữ Na-HCO₃ trên bảng thông tin nghĩa là gì?" Chúng tôi thường xuyên nhận được những câu hỏi như vậy, và cuốn sách này gom tất cả câu trả lời vào một chỗ.
+
+Các con số trong sách dựa trên báo cáo "Hiện trạng suối nước nóng toàn quốc 2026" do Bộ Hành chính và An ninh Hàn Quốc công bố vào tháng 7 năm 2026 (số liệu tính đến ngày 31/12/2025). Về lịch sử, chúng tôi chỉ đưa vào những nội dung đã kiểm chứng được trong Biên niên sử triều Joseon, Bách khoa toàn thư Văn hóa Dân tộc Hàn Quốc, cùng tài liệu của chính quyền địa phương và bảo tàng. Truyền thuyết được ghi rõ là truyền thuyết, còn công dụng chữa bệnh chỉ được nhắc tới như lời truyền miệng.
+
+Bạn có thể đọc từ đầu đến cuối, hoặc nếu đã chọn được nơi muốn đến, hãy mở ngay phần giới thiệu suối nước nóng ở Phần 3. Quét mã QR trong sách để xem thông tin mới nhất trên trang web HANTANG. Mong rằng khoảnh khắc bạn thả mình vào làn nước ấm sẽ trở thành kỷ niệm ấm áp nhất trong chuyến đi Hàn Quốc.
+
+Đội ngũ HANTANG
+
+@front guide | Cách dùng cuốn sách này
+
+@table | Nguồn của các con số trong sách
+Mục | Nguồn
+Số suối nước nóng, nhiệt độ, loại nước, pH | Bộ Hành chính và An ninh, "Hiện trạng suối nước nóng toàn quốc 2026" (tính đến 31/12/2025)
+Lượt khách | Lượt khách cả năm 2025 trong cùng báo cáo
+Giao thông | Lịch chạy nửa cuối năm 2026. Hãy kiểm tra lại trên ứng dụng Korail hoặc ứng dụng đặt vé xe buýt trước khi đi.
+Giá vé, giờ mở cửa | Không in trong sách vì thay đổi thường xuyên. Xem trang của từng cơ sở trên HANTANG.
+@end
+
+**Nhiệt độ nguồn** là nhiệt độ của nước bơm lên từ giếng, không phải nhiệt độ của bồn tắm mà bạn ngâm. Chương 4 giải thích kỹ sự khác biệt này.
+
+**Lượt khách** là tổng của cả khu suối nước nóng. Một khu có thể gồm nhiều khách sạn, nhà tắm và công viên nước.
+
+**Tên suối nước nóng** theo tên khu trong báo cáo của chính phủ. Từng cơ sở trong khu được giới thiệu trong phần nội dung.
+
+@qrs
+https://hantang.kr/vi/ | Trang chủ HANTANG | 5.640 nhà tắm, jjimjilbang, suối nóng
+https://hantang.kr/vi/baths/hot-spring-atlas/ | Bản đồ tổng hợp suối nóng | 438 điểm: nhiệt độ, loại nước
+@end
+
+@toc
+
+@part 1 | Làm quen với suối nước nóng Hàn Quốc | Những con số, lòng đất và 1.700 năm câu chuyện | kto-2757569
+
+@chapter numbers | Suối nước nóng Hàn Quốc qua những con số | Chương 1
+
+Hàn Quốc có bao nhiêu suối nước nóng? Mỗi năm, Bộ Hành chính và An ninh khảo sát và công bố hiện trạng suối nước nóng trên cả nước. Mở báo cáo mới nhất, "Hiện trạng suối nước nóng toàn quốc 2026", chỉ vài con số là đủ thấy rõ bức tranh.
+
+@fig stats
+
+Tính đến cuối năm 2025, cả nước có 438 nơi đã phát hiện suối nước nóng. Có 1.111 giếng khoan để đưa nước nóng lên, trong đó 550 giếng đang được sử dụng. 566 cơ sở được cấp phép dùng nước suối nóng, và trong năm 2025 có tổng cộng 60,2 triệu lượt khách. Dân số Hàn Quốc khoảng hơn 51 triệu người, tức là trung bình mỗi người đi suối nước nóng hơn một lần trong năm.
+
+## Trở lại mức trước đại dịch
+
+Lượt khách đến suối nước nóng tăng đều trong nhiều năm: từ 43,7 triệu năm 1999 lên 63,0 triệu năm 2015, và đạt đỉnh 63,8 triệu vào năm 2019. Rồi đại dịch COVID-19 ập đến, năm 2021 chỉ còn 34,4 triệu, giảm gần một nửa.
+
+@fig trend
+
+Sau đó, sự phục hồi diễn ra rất nhanh: 47,1 triệu năm 2023, 59,1 triệu năm 2024 và 60,2 triệu năm 2025, gần như bằng mức trước đại dịch. Ngay cả khi người Hàn đã có thể tự do đi nước ngoài trở lại, số người đến suối nước nóng lại còn tăng.
+
+## Vùng nào đông khách nhất?
+
+Năm 2025 có 235 suối nước nóng đón khách. Cộng theo tỉnh, thành phố, Bắc Gyeongsang dẫn đầu với 13,5 triệu lượt, tiếp theo là Busan (10,4 triệu), Nam Chungcheong (9,1 triệu) và Nam Gyeongsang (6,3 triệu). Bắc Gyeongsang có nhiều suối nước nóng nổi tiếng rải rác ở Gyeongju, Pohang và Uljin như Deokgu, Baegam; Busan có hai suối nước nóng giữa lòng thành phố là Dongnae và Haeundae; còn Nam Chungcheong là vành đai suối nước nóng gồm Onyang, Dogo, Asan và Deoksan.
+
+@fig regions
+
+## Hàng triệu lượt khách cho một suối nước nóng
+
+Xét theo từng khu, Onyang ở Asan đông nhất với 3,52 triệu lượt, tiếp đến là Bugok ở Changnyeong (3,01 triệu), Seokjeong ở Gochang (2,73 triệu), Dongnae ở Busan (1,96 triệu) và Deoksan ở Yesan (1,94 triệu). Bảy trong mười nơi đứng đầu là những thị trấn suối nước nóng lâu đời, có lịch sử hàng chục năm.
+
+@fig top10
+
+## Suối nước nóng Hàn Quốc trông như thế nào?
+
+Chia 566 cơ sở được cấp phép theo loại hình: 204 nhà tắm (36%), 170 nơi vừa là nhà tắm vừa là chỗ lưu trú (30%), 149 cơ sở lưu trú (26,3%). Phần còn lại là cơ sở sản xuất mỹ phẩm, khu nghỉ dưỡng và khu cắm trại, bệnh viện, sân golf và hồ bơi.
+
+@fig facilities
+
+Thông điệp rất rõ: phần lớn suối nước nóng Hàn Quốc là **nhà tắm công cộng** hoặc **khu tắm lớn của khách sạn suối nước nóng**. Thay vì hình dung một ryokan Nhật Bản với bồn tắm ngoài trời riêng cho từng phòng, hãy nghĩ đến một nhà tắm công cộng rộng với nhiều bể ngâm, phòng xông hơi và giường kỳ cọ. Thêm vào đó là các công viên nước suối khoáng nóng, nơi mọi người đều mặc đồ bơi.
+
+@box tip | Không phải tấm biển "oncheon" nào cũng là suối nước nóng
+Nhiều nhà tắm cũ trong khu dân cư có chữ "oncheon" (suối nước nóng) trong tên. Chỉ nhìn biển hiệu thì không thể biết nơi đó có dùng nước suối nóng được cấp phép hay không. Bản đồ tổng hợp suối nước nóng của HANTANG chỉ liệt kê các khu có trong báo cáo của chính phủ và những cơ sở dùng nước của các khu đó.
+@end
+
+@chapter geology | Không có núi lửa, sao lại có suối nước nóng? | Chương 2
+
+Hàn Quốc không có núi lửa đang hoạt động. Jeju và Ulleungdo là đảo núi lửa nhưng đã yên lặng từ rất lâu, còn suối nước nóng trên đất liền hầu như không liên quan đến núi lửa. Dù vậy, khoan đủ sâu thì nước ấm vẫn trào lên. Bí mật nằm ở sức nóng sâu trong lòng đất và những khe nứt trong đá.
+
+@fig geology
+
+## Từ nước mưa thành suối nước nóng
+
+Càng xuống sâu, lòng đất càng nóng do nhiệt từ bên trong Trái Đất. Thông thường, cứ xuống sâu 1 km thì nhiệt độ tăng khoảng 25–30°C. Nước mưa và tuyết tan thấm chậm qua các khe đá, xuống tới độ sâu lớn và được làm nóng ở đó.
+
+Phần lớn suối nước nóng Hàn Quốc nằm trong vùng đá granit. Ngay cả granit cứng cũng có đứt gãy và khe nứt hình thành qua hàng triệu năm vận động của vỏ Trái Đất. Nước đã được làm nóng lại theo các khe nứt này đi lên. Ngày xưa nước tự chảy lên mặt đất, và người ta gọi những nơi đó là "onjeong" (溫井), tức giếng ấm. Ngày nay phần lớn nước được bơm lên qua các giếng khoan sâu.
+
+## Phần lớn được bơm lên từ rất sâu
+
+Trong 550 giếng đang dùng, có 381 giếng, tức 69%, sâu hơn 500 m. Thị trấn suối nóng càng lâu đời thì giếng càng nông: độ sâu trung bình ở Dongnae là 207 m, ở Onyang là 269 m. Sâu nhất là khu Hogeun ở Seogwipo, Jeju, tới 2.003 m.
+
+Cũng có nơi nước tự trào lên mà không cần bơm. Suối nước nóng Deokgu ở Uljin, Bắc Gyeongsang, được giới thiệu là suối nước nóng tự phun duy nhất ở Hàn Quốc. Nước khoảng 42°C trào ra ở mạch nguồn trên thung lũng núi Eungbongsan được dẫn xuống qua đường ống mà không đun nóng hay làm nguội.
+
+## Định nghĩa theo luật: 25°C
+
+Luật Suối nước nóng của Hàn Quốc định nghĩa suối nước nóng là "nước ấm từ dưới lòng đất trào lên, có nhiệt độ từ 25°C trở lên và thành phần đáp ứng tiêu chuẩn do Nghị định Tổng thống quy định". Các chất có hại không được vượt ngưỡng, và muốn dùng nước suối nóng để kinh doanh thì phải xin giấy phép riêng.
+
+25°C thấp hơn thân nhiệt rất nhiều. Vì vậy ở Hàn Quốc có nhiều suối về mặt pháp lý là suối nước nóng nhưng nhúng tay vào chỉ thấy âm ấm. Chia toàn bộ 1.111 giếng theo nhiệt độ nguồn sẽ thấy rõ điều này.
+
+@fig wells
+
+Hơn một nửa, tức 615 giếng, có nhiệt độ 25–30°C. Loại nước này phải đun nóng bằng nồi hơi rồi mới cho vào bồn. Ngược lại, có tới 171 giếng nóng trên 45°C; nước quá nóng nên phải làm nguội hoặc pha với nước khác trước khi dùng. Chỉ tính các suối nước nóng có khách năm 2025, nhiệt độ nguồn trung vị là 28,5°C, và chỉ 25 nơi trên 40°C.
+
+@box note | Suối nước nóng nào nóng nhất?
+Trong các suối có khách năm 2025, nước nguồn nóng nhất là Bugok ở Changnyeong (78°C), tiếp theo là Dongnae ở Busan (70,3°C), Mageumsan ở Changwon (62,4°C), Haeundae ở Busan (60°C), Yuseong ở Daejeon (56°C), Onyang ở Asan (54,5°C), Cheoksan ở Sokcho (53,3°C) và Suanbo ở Chungju (53°C). Bảng xếp hạng này sẽ xuất hiện lại dưới dạng biểu đồ ở Chương 8.
+@end
+
+@chapter history | 1.700 năm câu chuyện suối nước nóng | Chương 3
+
+Chỉ tính theo ghi chép, lịch sử suối nước nóng Hàn Quốc đã hơn 1.700 năm. Vua chúa và sĩ tử, các công ty đường sắt thời thuộc địa, các cặp vợ chồng mới cưới và học sinh đi dã ngoại: mỗi thời một kiểu người, một lý do để tìm đến suối nước nóng.
+
+@fig timeline
+
+## Suối nước nóng do thú bị thương chỉ đường
+
+Những suối nước nóng lâu đời thường có truyền thuyết giống nhau: một con thú bị thương ngâm mình trong nước ấm, lành vết thương rồi bỏ đi, và người chứng kiến cảnh đó đã tìm ra suối nước nóng.
+
+Ở Dongnae, Busan, có "truyền thuyết hạc trắng": một bà lão thấy con hạc bị thương ở chân nhúng chân vào dòng suối, lành hẳn rồi bay đi, bèn dùng nước ấy chữa khỏi cái chân đau của mình. Ở Yuseong, Daejeon, người ta kể rằng cuối thời Baekje, một người mẹ có con trai bị thương nặng trong chiến tranh đã thấy một con hạc gãy cánh chữa vết thương trong vũng nước tuyết tan, rồi đem con mình đến rửa bằng chính nước ấy. Ở Deoksan, Yesan, chuyện con hạc bị thương ở cánh và chân tự chữa lành nhờ nước ấm được cho là có trong văn của học giả Yi I (Yulgok).
+
+Không chỉ có hạc. Suối nước nóng Baegam ở Uljin được cho là do một thợ săn thời Silla phát hiện ở nơi con hươu trúng giáo của anh từng nằm. Còn suối Deokgu, cũng ở Uljin, được tìm thấy vào cuối thời Goryeo khi các thợ săn thấy một con lợn rừng bị thương tắm trong khe suối rồi chạy mất.
+
+## Những ghi chép đầu tiên
+
+Ghi chép sớm nhất nằm trong sử thư cuối thời Joseon "Dongsa gangmok", kể rằng em trai vua Seocheon của Goguryeo đã tắm suối nước nóng vào khoảng năm 286. "Samguk yusa" (Tam quốc di sự) chép rằng năm 683, tể tướng Chungwon-gong của Silla đã tắm ở suối nước nóng Dongnae.
+
+Sách địa lý đầu thời Joseon "Sinjeung dongguk yeoji seungnam" tả suối Dongnae nóng đến mức luộc chín được gà, người bệnh tắm vào là mau khỏi. Phần địa lý chí trong "Biên niên sử vua Sejong" ghi 31 suối nước nóng trên cả nước. Những địa danh khắp Hàn Quốc như Onyang (溫陽), Onsu (溫水), Onjeong-ri (溫井里), Oncheon-dong (溫泉洞) phần lớn cũng bắt nguồn từ suối nước nóng.
+
+## Onyang, suối nước nóng của các vị vua
+
+Hoàng tộc Goryeo thường đến suối nước nóng Pyeongju ở Hwanghae, gần kinh đô Gaegyeong. Các vua đầu triều Joseon ban đầu cũng dùng Pyeongju, cho đến năm 1396 khi vua Taejo, người sáng lập Joseon, ngự giá đến Onyang ở Chungcheong; thời của Onyang bắt đầu từ đó.
+
+Vua Sejong, người mắc nhiều bệnh mãn tính, cho xây ở Onyang một hành cung có phòng tắm, hoàn thành vào tháng 1 năm 1433. Việc vua đến suối nước nóng gọi là "onhaeng" (溫幸), hành cung xây ở suối nước nóng gọi là "ongung" (溫宮). Theo biên niên sử, các vua Sejong, Sejo, Hyeonjong, Sukjong và Yeongjo đều từng đến Onyang.
+
+@box story | Bia Sinjeong và Yeonggoedae
+Năm 1463, vua Sejo tìm thấy một mạch nước mới gần hành cung Onyang và đặt tên là Sinjeong, nghĩa là "giếng thiêng". Tấm bia ghi lại sự kiện này được dựng năm 1476. Năm 1760, thái tử Sado tập bắn cung khi lưu lại Onyang, và năm 1795 con trai ông là vua Jeongjo cho dựng đài Yeonggoedae ngay tại chỗ đó. Bia Sinjeong và Yeonggoedae đến nay vẫn còn trong khuôn viên khách sạn Onyang Tourist Hotel gần ga Onyangoncheon.
+@end
+
+Những chuyến ngự giá cũng là gánh nặng lớn cho địa phương, phải lo binh lính, lương thực, sửa đường và cầu. Để đền đáp, các vị vua mở kỳ thi đặc biệt ở Onyang hoặc giảm thuế.
+
+## Suanbo, trên con đường của sĩ tử
+
+Suanbo ở Chungju nằm trên con đường nối kinh đô Hanyang (Seoul) với vùng Yeongnam ở phía đông nam. Tương truyền, sĩ tử Yeongnam lên kinh dự thi cố ý đi qua đèo Mungyeong Saejae, tránh đèo Chupungnyeong và Jungnyeong, vì người ta bảo qua Chupungnyeong sẽ "rụng như lá thu", qua Jungnyeong sẽ "trượt như ống tre". Vượt Saejae xong, các sĩ tử nghỉ lại Suanbo cho đỡ mệt. Vì thế Suanbo ngoài biệt danh "suối nước nóng của vua" còn được gọi là suối nước nóng của sĩ tử.
+
+## Đường sắt đưa suối nước nóng vào thời hiện đại
+
+Từ cuối thế kỷ 19, suối nước nóng bắt đầu trở thành điểm du lịch. Năm 1898 người Nhật thuê suối Dongnae để khai thác, năm 1907 nhà trọ lớn Bongnaegwan mọc lên ở Dongnae. Năm 1915, tuyến tàu điện nối trung tâm Busan với suối Dongnae đi vào hoạt động. Cùng năm đó, khách sạn Yuseong khai trương ở Daejeon.
+
+Ở Onyang, năm 1904 vốn Nhật xây nhà trọ suối nước nóng trên nền hành cung cũ. Ngày 1/6/1922, tuyến đường sắt Cheonan – Onyang Oncheon thông xe cùng với ga Onyangoncheon; tuyến Janghang ngày nay phát triển từ tuyến này. Năm 1928, công ty đường sắt biến nhà trọ trên nền hành cung thành khu nghỉ dưỡng Sinjeonggwan; nơi đây sau trở thành khách sạn đường sắt và năm 1967 thành Onyang Tourist Hotel.
+
+## Suối nước nóng của tuần trăng mật
+
+Sau Chiến tranh Triều Tiên, suối nước nóng trở thành điểm hưởng tuần trăng mật kinh điển. Thời mà đi nước ngoài chưa được tự do, các cặp mới cưới kéo nhau đến Dongnae, Onyang, Dogo và sau đó là Bugok. Cho đến khi đảo Jeju chiếm ngôi vị này vào những năm 1980, các nhà trọ ở thị trấn suối nóng lúc nào cũng tấp nập.
+
+Câu chuyện của Bugok ở Changnyeong thì khác. Việc khai thác bài bản bắt đầu năm 1972, sau khi người ta tìm thấy nước nóng dưới mảnh đất mà tuyết rơi xuống là tan ngay. Năm 1979, "Bugok Hawaii" mở cửa, dùng chính nguồn nước này. Đây là khu giải trí tổng hợp đầu tiên của Hàn Quốc với khách sạn, suối nước nóng, hồ bơi trong nhà và ngoài trời, công viên trò chơi; câu "tôi đi Hawaii về" thậm chí trở thành câu đùa nghĩa là đã đi Bugok. Khi các công viên nước lớn mọc lên ngày càng nhiều, Bugok Hawaii vắng khách và đóng cửa vào tháng 5 năm 2017 sau 38 năm. Dù vậy, thị trấn suối nóng Bugok vẫn nhộn nhịp, mỗi năm đón khoảng 3 triệu lượt khách, đứng thứ hai cả nước.
+
+@img kto-128732 | Công viên nước suối khoáng nóng bắt đầu từ Bugok Hawaii năm 1979 rồi lan ra khắp cả nước. (Minh họa: HANTANG)
+
+## Quy định ra đời, khách lại đông
+
+Năm 1981, Luật Suối nước nóng được ban hành và suối nước nóng bắt đầu được quản lý bằng luật. Vào thập niên 1990, suối nước nóng được khai thác khắp nơi, du lịch nước ngoài được tự do hóa, và các thị trấn suối nóng cũ có lúc mất khách. Suanbo, nơi từng đón hơn 3 triệu lượt mỗi năm trong thập niên 1980–1990, cũng giảm khách mạnh từ thời điểm này. Tháng 3 năm 2024, khách sạn Yuseong 109 tuổi đóng cửa.
+
+Trong khi đó, những quy định mới dần thành hình. Từ năm 2009, các cơ sở đáp ứng tiêu chuẩn về nhiệt độ, thành phần nước, trang thiết bị và môi trường xung quanh bắt đầu được công nhận là **suối nước nóng dưỡng sinh quốc gia**; đến năm 2026 có 9 nơi. Năm 2023 ra đời chế độ **Thành phố suối nước nóng**, công nhận những nơi có thể phát triển địa phương dựa vào suối nước nóng. Chungju (Suanbo), Asan (Onyang, Dogo) và Changnyeong (Bugok) là những nơi đầu tiên, và ngày 1/10/2026 Dongnae ở Busan trở thành thành phố suối nước nóng thứ tư.
+
+Đường đi cũng gần hơn. Cuối năm 2024, ga Suanbooncheon trên tuyến Jungbu Naeryuk có tàu KTX-Eum khai trương, và từ ngày 1/1/2025 tuyến Donghae chạy qua Uljin, nên giờ có thể đi tàu đến Deokgu và Baegam.
+
+@box link | Đọc thêm trên HANTANG
+Hướng dẫn về suối nước nóng của chúng tôi có thêm những câu chuyện chưa kể hết trong chương này kèm nguồn; lịch sử nhà tắm và jjimjilbang được tiếp nối trong bài "Lịch sử nhà tắm Hàn Quốc".
+→ Hướng dẫn suối nước nóng Hàn Quốc | https://hantang.kr/vi/guide/hot-springs/
+→ Lịch sử nhà tắm Hàn Quốc | https://hantang.kr/vi/guide/history/
+→ Bản đồ tổng hợp suối nước nóng | https://hantang.kr/vi/baths/hot-spring-atlas/
+@end

@@ -1,0 +1,223 @@
+@part 3 | HANTANG's hot spring picks | 15 springs worth the trip, and picks by theme | onyeon-private-villa-deoksan
+
+@chapter map | Korea's hot springs on one map | Chapter 6
+
+Korea's best-known hot springs cluster in four areas: the **Chungcheong region** close to Seoul (Onyang, Dogo, Asan, Deoksan, Suanbo, Yuseong), the **southeast** around Busan (Dongnae, Haeundae, Bugok, Mageumsan), the **east coast** with its mountains and sea (Sokcho, Uljin, Gyeongju, Pohang), and the volcanic island of **Jeju**.
+
+@fig map
+
+The numbers on the map follow the order of the profiles in Chapter 7. The Chungcheong springs are one or two hours from Seoul by train, easy as a day trip. The southeast is one extra day on a Busan trip. The east coast suits a two-day trip that combines mountains and sea.
+
+@box link | To see all 438 sites
+HANTANG's Hot Spring Atlas lets you filter and sort all 438 sites in the government report by region, water type, temperature and visitors. Each spring links straight to a map.
+→ Hot Spring Atlas | https://hantang.kr/baths/hot-spring-atlas/
+→ Hot spring towns and foot baths | https://hantang.kr/baths/hot-springs/
+@end
+
+@chapter spots | 15 hot springs worth the trip | Chapter 7
+
+These are HANTANG's 15 picks: busy springs with long histories, springs with unusual water, and springs that are easy to reach by public transport. Figures are for the whole district, from 2026 National Hot Spring Status.
+
+@spot 1
+# Onyang Hot Spring | Onyang Oncheon | Asan, S. Chungcheong
+facts: Source 54.5°C | Bicarbonate | pH 8.4 | 3.52M visits (2025)
+tags: Hot Spring City · Reachable by subway · The kings' spring
+One of the oldest recorded hot springs in Korea and the site of the ongung, the palace where Joseon kings stayed to treat their illnesses. It is still the busiest hot spring in the country. Hot spring hotels and bathhouses crowd around Onyangoncheon Station, so you can walk out of the station and choose your bath.
+**Don't miss** The Sinjeong stele and Yeonggoedae in the grounds of the Onyang Tourist Hotel on the palace site, the free foot bath in the station square, and Onyang Oncheon Market, which grew from the market that once supplied the palace kitchen.
+**Getting there** Onyangoncheon Station on Seoul Subway Line 1 and the Janghang Line. About 1 hour 30 minutes by ITX or Mugunghwa train from Yongsan Station.
+**Combine with** Hyeonchungsa, the shrine to Admiral Yi Sun-sin, and Oeam Folk Village.
+@end
+
+@spot 2
+# Dogo and Asan Hot Springs | Dogo & Asan Oncheon | Asan, S. Chungcheong
+facts: Source 28.8–35.1°C | Bicarbonate, sulphur | 1.25M (Dogo), 1.28M (Asan) visits
+tags: National health hot spring · Sulphur smell · Hot spring water park
+A short way west of Onyang is Dogo, a hot spring that smells of sulphur. It was a famous honeymoon spot in the 1970s and 80s, and presidents are said to have been fond of it. Paradise Spa Dogo, the first national health hot spring in the Chungcheong region, has a large bath hall plus indoor and outdoor pools where you wear a swimsuit. Asan Hot Spring in Eumbong, east of Asan, supplies the hot spring water park Asan Spavis.
+**Don't miss** One of the few springs where sulphur is listed separately. With a family, the water park facilities are the easy choice.
+**Getting there** Taxi or city bus from Onyangoncheon Station. Some Janghang Line trains also stop at Dogooncheon Station.
+@end
+
+@spot 3
+# Suanbo Hot Spring | Suanbo Oncheon | Chungju, N. Chungcheong
+facts: Source 53°C | Bicarbonate | pH 8.3 | 1.48M visits (2025)
+tags: Hot Spring City · KTX-Eum · The scholars' road
+A spa village surrounded by mountains. Chungju City collects the hot spring water and pipes it to the hotels and bathhouses, so the whole village uses the same water. Besides its nickname "the king's hot spring", Suanbo is remembered as the place where scholars rested after crossing the Mungyeong Saejae pass.
+**Don't miss** Multang Park and the free foot-bath path in the middle of the village, the Suanbo Hot Spring Festival in spring, and pheasant dishes, the local speciality.
+**Getting there** KTX-Eum on the Jungbu Naeryuk Line from Pangyo Station to Suanbooncheon Station takes about 1 hour 20 minutes, with four return trips a day in 2026. From the station take a bus or taxi to the village.
+**Combine with** Mungyeong Saejae on the same line, and Chungjuho Lake.
+@end
+
+@spot 4
+# Deoksan Hot Spring | Deoksan Oncheon | Yesan, S. Chungcheong
+facts: Source 51.4°C | Bicarbonate | pH 8.3 | 1.94M visits (2025)
+tags: National health hot spring · Hot spring water park · Crane legend
+Legend says a crane with injured wings and legs healed itself in the warm water here. Deoksan was developed as a proper hot spring in 1917, and today its hot spring hotels cluster around the water park Splash Resom, the busiest of the nine national health hot springs in 2025.
+**Don't miss** More and more lodgings offer hot spring water in the room, so Deoksan also suits a quiet overnight stay.
+**Getting there** Express bus from Seoul. Choose "Deoksan Spa" as your destination and you get off right in front of the resort.
+**Combine with** Sudeoksa Temple at the foot of Gayasan.
+@end
+
+@spot 5
+# Yuseong Hot Spring | Yuseong Oncheon | Daejeon
+facts: Source 56°C | Chloride | pH 7.7 | 1.60M visits (2025)
+tags: City hot spring · Free open-air foot bath · Next to the subway
+A hot spring in the middle of a big city. Sinjeung dongguk yeoji seungnam records that King Taejo, Joseon's founder, bathed here on his way to Gyeryongsan to look for a site for a new capital. The Yuseong Hotel, opened in 1915, was the face of the spring for 109 years until it closed in March 2024.
+**Don't miss** The large free open-air foot bath in Yuseong Hot Spring Park (daily 07:00–22:00). In May the street lined with white fringe trees blooms and the Yuseong Hot Spring Culture Festival is held.
+**Getting there** About an hour by KTX from Seoul to Daejeon Station, then about 20 minutes on Daejeon Metro Line 1 to Yuseong Spa Station.
+@end
+
+@spot 6
+# Dongnae Hot Spring | Dongnae Oncheon | Busan
+facts: Source 70.3°C | Chloride | pH 7.8 | 1.96M visits (2025)
+tags: Hot Spring City (2026) · Since Silla · Reachable by subway
+Samguk yusa records a Silla minister bathing here, and its source temperature is the second highest in Korea. On 1 October 2026 it became the country's fourth Hot Spring City. The signature bathhouse is Heosimcheong, big enough for thousands of people at once, and right next to it is a free open-air foot bath where hot water pours from a dragon's head.
+**Don't miss** The Onjeong Gaegeonbi stele, erected in 1766 to mark the rebuilding of the baths, with an old stone tub still in front of it. Dongnae pajeon (green onion pancake) after your bath.
+**Getting there** Walk from Oncheonjang Station on Busan Metro Line 1.
+**Combine with** Geumgang Park and its cable car, and Geumjeongsan, which became a national park in 2025.
+@end
+
+@spot 7
+# Haeundae Hot Spring | Haeundae Oncheon | Busan
+facts: Source 60°C | Chloride | pH 7.8 | 1.29M visits (2025)
+tags: Seaside hot spring · National health hot spring (Club D Oasis)
+Salty hot spring water rises right under the beach. In the Silla period it was called Gunam Hot Spring, and Queen Jinseong is said to have been cured here of an illness she had as a child. Bathhouses such as Haeundae Spa Center and Halmae-tang, and Club D Oasis, where you wear a swimsuit in the outdoor pools facing the sea, all use this water.
+**Don't miss** A hot spring soak after a morning walk on the beach. Halmae-tang's family baths are popular, so ask early. Spaland Centum City inside Shinsegae Centum City (0.55M visits in 2025) uses its own well.
+**Getting there** Haeundae or Centum City Station on Busan Metro Line 2.
+@end
+
+@spot 8
+# Bugok Hot Spring | Bugok Oncheon | Changnyeong, S. Gyeongsang
+facts: Source 78°C | Sulphate, a little sulphur | pH 8.6 | 3.01M visits (2025)
+tags: Hot Spring City · Korea's hottest water · Family baths
+At 78°C, Bugok has the hottest source water in Korea. Development began in 1972, and the town had its golden age with Bugok Hawaii, which opened in 1979. Bugok Hawaii closed in 2017, but the town is still busy: in 2025 only Onyang had more visitors.
+**Don't miss** Family baths rented by the hour and the weekend foot bath. In winter the whole town is wrapped in steam.
+**Getting there** About an hour by intercity bus from Daegu Seobu Bus Terminal, or about 4 hours 30 minutes from Seoul Nambu Terminal. From Busan, take the train to Miryang Station and then a taxi.
+@end
+
+@spot 9
+# Mageumsan Hot Spring | Mageumsan Oncheon | Changwon, S. Gyeongsang
+facts: Source 62.4°C | Chloride | pH 7.7 | 0.73M visits (2025)
+tags: National health hot spring (Wontang) · 24-hour family baths
+A quiet spa village in Buk-myeon, Changwon, with the third hottest source water in Korea. Mageumsan Wontang Health Spa, which takes the source water directly, runs its family baths 24 hours a day.
+**Don't miss** A walk on Mageumsan after your bath, and the hot water of the wontang, straight from the source.
+**Getting there** About 20 minutes by car or taxi from central Changwon or Changwon Station; city buses also run.
+@end
+
+@spot 10
+# Cheoksan and Seorak Hot Springs | Cheoksan & Seorak | Sokcho & Yangyang, Gangwon
+facts: Source 37.6–53.3°C | Bicarbonate, silica; carbonated (Osaek) | 0.31M (Cheoksan), 0.43M (Seorak Waterpia) visits
+tags: Seoraksan · The sea · National health hot spring (Seorak Waterpia)
+Cheoksan (53.3°C), opened in 1973, was Gangwon's first hot spring. It has family baths, and from March to November villagers run a foot bath park. Seorak Waterpia (50.9°C) is a national health hot spring where you wear a swimsuit, and Osaek Hot Spring at the southern entrance to Seoraksan is a carbonated spring that hikers drop into. At Wonam Hot Spring in Goseong and Seolhae Hot Spring in Yangyang you can soak outdoors looking at mountains or the sea.
+**Don't miss** A soak after hiking Seoraksan, and dakgangjeong (sweet fried chicken) at Sokcho Jungang Market.
+**Getting there** About 2 hours 30 minutes by express bus from Seoul to Sokcho, then a taxi or city bus to Cheoksan and Seorak Waterpia.
+@end
+
+@spot 11
+# Deokgu Hot Spring | Deokgu Oncheon | Uljin, N. Gyeongsang
+facts: Source 42.3°C | Bicarbonate | pH 8.5 | 0.67M visits (2025)
+tags: Korea's only natural flow · National health hot spring · Source trail
+The water rises by itself, neither pumped nor heated, and Deokgu is described as Korea's only naturally flowing hot spring. Legend says hunters at the end of the Goryeo period found it while chasing a wounded wild boar. In 2015 it became North Gyeongsang's first designated health hot spring.
+**Don't miss** The valley trail to the wontang, where the water wells up (about 8 km and 2 hours 30 minutes there and back), with a foot bath in the forest next to the source. In winter, Uljin snow crab is a must.
+**Getting there** Take the Donghae Line, opened in 2025, to Heungbu Station in Uljin, then a rural bus or taxi. The spring is more than 10 km from the station.
+@end
+
+@spot 12
+# Baegam Hot Spring | Baegam Oncheon | Uljin, N. Gyeongsang
+facts: Source 45.9°C | Bicarbonate | pH 8.9 | 0.94M visits (2025)
+tags: Since Silla · Deer legend · Mountain spa village
+An old spa village where, legend says, a Silla hunter found a spring rising where a wounded deer had lain. The "Pyeonghae hot spring" in the History of Goryeo and the Annals of King Sejong appears to be this one. It sits at the foot of Baegamsan, so hiking and bathing go well together.
+**Don't miss** The silky alkaline water and the Baegam Hot Spring Festival in summer.
+**Getting there** From Pyeonghae Station on the Donghae Line, take a rural bus towards Onjeong.
+@end
+
+@spot 13
+# Sanbangsan Carbonated Hot Spring and O'reve | Sanbangsan & O'reve | Seogwipo, Jeju
+facts: Source 25.3–39.7°C | Carbonated | 0.50M (Sanbangsan), 0.075M (O'reve) visits
+tags: Volcanic island fizz · Outdoor pool · National health hot spring (O'reve)
+Volcanic Jeju has carbonated springs whose tiny bubbles cling to your skin. Sanbangsan Carbonated Hot Spring (31°C, pH 9.12) has indoor baths and an outdoor pool facing Sanbangsan mountain; you wear a swimsuit in the outdoor pool. O'reve in Seogwipo is a national health hot spring that draws slightly acidic carbonated water from Korea's deepest well, 2,003 m.
+**Don't miss** The outdoor pool with views of Sanbangsan and the sea, and Jeju black pork afterwards.
+**Getting there** Both are in the southwest of the island, about an hour by car from Jeju City. Buses run but take a long time.
+@end
+
+@spot 14
+# Hot springs in and around Seoul | Seoul & around | Seoul, Gyeonggi, Incheon
+facts: Source 25.8–32.6°C | Bicarbonate; chloride (Seokmodo)
+tags: Day trip · Neighbourhood hot spring bath · Seaside open-air bath
+Seoul itself has a few bathhouses with permits to use hot spring water. The best known is Uri Sulphur Hot Spring in Jayang-dong, Gwangjin-gu (32.6°C, pH 9.37): not a resort, just an ordinary neighbourhood bathhouse. Near Seoul are Buksuwon Hot Spring in front of Sungkyunkwan University Station on Line 1, and Terme Den in Icheon, a German-style hot spring resort where you wear a swimsuit (pH 9.67). Seokmodo Mineral Hot Spring on Ganghwa lets you soak in salty hot spring water in an open-air bath facing the sea; swimsuits are required and it closes on Tuesdays (as of 2026).
+**Don't miss** Half a day at a hot spring on your last day, before heading to the airport.
+**Getting there** Buksuwon by subway; Terme Den and Seokmodo are easier by car. Check shuttle and bus times in advance.
+@end
+
+@spot 15
+# Bomun in Gyeongju and Pohang | Gyeongju Bomun & Pohang | N. Gyeongsang
+facts: Source 35.2–41.7°C | Chloride (Bomun), sulphate (Pohang) | 1.84M (Bomun), 1.58M (Wondong) visits
+tags: Historic city · By the sea · Resort hot springs
+The resort hotels around Bomun Lake in Gyeongju share salty hot spring water at 35.2°C, a good way to end a day exploring the old Silla capital. Pohang has several springs above 40°C, such as Wondong (41.7°C) and Baden-Baden (40.3°C). Most are neighbourhood bathhouses, so you soak among local people.
+**Don't miss** A hot soak after an evening walk in Gyeongju, and Hwangnam bread, Gyeongju's red bean pastry.
+**Getting there** KTX to Singyeongju or Pohang Station, then bus or taxi.
+@end
+
+@chapter themes | Hot springs by theme | Chapter 8
+
+The right hot spring depends on who you are with, when you go and what you want. Here are our picks for different situations.
+
+@fig chooser
+
+## Hot springs without a car
+
+Korean hot springs are easier to reach by public transport than you might think. These are within walking distance of a station or one bus ride away.
+
+@table | Hot springs near a station
+Hot spring | Nearest station | From the station
+Onyang | Onyangoncheon (Line 1, Janghang Line) | On foot
+Yuseong | Yuseong Spa (Daejeon Metro Line 1) | A few minutes' walk
+Dongnae | Oncheonjang (Busan Metro Line 1) | On foot
+Haeundae | Haeundae (Busan Metro Line 2) | On foot
+Buksuwon | Sungkyunkwan Univ. (Line 1) | In front of the station
+Suanbo | Suanbooncheon (Jungbu Naeryuk Line) | Bus or taxi
+Neungam carbonated spring | Angseongoncheon (Jungbu Naeryuk Line) | Bus or taxi
+Baegam | Pyeonghae (Donghae Line) | Rural bus
+@end
+
+## For really hot water
+
+Where the source water is hot, the pools can be filled without a boiler. These are the ten hottest sources among springs that had visitors in 2025.
+
+@fig hot10
+
+## Choose by the water
+
+@table | Pick the water you want
+If you want | Go to
+Hot water that needs no heating | Bugok, Dongnae, Mageumsan, Haeundae, Yuseong, Onyang, Cheoksan, Suanbo
+Silky alkaline water | Cheoksan, Deokgu, Baegam, Terme Den, Uri Sulphur Hot Spring (Seoul)
+Salty seaside springs | Haeundae, Seokmodo, Geojedo Seawater Spa
+Fizzing carbonated bubbles | Neungam (Angseong), Osaek, Sanbangsan, O'reve
+A whiff of sulphur | Dogo, Uri Sulphur Hot Spring, Mungang
+Water that rises on its own | Deokgu
+@end
+
+## In winter, with snow or the sea
+
+Winter is high season. For winter 2026 the Ministry of the Interior and Safety and the Korea Hot Spring Association picked springs where you can see snowy mountains or the sea from an outdoor bath: Pilrye in Inje, Wonam in Goseong (Sono Felice Delpino), Seolhae in Yangyang (Seolhaeone), STX Resort in Mungyeong, Solsaem in Cheongsong (Sono Belle Cheongsong) and Sanbangsan on Jeju.
+
+@img hill-spa-dalmaji | An outdoor bath facing the sea is one of the great joys of a Korean winter. (Illustration: HANTANG)
+
+## In summer, at a hot spring water park
+
+In summer, hot spring water parks where everyone wears a swimsuit are the big draw. The summer list for the same year included Spa Valley in Daegu, Seorak Waterpia, Paradise Spa Dogo, Splash Resom, Kumda Spaland in Gimje and Aquana in Hwasun, with Club D Oasis, Terme Den, Deokgu Hot Spring Spa World and O'reve picked for their views.
+
+## With family or a partner
+
+A family bath rented by the hour is a good choice for families with children, couples and anyone shy about public nudity. Bugok, Cheoksan, Mageumsan Wontang (24 hours) and Halmae-tang in Haeundae are known for their family baths. Weekends fill up fast, so ask early.
+
+## Hot springs with history
+
+- **Onyang**: the Sinjeong stele and Yeonggoedae at the Onyang Tourist Hotel, and the market that grew from the palace supplier.
+- **Dongnae**: the Onjeong Gaegeonbi stele of 1766 with its stone tub, and the dragon shrine where spring water was once drawn up.
+- **Suanbo**: the scholars' hot spring on the road from the Mungyeong Saejae pass.
+- **Yuseong**: records of visits by kings Taejo and Taejong, and a spa street with more than a century of history.
+
+## What to eat after a soak
+
+You get hungry after a hot bath. Each spa town has something to try: green onion pancake in Dongnae, pheasant in Suanbo, snow crab in Uljin, dakgangjeong at Sokcho Jungang Market, Hwangnam bread in Gyeongju and black pork on Jeju. And don't forget banana milk and sikhye (sweet rice drink) at the bathhouse, or eggs baked in a jjimjilbang kiln.

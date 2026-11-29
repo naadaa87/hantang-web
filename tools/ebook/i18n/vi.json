@@ -1,0 +1,541 @@
+{
+ "lang": "vi",
+ "html_lang": "vi",
+ "font_body": "'Inter', 'Pretendard', sans-serif",
+ "font_head": "'Hahmlet', 'Inter', serif",
+ "font_fig": "Inter, Pretendard, sans-serif",
+ "docx_font": "Arial",
+ "docx_font_head": "Arial",
+ "title": "Cẩm nang suối nước nóng Hàn Quốc",
+ "subtitle": "Từ 1.700 năm câu chuyện đến những chuyến đi suối nóng bằng tàu",
+ "cover_kicker": "HANTANG HOT SPRING GUIDEBOOK",
+ "edition": "Ấn bản đầu tiên · 12/2026",
+ "publisher": "HANTANG 한탕",
+ "cover_note": "438 suối nước nóng · 15 nơi đáng đi · 6 lịch trình",
+ "footer": "Cẩm nang suối nước nóng Hàn Quốc · HANTANG",
+ "file": "hantang-korea-hot-spring-guidebook-vi",
+ "toc": "Mục lục",
+ "part": "Phần {n}",
+ "fig_label": "Hình",
+ "table_label": "Bảng",
+ "box": {
+  "tip": "Nên biết",
+  "note": "Thêm một chút",
+  "story": "Câu chuyện",
+  "warn": "Hãy nhớ",
+  "link": "Xem thêm trên HANTANG"
+ },
+ "spot_go": "Cách đi",
+ "route_label": "LỊCH TRÌNH GỢI Ý",
+ "qr_hint": "Hướng camera điện thoại vào mã QR để mở trang web HANTANG.",
+ "img_credit": "Minh họa: HANTANG",
+ "unit_style": "mil",
+ "u_man": "",
+ "u_mil": " tr",
+ "decimal_comma": true,
+ "thousands_dot": true,
+ "sido": {
+  "경북": "Bắc Gyeongsang",
+  "부산": "Busan",
+  "충남": "Nam Chungcheong",
+  "경남": "Nam Gyeongsang",
+  "전북": "Bắc Jeolla",
+  "강원": "Gangwon",
+  "경기": "Gyeonggi",
+  "대구": "Daegu",
+  "충북": "Bắc Chungcheong",
+  "대전": "Daejeon",
+  "전남": "Nam Jeolla",
+  "울산": "Ulsan",
+  "제주": "Jeju",
+  "서울": "Seoul",
+  "인천": "Incheon",
+  "광주": "Gwangju",
+  "세종": "Sejong"
+ },
+ "onsen": {
+  "온양": "Onyang",
+  "부곡": "Bugok",
+  "석정": "Seokjeong (Gochang)",
+  "동래": "Dongnae",
+  "덕산": "Deoksan",
+  "보문": "Bomun (Gyeongju)",
+  "유성": "Yuseong",
+  "원동": "Wondong (Pohang)",
+  "수안보": "Suanbo",
+  "해운대": "Haeundae",
+  "마금산": "Mageumsan",
+  "척산": "Cheoksan",
+  "설악": "Seorak Waterpia",
+  "덕구": "Deokgu",
+  "백암": "Baegam",
+  "hogeun": "Hogeun (O'reve)",
+  "jungwon": "Jungwon",
+  "dongnae": "Dongnae",
+  "suanbo": "Suanbo",
+  "bugok": "Bugok",
+  "sanbang": "Sanbangsan",
+  "terme": "Terme Den",
+  "yeonsu": "Yeonsu"
+ },
+ "city": {
+  "seoul": "Seoul",
+  "busan": "Busan",
+  "daejeon": "Daejeon",
+  "daegu": "Daegu",
+  "jeju": "Jeju",
+  "pangyo": "Pangyo",
+  "gangneung": "Gangneung"
+ },
+ "spots_short": {
+  "1": "Onyang",
+  "2": "Dogo",
+  "3": "Suanbo",
+  "4": "Deoksan",
+  "5": "Yuseong",
+  "6": "Dongnae",
+  "7": "Haeundae",
+  "8": "Bugok",
+  "9": "Mageumsan",
+  "10": "Cheoksan · Seorak",
+  "11": "Deokgu",
+  "12": "Baegam",
+  "13": "Sanbangsan",
+  "14": "Seokmodo",
+  "15": "Bomun"
+ },
+ "figcap": {
+  "stats": "Suối nước nóng Hàn Quốc qua những con số (cuối năm 2025)",
+  "trend": "Lượt khách đến suối nước nóng mỗi năm, 1999–2025",
+  "regions": "Lượt khách theo tỉnh, thành phố (2025)",
+  "top10": "10 suối nước nóng đông khách nhất (2025)",
+  "facilities": "566 cơ sở dùng nước suối nóng theo loại hình",
+  "geology": "Suối nước nóng hình thành thế nào khi không có núi lửa",
+  "wells": "Số giếng theo nhiệt độ nguồn (1.111 giếng trên cả nước)",
+  "timeline": "Lịch sử suối nước nóng Hàn Quốc trong nháy mắt",
+  "thermo": "Nhiệt độ nguồn khác nhiệt độ bồn",
+  "label": "Cách đọc bảng phân tích nước suối nóng",
+  "types": "Suối nước nóng theo thành phần chính (235 suối có khách năm 2025)",
+  "ph": "Suối nước nóng Hàn Quốc trên thang pH",
+  "swim": "Khỏa thân hay mặc đồ bơi?",
+  "steps": "8 bước sử dụng suối nước nóng",
+  "etiquette": "Nên và không nên ở suối nước nóng",
+  "map": "15 suối nước nóng HANTANG chọn",
+  "chooser": "Chọn suối nước nóng hợp với bạn",
+  "hot10": "10 nguồn nước nóng nhất (suối có khách năm 2025)",
+  "transit": "Đi suối nước nóng bằng phương tiện công cộng",
+  "calendar": "Lịch suối nước nóng theo mùa",
+  "platform": "Những gì bạn làm được trên HANTANG"
+ },
+ "fig": {
+  "stats": {
+   "items": [
+    [
+     "438",
+     "Nơi có suối nước nóng",
+     "Ở 17 tỉnh, thành phố"
+    ],
+    [
+     "60,2 tr",
+     "Lượt khách năm 2025",
+     "Trở lại mức trước dịch"
+    ],
+    [
+     "1.111",
+     "Giếng suối nóng",
+     "550 giếng đang dùng"
+    ],
+    [
+     "566",
+     "Cơ sở được cấp phép",
+     "Nhà tắm, khách sạn, khu nghỉ"
+    ],
+    [
+     "28,5°C",
+     "Nhiệt độ nguồn trung vị",
+     "235 suối có khách"
+    ],
+    [
+     "78°C",
+     "Nguồn nóng nhất",
+     "Bugok, Changnyeong"
+    ]
+   ]
+  },
+  "trend": {
+   "title": "Lượt khách mỗi năm",
+   "covid": "COVID-19"
+  },
+  "regions": {
+   "title": "Lượt khách năm 2025"
+  },
+  "top10": {
+   "title": "Khu · tỉnh, lượt khách 2025 (màu = nhiệt độ nguồn)"
+  },
+  "hot10": {
+   "title": "Nhiệt độ nguồn"
+  },
+  "facilities": {
+   "bath": "Nhà tắm",
+   "both": "Tắm + lưu trú",
+   "lodge": "Lưu trú",
+   "other": "Khác",
+   "center": "cơ sở",
+   "desc": [
+    "Nhà tắm, phòng xông suối nóng khu phố",
+    "Khách sạn, nhà trọ suối nóng có khu tắm lớn",
+    "Khách sạn, condo dùng nước suối trong phòng",
+    "Mỹ phẩm, khu nghỉ, bệnh viện, sân golf"
+   ]
+  },
+  "types": {
+   "bicarb": "Bicarbonat",
+   "chloride": "Clorua",
+   "sulfate": "Sunfat",
+   "unknown": "Không ghi",
+   "center": "suối",
+   "desc": [
+    "Nước trong, mượt, tiêu biểu của Hàn Quốc. Onyang, Suanbo, Deoksan, Deokgu",
+    "Nước mặn. Dongnae, Haeundae, Yuseong, Mageumsan",
+    "Loại hiếm. Bugok, Wondong ở Pohang"
+   ]
+  },
+  "wells": {
+   "title": "Số giếng",
+   "use": [
+    "Đun nóng rồi dùng",
+    "Bồn ấm đun, bồn mát để nguyên",
+    "Đun thêm chút ít",
+    "Đủ ấm không cần đun",
+    "Làm nguội hoặc pha"
+   ]
+  },
+  "thermo": {
+   "raw": "Nhiệt độ nguồn (đo tại giếng)",
+   "legal": "25°C mức tối thiểu",
+   "median": "28,5°C trung vị",
+   "onyang": "54,5°C Onyang",
+   "dongnae": "70,3°C Dongnae",
+   "bugok": "78°C Bugok",
+   "bath": "Nhiệt độ bồn (nước bạn ngâm)",
+   "cold": "Bồn lạnh",
+   "hot": "Bồn ấm, nóng",
+   "body": "Thân nhiệt 36,5°C",
+   "heat": "Nguồn mát được đun",
+   "cool": "Nguồn nóng được làm nguội"
+  },
+  "label": {
+   "sign": "Phân tích nước suối",
+   "r_temp": "Nhiệt độ nguồn",
+   "r_type": "Loại nước",
+   "r_depth": "Độ sâu giếng",
+   "read": "Cách đọc",
+   "cation": "Trước gạch: cation nhiều nhất (natri)",
+   "anion": "Sau gạch: anion nhiều nhất (bicarbonat)",
+   "paren": "Trong ngoặc là ion nhiều thứ hai: chủ yếu canxi, clorua, rồi đến natri, bicarbonat."
+  },
+  "ph": {
+   "neutral": "Trung tính",
+   "acid": "← Axit",
+   "alk": "Kiềm →",
+   "silky": "pH 8,5+: nước kiềm mượt"
+  },
+  "swim": {
+   "a_title": "Khu tắm chung",
+   "a_sub": "Nam nữ riêng; khu tắm lớn suối nóng",
+   "a_rule": "Khỏa thân",
+   "a_note": "Không đồ bơi, không đồ lót. Tắm sạch trước khi xuống.",
+   "b_title": "Công viên nước · bể ngoài trời",
+   "b_sub": "Bể suối nóng dùng chung nam nữ",
+   "b_rule": "Đồ bơi",
+   "b_note": "Có nơi cần mũ bơi. Xem biển báo ở lối vào.",
+   "c_title": "Phòng tắm gia đình (gajoktang)",
+   "c_note": "Bồn riêng thuê theo giờ. Hợp cho gia đình, cặp đôi và người ngại khỏa thân."
+  },
+  "steps": [
+   "Cởi giày, cất vào tủ",
+   "Trả tiền, nhận chìa khóa",
+   "Cởi hết quần áo",
+   "Tắm sạch trước khi ngâm",
+   "Bắt đầu từ bồn ấm",
+   "Bồn, xông hơi, nghỉ, lặp lại",
+   "Kỳ cọ nếu muốn",
+   "Tráng, lau khô, ra về"
+  ],
+  "etiquette": {
+   "do_t": "Nên",
+   "dont_t": "Không nên",
+   "do": [
+    "Tắm xà phòng trước khi xuống bồn",
+    "Buộc tóc dài",
+    "Uống nước thường xuyên",
+    "Lau khô người trước khi vào phòng thay đồ"
+   ],
+   "dont": [
+    "Để khăn vào nước",
+    "Chụp ảnh, quay phim",
+    "Xà phòng, cạo râu trong bồn",
+    "Ngâm suối sau khi uống rượu"
+   ]
+  },
+  "timeline": {
+   "eras": {
+    "old": "Tam quốc · Goryeo",
+    "joseon": "Joseon",
+    "modern": "Cận đại",
+    "now": "Hiện đại"
+   },
+   "events": [
+    [
+     "286",
+     "Ghi chép sớm nhất: em vua Seocheon của Goguryeo tắm suối nóng",
+     "old"
+    ],
+    [
+     "683",
+     "Tể tướng Silla Chungwon-gong tắm ở Dongnae (Samguk yusa)",
+     "old"
+    ],
+    [
+     "1396",
+     "Vua Taejo của Joseon ngự giá đến Onyang",
+     "joseon"
+    ],
+    [
+     "1433",
+     "Hành cung suối nóng Onyang hoàn thành dưới thời vua Sejong",
+     "joseon"
+    ],
+    [
+     "1795",
+     "Vua Jeongjo dựng Yeonggoedae ở Onyang tưởng nhớ thái tử Sado",
+     "joseon"
+    ],
+    [
+     "1915",
+     "Tàu điện Busan – Dongnae chạy; khách sạn Yuseong khai trương",
+     "modern"
+    ],
+    [
+     "1922",
+     "Ga Onyangoncheon mở cửa, khởi đầu tuyến Janghang ngày nay",
+     "modern"
+    ],
+    [
+     "1972",
+     "Bugok bắt đầu khai thác bài bản",
+     "now"
+    ],
+    [
+     "1979",
+     "Bugok Hawaii mở cửa: thời của công viên nước",
+     "now"
+    ],
+    [
+     "1981",
+     "Ban hành Luật Suối nước nóng",
+     "now"
+    ],
+    [
+     "2009",
+     "Công nhận suối dưỡng sinh quốc gia đầu tiên",
+     "now"
+    ],
+    [
+     "2023",
+     "Chungju, Asan, Changnyeong: thành phố suối nóng đầu tiên",
+     "now"
+    ],
+    [
+     "2025",
+     "Tuyến Donghae đưa tàu đến suối nóng Uljin",
+     "now"
+    ],
+    [
+     "2026",
+     "Dongnae thành thành phố suối nóng thứ tư",
+     "now"
+    ]
+   ]
+  },
+  "geology": {
+   "rain": "Mưa và tuyết thấm xuống đất",
+   "seep": "Nước thấm sâu qua khe đá",
+   "granite": "Đá granit",
+   "rise": "Nước nóng đi lên theo đứt gãy",
+   "well": "Bơm lên qua giếng",
+   "spring": "Suối nóng",
+   "heat": "Nhiệt từ lòng đất",
+   "gradient": "Cứ xuống sâu 1 km nóng thêm khoảng 25–30°C"
+  },
+  "map": {
+   "legend": "Bốn vùng suối nước nóng",
+   "chung": "Chungcheong: 1–2 giờ từ Seoul",
+   "se": "Đông nam: Busan và lân cận",
+   "east": "Bờ đông: núi và biển",
+   "jeju": "Jeju: suối có ga đảo núi lửa"
+  },
+  "chooser": [
+   [
+    "Tôi không có ô tô",
+    "Onyang, Yuseong, Dongnae, Haeundae (đi bộ từ ga)"
+   ],
+   [
+    "Tôi chưa quen khỏa thân",
+    "Công viên nước hoặc phòng tắm gia đình: Deoksan, Dogo, Seorak, Bugok"
+   ],
+   [
+    "Tôi muốn nước thật nóng",
+    "Bugok 78°C, Dongnae 70,3°C, Mageumsan 62,4°C"
+   ],
+   [
+    "Tôi muốn thư giãn giữa thiên nhiên",
+    "Deokgu, Baegam, Cheoksan, Osaek, Suanbo"
+   ],
+   [
+    "Tôi muốn loại nước lạ",
+    "Cacbonic: Sanbangsan, Neungam / Lưu huỳnh: Dogo"
+   ],
+   [
+    "Tôi muốn xem cả lịch sử",
+    "Hành cung Onyang, bia Dongnae, đường thi Suanbo"
+   ]
+  ],
+  "transit": {
+   "e_onyang": "Tuyến 1 · ITX, 1 giờ 30",
+   "e_deoksan": "Xe cao tốc, ~2 giờ",
+   "e_suanbo": "KTX-Eum, 1 giờ 20",
+   "e_yuseong": "Tàu điện, 20 phút",
+   "e_bugok": "Xe liên tỉnh, 1 giờ",
+   "e_busan": "Tàu điện tuyến 1, 2",
+   "e_sokcho": "Xe cao tốc, 2 giờ 30",
+   "e_uljin": "Tuyến Donghae + xe buýt",
+   "e_ktx": "KTX ~1 giờ",
+   "rail": "Tàu, tàu điện ngầm",
+   "bus": "Xe buýt",
+   "note": "Thời gian ước tính, nửa cuối năm 2026. Hãy kiểm tra lại trước khi đi."
+  },
+  "calendar": {
+   "months": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "T8",
+    "T9",
+    "T10",
+    "T11",
+    "T12"
+   ],
+   "rows": [
+    [
+     "Cao điểm",
+     [
+      [
+       11,
+       1,
+       "Đông",
+       "winter"
+      ]
+     ]
+    ],
+    [
+     "Tuyết, biển",
+     [
+      [
+       11,
+       1,
+       "Bồn ngoài trời",
+       "winter"
+      ]
+     ]
+    ],
+    [
+     "Lễ hội",
+     [
+      [
+       2,
+       4,
+       "Suanbo, Bugok",
+       "fest"
+      ],
+      [
+       7,
+       7,
+       "Baegam",
+       "fest"
+      ]
+     ]
+    ],
+    [
+     "Mùa hoa",
+     [
+      [
+       4,
+       4,
+       "Yuseong",
+       "spring"
+      ]
+     ]
+    ],
+    [
+     "Công viên nước",
+     [
+      [
+       5,
+       7,
+       "Mùa hè đồ bơi",
+       "summer"
+      ]
+     ]
+    ],
+    [
+     "Núi và suối",
+     [
+      [
+       8,
+       10,
+       "Lá đỏ + suối",
+       "autumn"
+      ]
+     ]
+    ]
+   ]
+  },
+  "platform": {
+   "items": [
+    [
+     "5.640",
+     "Nhà tắm, jjimjilbang"
+    ],
+    [
+     "438",
+     "Bản đồ suối nóng"
+    ],
+    [
+     "8 ngôn ngữ",
+     "Lần đầu, lịch sự, hình xăm"
+    ],
+    [
+     "Thẻ Show-This",
+     "Đưa màn hình ở quầy"
+    ],
+    [
+     "Cộng đồng",
+     "Hỏi đáp du khách"
+    ],
+    [
+     "HANTANG Online",
+     "Trò chơi nhà tắm"
+    ],
+    [
+     "Đăng ký",
+     "Miễn phí cho chủ"
+    ]
+   ]
+  }
+ }
+}
