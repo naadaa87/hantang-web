@@ -1,0 +1,15 @@
+{
+  "pillar": "howto",
+  "related": ["rooms", "prices-hours", "health-safety", "first-visit"],
+  "sources": [
+    {"title": "구리·가평 목욕탕서 60~70대 2명 잇따라 사망…무슨 일인가 봤더니", "url": "https://www.heraldk.com/article/2026051314184761866", "note": "헤럴드경제 미주판, 2026-05-13 (소방 당국 관계자의 입욕 10~15분 권고)"},
+    {"title": "“물에 엎드려 떠 있다”…목욕탕서 60·70대 잇따라 사망 사고", "url": "https://www.wikitree.co.kr/articles/1136451", "note": "위키트리, 2026-05-14 (사우나·찜질방 10분 내외는 매체 자체 서술)"},
+    {"title": "\"엄마들 가는 데잖아\" 옛말…MZ 몰리는 사우나, 이렇게 하면 '독'", "url": "https://www.mt.co.kr/thebio/2026/01/20/2026012014435579057", "note": "머니투데이, 2026-01-20 (가정의학과 교수: 한증막 총 10분, 음주 후 2시간·식후 3~4시간은 매체 자체 서술)"},
+    {"title": "스파 해수랑 이용안내", "url": "https://www.spahaesurang.co.kr/guide/detail", "note": "스파 해수랑 공식 홈페이지(게시일 표시 없음), 2026-11 확인"},
+    {"title": "아쿠아필드 안성", "url": "https://www.ktriptips.com/kor/tourspot/2717632", "note": "K-Trip Tips 에 실린 한국관광공사 관광정보, 2026-11-11 수정, 2026-11 확인 (하남·고양 페이지도 같은 문구)"},
+    {"title": "스파랜드 센텀시티", "url": "https://www.ktriptips.com/kor/tourspot/702551", "note": "K-Trip Tips 에 실린 한국관광공사 관광정보, 2026-11-11 수정, 2026-11 확인 (09:00~22:00, 입장 마감 21:00)"},
+    {"title": "부산 신세계 센텀시티 스파랜드 4시간 이용권 (외국인 전용)", "url": "https://www.waug.com/ko/activities/176051", "note": "와그(예매 플랫폼 판매 페이지, 보조 자료), 2026-11 확인"},
+    {"title": "서울 동대문 스파렉스 굿모닝시티점 찜질방 입장권 (WAUG Exclusive)", "url": "https://www.waug.com/ko/activities/143280", "note": "와그(예매 플랫폼 판매 페이지, 보조 자료), 2026-11 확인"},
+    {"title": "Sparex", "url": "https://www.creatrip.com/en/spot/13261", "note": "Creatrip(예매 플랫폼 소개 페이지, 보조 자료, 게시일 표시 없음), 2026-11 확인"}
+  ]
+}
