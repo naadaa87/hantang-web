@@ -1,0 +1,18 @@
+{
+  "pillar": "spot",
+  "related": ["bath-types", "rooms", "tattoos", "health-safety"],
+  "sources": [
+    {"title": "사우나의 변신…2030 놀이터가 되다", "url": "https://www.hankyung.com/article/2026112349681", "note": "한국경제, 2026-11-24 (2026-11-30 수정)"},
+    {"title": "1만원 목욕탕 놔두고 9만원 낸다…'예약 전쟁' 벌어진 이곳 [박수림의 요즘 여기]", "url": "https://www.hankyung.com/article/202609220866g", "note": "한국경제, 2026-09-27"},
+    {"title": "문 열자마자 '예약 폭주'…MZ들 푹 빠진 '비밀 사우나' 정체 [정소람의 핫플 스캐너]", "url": "https://www.hankyung.com/article/202603036910i", "note": "한국경제, 2026-03-09"},
+    {"title": "\"사람에 치여 쉬러 왔어요\"…2030 휩쓴 '1인 사우나' 열풍", "url": "https://www.fnnews.com/news/202608191400296732", "note": "파이낸셜뉴스, 2026-08-20"},
+    {"title": "사우나를 통째로 빌린다? 요즘 오픈런 중인 1인 사우나", "url": "https://www.allurekorea.com/?p=358938", "note": "얼루어 코리아, 2026-10-06"},
+    {"title": "Part 2.요즘 가장 핫한 사우나 트렌드의 모든것", "url": "https://www.allurekorea.com/?p=337663", "note": "얼루어 코리아, 2026-05-01 (요금)"},
+    {"title": "요즘 인기인 사우나를 좀 더 프라이빗하게 즐길 수 있는 공간 4", "url": "https://www.allurekorea.com/?p=325621", "note": "얼루어 코리아, 2026-01-20"},
+    {"title": "프라이빗 목욕탕 가실 분?", "url": "https://www.harpersbazaar.co.kr/article/1898177", "note": "하퍼스 바자 코리아, 2026-03-04 (영업시간)"},
+    {"title": "사우나 투어를 위한 스폿 4", "url": "https://www.marieclairekorea.com/culture/lifestyle/2026/09/sauna-3/", "note": "마리끌레르 코리아, 2026-09-03"},
+    {"title": "도심 주택을 새롭게 해석한 프라이빗 웰니스 공간, 시수하우스(SISU HOUSE)", "url": "https://design.co.kr/article/159708/", "note": "디자인플러스, 2026-04-17"},
+    {"title": "솔로사우나_레포", "url": "https://solosaunalepo.co.kr/", "note": "솔로사우나 레포 공식 홈페이지(소개 문구), 2026-11 확인"},
+    {"title": "행정안전부 「생활 목욕장업」 인허가 공공데이터", "url": "https://www.data.go.kr/", "note": "행정안전부 (공공데이터포털), 당사 목록 data/places.min.json 의 2026-10-31 내려받은 자료 기준"}
+  ]
+}
