@@ -1,0 +1,17 @@
+{
+  "pillar": "culture",
+  "related": ["food", "rooms", "phrases", "first-visit"],
+  "sources": [
+    {"title": "가열온도 및 시간이 구운 계란의 품질 특성에 미치는 영향", "url": "https://koreascience.or.kr/article/JAKO201511742734888.page?lang=en", "note": "한국가금학회지 42권 1호 (농촌진흥청 국립축산과학원 연구진, KoreaScience, 초록만 확인), 2015-03-31"},
+    {"title": "[건강먹방] 프라이vs삶은vs구운...달걀 영양 어떻게 달라지나", "url": "https://kormedi.com/1643342/", "note": "코메디닷컴, 2023-12-11 (2023-12-27 수정)"},
+    {"title": "완전식품 '계란' 삶을까, 구울까…당신의 선택은?", "url": "https://kormedi.com/1571748/", "note": "코메디닷컴 (농촌진흥청 국가표준식품성분DB 인용), 2023-03-05"},
+    {"title": "구운 계란의 제조, 유통, 보관, 구입 시 주의사항", "url": "https://kormedi.com/1185547/", "note": "코메디닷컴 (식품의약품안전청 자료), 2007-08-16"},
+    {"title": "맥반석(麥飯石)(휘록분암)에 대(對)한 광물학적(鑛物學的) 특성(特性)과 농업적(農業的) 활용(活用) 가능성(可能性)에 관(關)한 연구(硏究)", "url": "https://koreascience.or.kr/article/JAKO198719262660589.page?lang=ko", "note": "한국토양비료학회지 20권 3호 (KoreaScience, 초록만 확인), 1987-09-30"},
+    {"title": "(118) 마이야르 반응", "url": "https://sgsg.hankyung.com/article/2022110465561", "note": "한국경제 생글생글 (게재일은 주소 기준 2022-11로 보임)"},
+    {"title": "Effect of glucose treatment on texture and colour of pidan white during storage", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3982008", "note": "Journal of Food Science and Technology 51(4) (PMC), 2011-10-12 온라인 게재"},
+    {"title": "난각의 손상 없이 조미액가압침투방법을 이용한 훈제 계란의 품질특성", "url": "https://koreascience.or.kr/article/JAKO201608259726429.page?&lang=ko", "note": "한국산학기술학회논문지 17권 10호 (KoreaScience, 초록만 확인), 2016-10-31"},
+    {"title": "계란을 몽땅 '여기'에 넣어보세요…더 이상 힘들게 안 삶아도 되네요 [위키레시피]", "url": "https://www.wikitree.co.kr/articles/1173334", "note": "위키트리, 2026-11-15"},
+    {"title": "Gettin' steamy in Korea: Tourists flock to 'jjimjilbang'", "url": "https://asianews.network/gettin-steamy-in-korea-tourists-flock-to-jjimjilbang/", "note": "The Korea Herald (Asia News Network), 2026-04-13"},
+    {"title": "Maekbanseok gyeran (Korean sauna eggs)", "url": "https://mykoreankitchen.com/eggs-baked-on-elvan-stone/", "note": "My Korean Kitchen (개인 블로그), 2007-01-13 게시·2019-05-13 수정"}
+  ]
+}
