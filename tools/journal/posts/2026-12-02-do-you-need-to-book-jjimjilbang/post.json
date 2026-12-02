@@ -1,0 +1,18 @@
+{
+  "pillar": "howto",
+  "related": ["prices-hours", "first-visit", "seshin", "bath-types"],
+  "sources": [
+    {"title": "Gettin’ steamy in Korea: Tourists flock to ‘jjimjilbang’", "url": "https://asianews.network/gettin-steamy-in-korea-tourists-flock-to-jjimjilbang/", "note": "The Korea Herald(Asia News Network 전재), 2026-04-13 (서울 도심 대형 찜질방 직원의 말: 주말 관광객 300명 이상·대기 줄)"},
+    {"title": "Seoul's Jung District expands Dynamic Travel Pass, adding spa, cable car packages", "url": "https://www.koreatimes.co.kr/lifestyle/travel-food/20260713/seouls-jung-district-expands-dynamic-travel-pass-adding-spa-cable-car-packages", "note": "The Korea Times, 2026-07-13 (서울 중구 투어패스 K-찜질방 패키지 21,900원)"},
+    {"title": "Seoul's Jung District expands tour pass with Korean sauna option", "url": "https://www.koreajoongangdaily.com/korea/seouls-jung-district-expands-tour-pass-with-korean-sauna-option/12772406", "note": "Korea JoongAng Daily, 2026-07-14 (국내용은 한국 휴대전화 번호 필요, 외국인용 25,900원·NOL World 등 판매·활성화 후 36시간)"},
+    {"title": "NAVER Introduces Passport Verification to Make Travel in Korea Easier for Foreign Visitors", "url": "https://www.navercorp.com/en/media/pressReleasesDetail?seq=10034413", "note": "네이버 보도자료(영문), 2026-06-09 (여권 인증 2026-06-04 도입, 네이버 지도 예약·주문·결제)"},
+    {"title": "Naver introduces passport verification for foreign travelers to improve access to reservations, payments", "url": "https://www.koreatimes.co.kr/business/companies/20260609/naver-introduces-passport-verification-for-foreign-travelers-to-improve-access-to-reservations-payments", "note": "The Korea Times, 2026-06-09 (이전에는 한국 휴대전화 번호 인증이 필요했다는 서술)"},
+    {"title": "Starting from February 1, 2024, the purchase of Visit Busan Pass will be available online or offline.", "url": "https://www.busan.go.kr/eng/bsnews01/1610727", "note": "부산광역시 영문 누리집 News & Notices, 2024-02-16 (포함 시설·24H 55,000원·48H 85,000원), 2026-12 확인"},
+    {"title": "Visit Busan Pass", "url": "https://www.klook.com/activity/81576-visit-busan-pass/", "note": "Klook(예매 플랫폼 판매 페이지, 보조 자료), 2026-12 확인 (US$40.25·62.20, 한국 여권 소지자 구매 불가, QR 제시, 사전 예약이 필요한 시설 4곳)"},
+    {"title": "Seoul Dongdaemun GoodMorning City SPAREX Jjimjilbang Sauna Admission", "url": "https://www.klook.com/activity/133675-seoul-dongdaemun-sparex-jjimjilbang-sauna-admission-ticket/", "note": "Klook(예매 플랫폼 판매 페이지, 보조 자료), 2026-12 확인 (지정일 사용, 24시간 전 무료 취소, 키오스크 QR 발권, 세신 패키지)"},
+    {"title": "서울 동대문 스파렉스 굿모닝시티점 찜질방 입장권 (WAUG Exclusive)", "url": "https://www.waug.com/ko/activities/143280", "note": "와그(예매 플랫폼 판매 페이지, 보조 자료), 2026-12 확인 (6,000원부터·나이 구분 표시 없음, 구매일로부터 30일, 미사용 환불)"},
+    {"title": "하남 아쿠아필드 찜질스파 입장권", "url": "https://www.waug.com/rentalcar/activities/117726", "note": "와그(예매 플랫폼 판매 페이지, 보조 자료), 2026-12 확인 (17,000원부터, 2026-12-01~12-31, 당일 구매 30분 전, 무인발권기 교환)"},
+    {"title": "부산 신세계 센텀시티 스파랜드 4시간 이용권 (외국인 전용)", "url": "https://www.waug.com/ko/activities/176051", "note": "와그(예매 플랫폼 판매 페이지, 보조 자료), 2026-12 확인 (25,047원, 지정일 사용, 이용일 1일 전까지 취소)"},
+    {"title": "인천 파라다이스 호텔의 씨메르에서 보낸 당일치기 가을 스파 여행", "url": "https://www.yeogi.com/content/tripholic-dom-ko-incheon-cimer-spa-tips", "note": "여기어때 여행매거진(이용자 방문기, 보조 자료), 2026-11-20 (온라인 예매 10%: 찜질스파권 36,000원·정가 40,000원, 평수기 9~11월 기준)"}
+  ]
+}
