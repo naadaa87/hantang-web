@@ -1,0 +1,20 @@
+{
+  "pillar": "korea",
+  "related": ["rooms", "regions", "health-safety", "hot-springs"],
+  "sources": [
+    {"title": "신(新)기후평년값이 보여준 기후변화", "url": "https://www.kma.go.kr/kma/flexer/html/press/2021/03/25/ATC202103250932093_863521e7-fd31-4f26-bfce-04a9e14ffb33.hwp.files/Sections1.html", "note": "기상청 보도자료(1991~2020 기후평년값: 서울 월별 평균·최고·최저기온, 한파일수), 2021-03-25, 2026-12 확인"},
+    {"title": "한국 지역별 기후특성", "url": "https://www.weather.go.kr/w/obs-climate/climate/statistics/regional-char.do?area=2", "note": "기상청 날씨누리(서울 겨울철 강수량이 연강수량의 약 5%), 2026-12 확인"},
+    {"title": "질병청, 한랭질환 감시체계 가동…한파시 야외활동 자제", "url": "https://www.korea-news.com/news/articleView.html?idxno=105526", "note": "공무원뉴스(대한민국 정책브리핑 자료 전재: 2025~2026절기 한랭질환 통계, 건강수칙, 기상청 겨울 전망), 2026-12-01"},
+    {"title": "질병청, 내년 2월까지 한랭질환 감시체계 운영…\"고령자 주의 당부\"", "url": "https://supple.kr/news/cmx44crlui4v8kwp856zevbvy", "note": "머니투데이 기사(서플 전재), 2026-12-01"},
+    {"title": "추울 땐 '온기소'…한파·제설 등 '겨울 종합대책' 추진", "url": "https://mediahub.seoul.go.kr/archives/2020045", "note": "서울특별시 내 손안에 서울(2026년 겨울철 종합대책: 한파쉼터·기후동행쉼터·온열의자·온기소·밤추위 대피소), 2026-11-13"},
+    {"title": "꽁꽁 언 쪽방 나와 따뜻한 잠자리로…서울시, 쪽방주민 위한 `밤추위 대피소` 운영", "url": "https://news.seoul.go.kr/welfare/archives/558862", "note": "서울특별시 복지정책실 보도자료(동행목욕탕 2023년 3월 시작, 밤추위 대피소 4곳), 2024-01-08"},
+    {"title": "“먹고 수다 떨면서 한파 견뎌요”…쪽방촌 ‘동행목욕탕’ [가봤더니]", "url": "https://www.kukinews.com/article/view/kuk202502130224", "note": "쿠키뉴스, 2025-02-14"},
+    {"title": "[WHY] Seat warmers: Cause for comfort or pain point for Korea's commuters", "url": "https://www.koreajoongangdaily.com/kjd-special/why-seat-warmers-cause-for-comfort-or-pain-point-for-koreas-commuters/12387515", "note": "Korea JoongAng Daily, 2026-02-28"},
+    {"title": "[WHY] Fashion meets function: Why Koreans can't let go of the long padded jacket", "url": "https://v.daum.net/v/20241130070025602", "note": "Korea JoongAng Daily (다음 뉴스), 2024-11-30"},
+    {"title": "Half the price of Uniqlo: Why convenience stores are selling out of winter gear", "url": "https://biz.heraldcorp.com/article/10948863", "note": "The Herald Business(헤럴드경제 영문판, 한국어 기사의 번역본), 2026-11-25"},
+    {"title": "핫팩 붙였는데 화상?… '저온화상' 예방법", "url": "https://m.korea.kr/news/healthView.do?newsId=148881289", "note": "대한민국 정책브리핑(자료: 질병관리청), 2020-12-17"},
+    {"title": "겨울철 매일 쓰는 핫팩, 무심코 하는 '이 행동' 화상 부른다", "url": "https://www.wikitree.co.kr/articles/1172673", "note": "위키트리(인터넷 언론, 한국소비자원 권고 인용), 2026-11-07"},
+    {"title": "1개 1000원 비싸다고? 남는 게 없어요…붕어빵 상인 눈물 [이슈+]", "url": "https://www.hankyung.com/article/2025112822467", "note": "한국경제, 2025-11-30"},
+    {"title": "길에서 사라진 붕어빵 여기 있었네!...'새 붕세권' 된 카페", "url": "https://www.ytn.co.kr/_ln/0102_202501290641038227", "note": "YTN, 2025-01-29"}
+  ]
+}
