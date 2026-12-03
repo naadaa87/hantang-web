@@ -1,5 +1,5 @@
 // GET /api/listings?region=<slug> — 관리자가 승인해 게시한 업주 등록 정보 (공개 항목만)
-// ── 공통 도구 (개발용 소스 site/functions/_lib/common.js 에서 붙임) ──
+// ── 공통 도구 (개발용 소스 tools/fn/lib/common.js 에서 붙임) ──
 // 한탕 업장 등록 — Cloudflare Pages Functions 공통 도구
 // KV 바인딩 이름: HANTANG_KV  (Pages 프로젝트 → 설정 → 바인딩 → KV 네임스페이스)
 // 관리자 API 는 Cloudflare Zero Trust Access 로 잠그고, 환경 변수 ACCESS_TEAM_DOMAIN·ACCESS_AUD 로 토큰을 다시 확인한다.

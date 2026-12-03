@@ -1,6 +1,6 @@
 // POST /api/partner — 업주 등록 신청 접수 (공개)
 // 저장: sub:<id> (신청 내용, 담당자 연락처 포함 — 공개하지 않음), subph:<id>:<n> (사진)
-// ── 공통 도구 (개발용 소스 site/functions/_lib/common.js 에서 붙임) ──
+// ── 공통 도구 (개발용 소스 tools/fn/lib/common.js 에서 붙임) ──
 // 한탕 업장 등록 — Cloudflare Pages Functions 공통 도구
 // KV 바인딩 이름: HANTANG_KV  (Pages 프로젝트 → 설정 → 바인딩 → KV 네임스페이스)
 // 관리자 API 는 Cloudflare Zero Trust Access 로 잠그고, 환경 변수 ACCESS_TEAM_DOMAIN·ACCESS_AUD 로 토큰을 다시 확인한다.

@@ -11,7 +11,16 @@
     if (!sP) sP = fetch(ROOT + 'assets/hc.' + LANG + '.json?v=' + C.v).then(function (r) { return r.json(); }).then(function (j) { S = j; return S; }, function () { return S; });
     return sP;
   }
-  var NICK_KEY = 'hantang.me', SAVED_KEY = 'hantang.saved.v1', SYNC_KEY = 'hantang.sync';
+  var NICK_KEY = 'hantang.me', SAVED_KEY = 'hantang.saved.v1', SYNC_KEY = 'hantang.sync', LV_KEY = 'hantang.lv', CK_KEY = 'hantang.ck', GAIN_KEY = 'hantang.gain';
+  // 회원 등급 (서버 tools/fn/lib/community.js 의 LV_MIN·PT·BADGES 와 같아야 한다)
+  var LV_E = ['🩴', '🧊', '🫧', '♨️', '🧖', '🔥', '🧽', '🥚', '🌋', '👑'];
+  var LV_MIN = [0, 30, 100, 250, 500, 900, 1500, 2500, 4000, 6000];
+  var BADGE_E = { welcome: '🎟️', founding: '🌱', first_post: '✍️', posts_10: '📜', first_comment: '💬', comments_50: '🗣️', first_review: '⭐', reviews_5: '🧾', reviews_20: '🏅', pioneer: '🚩',
+    explorer_3: '🗺️', explorer_8: '🧭', saver_10: '💗', saver_50: '📚', liked_10: '❤️', liked_50: '🌟', helper_5: '🙋', streak_3: '📅', streak_7: '🔥', streak_30: '🏆', night_owl: '🦉', early_bird: '🌅', polyglot: '🌐' };
+  var BADGES = Object.keys(BADGE_E);
+  var HOW = [['join', 20, ''], ['daily', 2, 2], ['streak', '+10 / +30', ''], ['review', 15, 60], ['review_s', 8, 60], ['pioneer', 5, 60], ['post', 10, 40], ['post_s', 3, 40], ['comment', '2 / 1', 20], ['liked', 2, 30], ['replied', 1, 15], ['saved', 1, 10]];
+  var REGION_RE = /\/baths\/(seoul|busan|incheon|daegu|daejeon|ulsan|sejong|gyeonggi|gangwon|chungbuk|chungnam|jeonbuk|jeonnam-gwangju|gyeongbuk|gyeongnam|jeju)\//;
+  var GIS_LOC = { en: 'en', ja: 'ja', 'zh-Hant': 'zh-TW', 'zh-Hans': 'zh-CN', vi: 'vi', th: 'th', ru: 'ru', ko: 'ko' };
   var GTL = { en: 'en', ja: 'ja', 'zh-Hant': 'zh-TW', 'zh-Hans': 'zh-CN', vi: 'vi', th: 'th', ru: 'ru', ko: 'ko' };
 
   // ── 작은 도구 ──
@@ -49,14 +58,25 @@
   function css() { if (cssDone) return; cssDone = true; document.head.appendChild(h('link', { rel: 'stylesheet', href: ROOT + 'assets/hc.css?v=' + C.v })); }
 
   var ERR = { nick_taken: 'err_nick_taken', nick_bad: 'err_nick_bad', login: 'err_login', rate: 'err_rate', not_configured: 'err_off', code: 'err_code',
-    short: 'err_short', links: 'err_links', banned: 'err_banned', rating: 'err_rating', agree: 'err_agree', captcha: 'err_rate', net: 'err_net' };
+    short: 'err_short', links: 'err_links', banned: 'err_banned', rating: 'err_rating', agree: 'err_agree', captcha: 'err_rate', net: 'err_net',
+    google: 'err_google', google_used: 'err_google_used', need_pw: 'err_need_pw' };
   function errText(code) { return txt(ERR[code] || 'err_net'); }
 
   function api(path, body, method) {
     var o = { method: method || (body ? 'POST' : 'GET'), credentials: 'same-origin', headers: {} };
     if (body) { o.headers['content-type'] = 'application/json'; o.body = JSON.stringify(body); }
     return fetch(ROOT + 'api/' + path, o).then(function (r) {
-      return r.json().catch(function () { return { ok: false, error: 'net' }; }).then(function (j) { j._status = r.status; return j; });
+      return r.json().catch(function () { return { ok: false, error: 'net' }; }).then(function (j) {
+        j._status = r.status;
+        if (j.level && j.level.lv) store(LV_KEY, String(j.level.lv));
+        if (j.gain) {
+          if (j.gain.lv) store(LV_KEY, String(j.gain.lv));
+          // 글을 올리고 바로 다른 페이지로 넘어가도 다음 페이지에서 알려 줄 수 있게 잠깐 맡겨 둔다
+          try { sessionStorage.setItem(GAIN_KEY, JSON.stringify(j.gain)); } catch (e) {}
+          strings().then(function () { setTimeout(function () { celebrate(j.gain); }, 250); });
+        }
+        return j;
+      });
     }, function () { return { ok: false, error: 'net' }; });
   }
 
@@ -71,10 +91,10 @@
 
   // ── 상단 로그인 단추 ──
   function paintNav() {
-    var n = nick();
+    var n = nick(), lv = +load(LV_KEY, '0');
     document.querySelectorAll('[data-hc-me]').forEach(function (a) {
       if (!a.dataset.l) a.dataset.l = a.textContent;
-      a.textContent = n ? n : a.dataset.l;
+      a.textContent = n ? (lv ? LV_E[lv - 1] + ' ' : '') + n : a.dataset.l;
       a.classList.toggle('in', !!n);
       a.href = C.me_url;
     });
@@ -119,20 +139,32 @@
       tabs.appendChild(h('button', { type: 'button', class: mode === m[0] ? 'on' : '', text: txt(m[1]), onclick: function () { authForm(m[0], done, host); } }));
     });
     if (mode !== 'recover') host.appendChild(tabs); else if (!dlgT) host.appendChild(h('h3', { text: txt('me_recover_h'), style: 'font-size:17px;margin:6px 0 0' }));
+    if (mode === 'signup') host.appendChild(h('p', { class: 'hc-perks', text: txt('me_perks') }));
+    // 구글로 계속하기 (GOOGLE_CLIENT_ID 가 있을 때만)
+    var gbox = null;
+    if (mode !== 'recover') {
+      gbox = h('div', { class: 'hc-g', hidden: true }, [h('div', { class: 'hc-gbtn' }), h('div', { class: 'hc-or' }, [h('span', { text: txt('me_or') })])]);
+      host.appendChild(gbox);
+      cfg().then(function (c) {
+        if (!c.google) return;
+        gis(gbox.firstChild, c.google, mode === 'signup' ? 'signup_with' : 'continue_with', function (cred) { googleIn(cred, done, host); }, function () { gbox.hidden = false; });
+      });
+    }
     var f = h('form', { novalidate: true });
     var t0 = Date.now();
     var nk = h('input', { type: 'text', name: 'nick', autocomplete: 'username', maxlength: '20', required: true, autocapitalize: 'off', spellcheck: 'false' });
-    f.appendChild(h('label', { class: 'hc-f' }, [h('span', { text: txt('me_nick') }), nk, mode === 'signup' ? h('small', { text: txt('me_nick_hint') }) : null]));
+    var nkHint = mode === 'signup' ? h('small', { text: txt('me_nick_hint') }) : null;
+    f.appendChild(h('label', { class: 'hc-f' }, [h('span', { text: txt('me_nick') }), nk, nkHint]));
+    if (mode === 'signup') nickCheck(nk, nkHint);
     var code = null;
     if (mode === 'recover') { code = h('input', { type: 'text', autocomplete: 'off', maxlength: '24', placeholder: 'XXXX-XXXX-XXXX-XXXX' }); f.appendChild(h('label', { class: 'hc-f' }, [h('span', { text: txt('me_code') }), code])); }
     var pw = h('input', { type: 'password', autocomplete: mode === 'login' ? 'current-password' : 'new-password', minlength: '8', maxlength: '200', required: true });
-    f.appendChild(h('label', { class: 'hc-f' }, [h('span', { text: txt(mode === 'recover' ? 'me_newpw' : 'me_pw') }), pw, mode !== 'login' ? h('small', { text: txt('me_pw_hint') }) : null]));
+    f.appendChild(h('label', { class: 'hc-f' }, [h('span', { class: 'hc-pwl' }, [txt(mode === 'recover' ? 'me_newpw' : 'me_pw'), peek(pw)]), pw, mode !== 'login' ? h('small', { text: txt('me_pw_hint') }) : null]));
     var pw2 = null, agree = null, ts = null;
     if (mode !== 'login') { pw2 = h('input', { type: 'password', autocomplete: 'new-password', maxlength: '200' }); f.appendChild(h('label', { class: 'hc-f' }, [h('span', { text: txt('me_pw2') }), pw2])); }
     if (mode === 'signup') {
       agree = h('input', { type: 'checkbox' });
-      var lab = h('label', { class: 'hc-chk' }, [agree, h('span', { html: fmt(esc(txt('me_agree')), { terms: '<a href="' + C.terms_url + '" target="_blank">' + esc(txt('foot_terms')) + '</a>', privacy: '<a href="' + C.privacy_url + '" target="_blank">' + esc(txt('foot_privacy')) + '</a>' }) })]);
-      f.appendChild(lab);
+      f.appendChild(agreeBox(agree));
       ts = h('div', { style: 'margin-top:12px' }); f.appendChild(ts);
       cfg().then(function (c) { if (c.turnstile) turnstile(ts, c.turnstile); });
     }
@@ -167,6 +199,75 @@
       });
     });
     setTimeout(function () { nk.focus(); }, 50);
+  }
+  function agreeBox(cb) {
+    return h('label', { class: 'hc-chk' }, [cb, h('span', { html: fmt(esc(txt('me_agree')), { terms: '<a href="' + C.terms_url + '" target="_blank">' + esc(txt('foot_terms')) + '</a>', privacy: '<a href="' + C.privacy_url + '" target="_blank">' + esc(txt('foot_privacy')) + '</a>' }) })]);
+  }
+  // 비밀번호 보기 단추
+  function peek(input) {
+    var b = h('button', { type: 'button', class: 'hc-peek', text: txt('me_pw_show'), 'aria-pressed': 'false' });
+    b.addEventListener('click', function (e) { e.preventDefault(); var on = input.type === 'password'; input.type = on ? 'text' : 'password'; b.textContent = txt(on ? 'me_pw_hide' : 'me_pw_show'); b.setAttribute('aria-pressed', on); });
+    return b;
+  }
+  // 닉네임 쓸 수 있는지 바로 알려 준다
+  function nickCheck(input, hint) {
+    var timer = null, base = hint.textContent;
+    input.addEventListener('input', function () {
+      clearTimeout(timer); hint.className = ''; hint.textContent = base;
+      var n = input.value.normalize('NFC').trim();
+      if (n.length < 2) return;
+      if (!NICK_RE.test(n)) { hint.className = 'bad'; hint.textContent = txt('err_nick_bad'); return; }
+      timer = setTimeout(function () {
+        api('auth/nick?n=' + encodeURIComponent(n)).then(function (j) {
+          if (!j.ok || input.value.normalize('NFC').trim() !== n) return;
+          hint.className = j.free ? 'good' : 'bad';
+          hint.textContent = j.free ? txt('me_nick_free') : txt(j.bad ? 'err_nick_bad' : 'err_nick_taken');
+        });
+      }, 400);
+    });
+  }
+  // Google Identity Services 단추 (ID 토큰만 받는다)
+  function gis(box, clientId, text, onCred, onReady) {
+    function draw() {
+      if (!document.body.contains(box) || !window.google || !window.google.accounts) return;
+      if (onReady) onReady();
+      window.google.accounts.id.initialize({ client_id: clientId, callback: function (r) { if (r && r.credential) onCred(r.credential); }, ux_mode: 'popup', auto_select: false, itp_support: true, use_fedcm_for_button: true });
+      window.google.accounts.id.renderButton(box, { type: 'standard', theme: 'outline', size: 'large', shape: 'pill', text: text, logo_alignment: 'center', locale: GIS_LOC[LANG] || 'en', width: Math.max(220, Math.min(380, box.clientWidth || 320)) });
+    }
+    if (window.google && window.google.accounts && window.google.accounts.id) return draw();
+    var have = document.querySelector('script[data-gis]');
+    if (have) { have.addEventListener('load', draw); return; }
+    var sc = h('script', { src: 'https://accounts.google.com/gsi/client', async: true, 'data-gis': '1' });
+    sc.onload = draw; document.head.appendChild(sc);
+  }
+  function googleIn(cred, done, host) {
+    var inDlg = host.closest && host.closest('dialog');
+    api('auth/google', { credential: cred, lang: LANG }).then(function (j) {
+      if (j.ok) { loggedIn(j.nick); if (window.hxTrack) window.hxTrack(j.created ? 'signup' : 'login', 'google'); done && done(); return; }
+      if (j.error !== 'need_nick') { toast(errText(j.error)); return; }
+      // 처음 오는 구글 계정: 닉네임만 정하면 가입 끝
+      host.innerHTML = '';
+      var dlgT = inDlg && inDlg.querySelector('.hc-top h2'); if (dlgT) dlgT.textContent = txt('me_signup');
+      var nk = h('input', { type: 'text', autocomplete: 'username', maxlength: '20', autocapitalize: 'off', spellcheck: 'false' });
+      var hint = h('small', { text: txt('me_nick_hint') }), agree = h('input', { type: 'checkbox' });
+      var err = h('div', { class: 'hc-err', role: 'alert' }), btn = h('button', { type: 'submit', class: 'hc-btn pri', style: 'width:100%;justify-content:center;margin-top:14px', text: txt('me_signup') });
+      var f = h('form', { novalidate: true }, [h('h3', { text: txt('me_g_nick_h'), style: 'font-size:18px;margin:4px 0 0' }), h('p', { class: 'hc-note', text: txt('me_g_nick_p') }),
+        h('label', { class: 'hc-f' }, [h('span', { text: txt('me_nick') }), nk, hint]), agreeBox(agree), err, btn]);
+      nickCheck(nk, hint);
+      f.addEventListener('submit', function (e) {
+        e.preventDefault(); err.textContent = '';
+        var n = nk.value.normalize('NFC').trim();
+        if (!NICK_RE.test(n)) { err.textContent = txt('err_nick_bad'); return; }
+        if (!agree.checked) { err.textContent = txt('err_agree'); return; }
+        busy(btn, true);
+        api('auth/google', { credential: cred, nick: n, agree: true, lang: LANG }).then(function (r) {
+          busy(btn, false);
+          if (!r.ok) { err.textContent = errText(r.error); return; }
+          loggedIn(r.nick); if (window.hxTrack) window.hxTrack('signup', 'google'); done && done();
+        });
+      });
+      host.appendChild(f); setTimeout(function () { nk.focus(); }, 50);
+    });
   }
   function turnstile(box, key) {
     function draw() { window.turnstile.render(box, { sitekey: key, callback: function (t) { box.dataset.token = t; } }); }
@@ -214,6 +315,89 @@
     api('saved', { op: 'set', id: x.id, on: x.on, n: x.item && x.item.n, u: x.item && x.item.u, t: x.item && x.item.t, at: x.item && x.item.at });
   });
 
+  // ── 등급·뱃지 ──
+  function lvName(lv) { return txt('lv_' + lv); }
+  function chip(lv) { return lv ? h('span', { class: 'hc-lv l' + lv, title: lvName(lv), text: LV_E[lv - 1] + ' Lv.' + lv }) : null; }
+  function nameEl(a, style) {
+    if (a.anon || a.gone || !a.name) return h('b', { text: authorName(a), style: style || null });
+    return h('button', { type: 'button', class: 'hc-name', style: style || null, text: a.name, onclick: function (e) { e.preventDefault(); e.stopPropagation(); openCard(a.name); } });
+  }
+  function pageRegion() {
+    var m = REGION_RE.exec(location.pathname); if (m) return m[1];
+    var a = [].map.call(document.querySelectorAll('.crumbs a[href]'), function (x) { return REGION_RE.exec(x.getAttribute('href') + '/'); }).filter(Boolean)[0];
+    return a ? a[1] : '';
+  }
+  function kst(d) { return new Date((d ? d * 1000 : Date.now()) + 9 * 3600e3).toISOString().slice(0, 10); }
+  function badgeName(id) { return txt('b_' + id); }
+  // 점수·뱃지·등급이 바뀌면 알려 준다
+  var celebrated = {};
+  function celebrate(g) {
+    try { sessionStorage.removeItem(GAIN_KEY); } catch (e) {}
+    if (!g) return;
+    var key = JSON.stringify(g); if (celebrated[key] && Date.now() - celebrated[key] < 4000) return; celebrated[key] = Date.now();
+    paintNav();
+    var parts = [];
+    if (g.join) parts.push(fmt(txt('gm_join'), { n: g.pts }));
+    else if (g.daily) parts.push(fmt(txt('gm_daily'), { n: g.daily, d: g.streak }) + (g.bonus ? ' · ' + fmt(txt('gm_bonus'), { n: g.bonus }) : ''));
+    else if (g.pts) parts.push((g.pts > 0 ? '+' : '−') + Math.abs(g.pts) + ' P');
+    (g.badges || []).forEach(function (b) { parts.push((BADGE_E[b] || '🏅') + ' ' + fmt(txt('gm_badge'), { b: badgeName(b) })); });
+    if (g.up) return levelUp(g, parts);
+    if (parts.length) toast(parts.join('  ·  '));
+  }
+  function levelUp(g, parts) {
+    var d = dialog(txt('gm_up_h'));
+    d.dlg.classList.add('hc-up');
+    d.el.appendChild(h('div', { class: 'hc-up-e', text: LV_E[g.lv - 1] }));
+    d.el.appendChild(h('p', { class: 'hc-up-p', text: fmt(txt('gm_up_p'), { lv: g.lv, name: lvName(g.lv) }) }));
+    d.el.appendChild(h('p', { class: 'hc-note', style: 'text-align:center', text: txt('lv_' + g.lv + '_d') }));
+    if (parts.length) d.el.appendChild(h('p', { class: 'hc-up-x', text: parts.join('  ·  ') }));
+    d.el.appendChild(h('div', { style: 'display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px' }, [
+      h('a', { class: 'hc-btn', href: C.me_url + '#badges', text: txt('gm_up_go') }),
+      h('button', { type: 'button', class: 'hc-btn pri', text: txt('gm_ok'), onclick: function () { d.close(); } })]));
+  }
+  // 공개 회원 카드
+  function openCard(n) {
+    strings().then(function () {
+      var d = dialog(n);
+      api('members?nick=' + encodeURIComponent(n)).then(function (j) {
+        if (!j.ok) { d.el.appendChild(h('p', { class: 'hc-note', text: errText(j.error === 'not_found' ? 'short' : j.error) })); return; }
+        var p = j.profile;
+        d.el.appendChild(pfHead(p, true));
+        d.el.appendChild(h('p', { class: 'hc-note', text: fmt(txt('cd_joined'), { d: new Date(j.created * 1000).toLocaleDateString(LANG) }) + (p.best > 1 ? ' · ' + fmt(txt('cd_best'), { n: p.best }) : '') }));
+        var grid = h('div', { class: 'hc-badges sm' });
+        p.badges.forEach(function (b) { grid.appendChild(h('div', { class: 'hc-bd on', title: txt('b_' + b + '_d') }, [h('span', { class: 'e', text: BADGE_E[b] || '🏅' }), h('b', { text: badgeName(b) })])); });
+        d.el.appendChild(grid);
+      });
+    });
+  }
+  // 등급 머리: 큰 그림 + 이름 + 점수 + 다음 등급까지
+  function pfHead(p, small) {
+    var nxt = p.next, pct = nxt ? Math.max(3, Math.min(100, Math.round((p.pts - p.cur) / (nxt - p.cur) * 100))) : 100;
+    return h('div', { class: 'hc-pf' + (small ? ' sm' : '') + ' l' + p.lv }, [
+      h('div', { class: 'hc-pf-e', text: LV_E[p.lv - 1], 'aria-hidden': 'true' }),
+      h('div', { class: 'hc-pf-m' }, [
+        h('div', { class: 'hc-pf-lv', text: 'Lv.' + p.lv }),
+        h('div', { class: 'hc-pf-n', text: lvName(p.lv) }),
+        h('div', { class: 'hc-pf-pts' }, [h('b', { text: p.pts.toLocaleString(LANG) }), ' P']),
+        h('div', { class: 'hc-bar-o', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(pct) }, [h('div', { class: 'hc-bar-i', style: 'width:' + pct + '%' })]),
+        h('div', { class: 'hc-pf-nx', text: nxt ? fmt(txt('pf_next'), { n: (nxt - p.pts).toLocaleString(LANG), lv: p.lv + 1, name: lvName(p.lv + 1) }) : txt('pf_max') })])]);
+  }
+  // 게시판 위 '이번 달 활동왕'
+  function rankStrip(box) {
+    api('members?rank=month&limit=5').then(function (j) {
+      if (!j.ok || !j.items || !j.items.length) return;
+      box.hidden = false; box.innerHTML = '';
+      box.appendChild(h('b', { class: 'hc-strip-h', text: '🏆 ' + txt('rk_h') }));
+      var ol = h('ol');
+      j.items.forEach(function (r) {
+        ol.appendChild(h('li', null, [h('span', { class: 'm', text: ['🥇', '🥈', '🥉'][r.n - 1] || r.n + '.' }),
+          h('button', { type: 'button', class: 'hc-name', text: r.nick, onclick: function () { openCard(r.nick); } }), chip(r.lv), h('span', { class: 'p', text: r.pts + ' P' })]));
+      });
+      box.appendChild(ol);
+      box.appendChild(h('a', { class: 'hc-link', href: C.me_url + '#rank', text: txt('rk_more') + ' →' }));
+    });
+  }
+
   // ── 후기·댓글 ──
   function authorName(a) {
     if (a.anon) return a.no ? fmt(txt('cm_anon_n'), { n: a.no }) : txt('cm_anon_name');
@@ -226,6 +410,7 @@
     var target = opt.target, isPlace = target.indexOf('place:') === 0;
     var h1 = document.querySelector('h1');
     var ref = opt.ref || { n: (h1 ? h1.textContent : document.title).replace(/\s+/g, ' ').trim().slice(0, 80), u: location.pathname + (el.id ? '#' + el.id : '') };
+    if (isPlace && !ref.r) ref.r = pageRegion();
     el.classList.add('hc', 'hc-thread'); el.innerHTML = '';
     var sum = h('div', { class: 'hc-sum' }), list = h('ol', { class: 'hc-list' }), moreBtn = h('button', { type: 'button', class: 'hc-btn hc-more', text: txt('cm_more'), hidden: true });
     var formBox = h('div');
@@ -234,7 +419,7 @@
     var oldest = 0;
     function item(c) {
       var li = h('li', { class: 'hc-item', id: 'c' + c.id });
-      var who = h('div', { class: 'hc-who' }, [h('b', { text: authorName(c.author) }), c.op ? h('span', { class: 'hc-tag op', text: txt('cm_author') }) : null,
+      var who = h('div', { class: 'hc-who' }, [nameEl(c.author), chip(c.author.lv), c.op ? h('span', { class: 'hc-tag op', text: txt('cm_author') }) : null,
         c.author.mine ? h('span', { class: 'hc-tag op', text: txt('cm_mine') }) : null,
         c.rating ? h('span', { style: 'color:#E3A008', text: stars(c.rating) }) : null, h('span', { text: ago(c.created) }),
         c.lang && c.lang !== LANG ? h('span', { class: 'hc-tag lang', text: (C.langs[c.lang] || c.lang) }) : null]);
@@ -328,7 +513,7 @@
     strings().then(function () {
       var d = dialog(txt('rv_h') + ' · ' + (el.dataset.n || ''), true);
       var box = h('div'); d.el.appendChild(box);
-      thread(box, { target: tg, ref: { n: (el.dataset.n || '').slice(0, 80), u: url } });
+      thread(box, { target: tg, ref: { n: (el.dataset.n || '').slice(0, 80), u: url, r: pageRegion() } });
     });
   });
 
@@ -347,7 +532,9 @@
     var write = h('button', { type: 'button', class: 'hc-btn pri', text: '✎ ' + txt('bd_write'), onclick: function () { if (!flag()) return needLogin(openWrite); openWrite(); } });
     var bar = h('div', { class: 'hc-bar' }, [cats, sel, sform, write]);
     var writeBox = h('div'), list = h('ul', { class: 'hc-posts' }), pager = h('div', { class: 'hc-pager' });
-    el.appendChild(bar); el.appendChild(writeBox); el.appendChild(list); el.appendChild(pager);
+    var strip = h('div', { class: 'hc-strip', hidden: true });
+    el.appendChild(bar); el.appendChild(strip); el.appendChild(writeBox); el.appendChild(list); el.appendChild(pager);
+    rankStrip(strip);
     el.appendChild(h('div', { class: 'hc-rules', html: '<b>' + esc(txt('bd_rules_h')) + '</b> · ' + esc(txt('bd_rules')) }));
     function go() {
       var p = new URLSearchParams(); if (st.cat !== 'all') p.set('cat', st.cat); if (st.mine) p.set('lang', 'mine'); if (st.q) p.set('q', st.q); if (st.page > 1) p.set('page', st.page);
@@ -364,7 +551,7 @@
           list.appendChild(h('li', null, [h('a', { class: 'p', href: p.url }, [
             h('div', { class: 'hc-who' }, [h('span', { class: 'hc-cat', text: txt('bd_cat_' + p.cat) }), p.lang !== LANG ? h('span', { class: 'hc-tag lang', text: C.langs[p.lang] || p.lang }) : null]),
             h('h3', { text: p.title }), h('p', { text: p.excerpt }),
-            h('div', { class: 'hc-who', style: 'margin-top:6px' }, [h('b', { text: authorName(p.author) }), h('span', { text: ago(p.created) }),
+            h('div', { class: 'hc-who', style: 'margin-top:6px' }, [h('b', { text: authorName(p.author) }), chip(p.author.lv), h('span', { text: ago(p.created) }),
               h('span', { text: '💬 ' + p.ncomments }), h('span', { text: '♥ ' + p.likes })])])]));
         });
         if (st.page > 1) pager.appendChild(h('button', { type: 'button', class: 'hc-btn', text: '← ' + txt('bd_newer'), onclick: function () { st.page--; go(); scrollTo(0, el.offsetTop - 80); } }));
@@ -425,7 +612,7 @@
       var art = h('article', { class: 'hc-post' }, [
         h('div', { class: 'hc-who' }, [h('a', { href: C.board_url + (p.cat ? '?cat=' + p.cat : ''), class: 'hc-cat', text: txt('bd_cat_' + p.cat) }), p.lang !== LANG ? h('span', { class: 'hc-tag lang', text: C.langs[p.lang] || p.lang }) : null]),
         h('h1', { text: p.title }),
-        h('div', { class: 'hc-meta' }, [h('b', { text: authorName(p.author), style: 'color:var(--ink)' }), p.author.mine ? h('span', { class: 'hc-tag op', text: txt('cm_mine') }) : null, h('span', { text: ago(p.created) })]),
+        h('div', { class: 'hc-meta' }, [nameEl(p.author, 'color:var(--ink)'), chip(p.author.lv), p.author.mine ? h('span', { class: 'hc-tag op', text: txt('cm_mine') }) : null, h('span', { text: ago(p.created) })]),
         h('div', { class: 'hc-body', html: linkify(p.body) })]);
       var acts = h('div', { class: 'hc-acts' });
       var like = h('button', { type: 'button', class: 'hc-btn hc-like' + (p.liked ? ' on' : ''), text: '♥ ' + txt('bd_like') + ' ' + p.likes, onclick: function () {
@@ -465,13 +652,17 @@
       if (!c.ready) { el.appendChild(h('div', { class: 'hc-box', text: txt('err_off') })); return; }
       if (!flag()) {
         var box = h('div', { class: 'hc-box', style: 'max-width:460px' }); el.appendChild(box);
-        authForm(location.hash === '#signup' ? 'signup' : 'login', function () { me(el); }, box); return;
+        authForm(location.hash === '#signup' ? 'signup' : 'login', function () { me(el); }, box);
+        el.appendChild(howBox(true));
+        return;
       }
-      api('auth/me').then(function (j) {
-        if (!j.ok) { store(NICK_KEY, null); paintNav(); return me(el); }
-        store(NICK_KEY, j.nick); paintNav();
+      Promise.all([api('auth/me'), api('members?me=1')]).then(function (r) {
+        var j = r[0], m = r[1];
+        if (!j.ok) { store(NICK_KEY, null); store(LV_KEY, null); paintNav(); return me(el); }
+        store(NICK_KEY, j.nick); store(CK_KEY, kst()); paintNav();
         el.appendChild(h('div', { class: 'hc-me-head' }, [h('h2', { text: fmt(txt('me_hello'), { nick: j.nick }), style: 'font-size:24px;margin:0' }),
-          h('button', { type: 'button', class: 'hc-btn', text: txt('me_logout'), onclick: function () { api('auth/logout', {}).then(function () { store(NICK_KEY, null); store(SYNC_KEY, null); paintNav(); me(el); }); } })]));
+          h('button', { type: 'button', class: 'hc-btn', text: txt('me_logout'), onclick: function () { api('auth/logout', {}).then(function () { store(NICK_KEY, null); store(SYNC_KEY, null); store(LV_KEY, null); paintNav(); me(el); }); } })]));
+        if (m.ok) el.appendChild(dashboard(m));
         // 찜 목록
         var sv = h('div', { class: 'hc-box' }, [h('h2', { text: '♡ ' + txt('hx_saved_h') })]), ul = h('ul', { class: 'hc-saved' });
         sv.appendChild(ul); el.appendChild(sv);
@@ -499,10 +690,136 @@
           if (!rows.length) ml.appendChild(h('li', { class: 'hc-empty', text: txt('me_none') }));
           rows.forEach(function (x) { ml.appendChild(h('li', null, [x.html])); });
         });
-        // 비밀번호 바꾸기·탈퇴
-        el.appendChild(pwBox(j.nick)); el.appendChild(delBox(j.nick, el));
+        // 계정: 구글 연결·비밀번호·탈퇴
+        el.appendChild(h('h2', { class: 'hc-sec', text: txt('ac_h') }));
+        if (c.google) el.appendChild(googleBox(j, el));
+        el.appendChild(j.haspw === false ? setPwBox(el) : pwBox(j.nick));
+        el.appendChild(delBox(j.nick, el, j.haspw === false));
       });
     });
+  }
+  // 등급 카드 + 탭(뱃지 · 점수 기록 · 순위 · 점수 얻는 법)
+  function dashboard(m) {
+    var p = m.profile, wrap = h('div', { class: 'hc-box hc-dash' });
+    wrap.appendChild(pfHead(p));
+    wrap.appendChild(h('div', { class: 'hc-pf-chips' }, [
+      h('span', { text: '🔥 ' + fmt(txt('pf_streak'), { n: p.streak }) + ' · ' + fmt(txt('pf_best'), { n: p.best }) }),
+      h('span', { text: '🏅 ' + fmt(txt('pf_badges'), { n: p.badges.length, t: p.nbadges }) }),
+      m.rank ? h('span', { text: '🏆 ' + fmt(txt('pf_rank'), { n: m.rank }) }) : null]));
+    var tabs = h('div', { class: 'hc-tabs', role: 'tablist' }), pane = h('div', { class: 'hc-pane' });
+    var T = [['badges', 'tb_badges'], ['points', 'tb_points'], ['rank', 'tb_rank'], ['how', 'tb_how']];
+    function show(k) {
+      [].forEach.call(tabs.children, function (b) { b.classList.toggle('on', b.dataset.k === k); b.setAttribute('aria-selected', b.dataset.k === k); });
+      pane.innerHTML = '';
+      if (k === 'badges') pane.appendChild(badgeGrid(p.badges));
+      else if (k === 'points') pane.appendChild(historyList(m.history));
+      else if (k === 'rank') pane.appendChild(rankBox(p));
+      else pane.appendChild(howBox(false, p.lv));
+    }
+    T.forEach(function (t) { tabs.appendChild(h('button', { type: 'button', role: 'tab', 'data-k': t[0], text: txt(t[1]), onclick: function () { show(t[0]); history.replaceState(null, '', '#' + t[0]); } })); });
+    wrap.appendChild(tabs); wrap.appendChild(pane);
+    var start = (location.hash || '').slice(1);
+    show(T.some(function (t) { return t[0] === start; }) ? start : 'badges');
+    if (start && T.some(function (t) { return t[0] === start; })) setTimeout(function () { wrap.scrollIntoView({ block: 'start' }); }, 60);
+    return wrap;
+  }
+  function badgeGrid(have) {
+    var g = h('div', { class: 'hc-badges' });
+    BADGES.slice().sort(function (a, b) { return (have.indexOf(a) < 0) - (have.indexOf(b) < 0); }).forEach(function (b) {
+      var on = have.indexOf(b) >= 0;
+      g.appendChild(h('div', { class: 'hc-bd' + (on ? ' on' : '') }, [h('span', { class: 'e', text: BADGE_E[b], 'aria-hidden': 'true' }), h('b', { text: badgeName(b) }),
+        h('small', { text: (on ? '' : '🔒 ') + txt('b_' + b + '_d') })]));
+    });
+    return g;
+  }
+  function historyList(rows) {
+    var ul = h('ul', { class: 'hc-hist' });
+    if (!rows || !rows.length) ul.appendChild(h('li', { class: 'hc-empty', text: txt('pt_none') }));
+    (rows || []).forEach(function (x) {
+      var label = txt('hk_' + x.kind) + (x.note ? ' — ' + x.note : '');
+      var href = null;
+      if (x.kind === 'post' && /^p\d+$/.test(x.ref || '')) href = ROOT + 'board/p/' + x.ref.slice(1);
+      else if (x.kind === 'liked' && /^p\d+:/.test(x.ref || '')) href = ROOT + 'board/p/' + x.ref.slice(1).split(':')[0];
+      ul.appendChild(h('li', null, [href ? h('a', { href: href, text: label }) : h('span', { text: label }), h('small', { text: x.day }),
+        h('b', { class: x.pts < 0 ? 'neg' : '', text: (x.pts > 0 ? '+' : x.pts < 0 ? '−' : '') + Math.abs(x.pts) + ' P' })]));
+    });
+    return ul;
+  }
+  function rankBox(p) {
+    var box = h('div'), scope = 'month';
+    var sw = h('div', { class: 'hc-cats', role: 'tablist', style: 'margin-top:4px' }), list = h('ol', { class: 'hc-rank' });
+    [['month', 'rk_month'], ['all', 'rk_all']].forEach(function (s2) { sw.appendChild(h('button', { type: 'button', 'data-c': s2[0], text: txt(s2[1]), onclick: function () { scope = s2[0]; go(); } })); });
+    var hide = h('input', { type: 'checkbox' }); hide.checked = !p.hide_rank;
+    hide.addEventListener('change', function () { api('members', { op: 'rank_hide', on: !hide.checked }).then(function () { p.hide_rank = !hide.checked; go(); }); });
+    box.appendChild(sw); box.appendChild(list);
+    box.appendChild(h('label', { class: 'hc-chk' }, [hide, h('span', { text: txt('rk_show') })]));
+    function go() {
+      [].forEach.call(sw.children, function (b) { b.classList.toggle('on', b.dataset.c === scope); });
+      list.innerHTML = '<li class="hc-empty">…</li>';
+      api('members?rank=' + scope + '&limit=30').then(function (j) {
+        list.innerHTML = '';
+        if (!j.ok || !j.items.length) { list.appendChild(h('li', { class: 'hc-empty', text: txt('rk_none') })); return; }
+        j.items.forEach(function (r) {
+          list.appendChild(h('li', { class: r.mine ? 'me' : '' }, [h('span', { class: 'm', text: ['🥇', '🥈', '🥉'][r.n - 1] || String(r.n) }),
+            h('button', { type: 'button', class: 'hc-name', text: r.nick, onclick: function () { openCard(r.nick); } }), chip(r.lv),
+            r.mine ? h('span', { class: 'hc-tag op', text: txt('rk_you') }) : null, h('b', { class: 'p', text: r.pts.toLocaleString(LANG) + ' P' })]));
+        });
+      });
+    }
+    go();
+    return box;
+  }
+  // 점수 얻는 법 + 등급표 (로그인 전 화면에도 보여 준다)
+  function howBox(outside, cur) {
+    var box = h('div', { class: outside ? 'hc-box hc-how' : 'hc-how' });
+    if (outside) box.appendChild(h('h2', { text: '♨️ ' + txt('how_h') }));
+    var tb = h('table', { class: 'hc-tbl' }, [h('thead', null, [h('tr', null, [h('th', { text: txt('how_act') }), h('th', { text: txt('how_pts') }), h('th', { text: txt('how_cap') })])])]);
+    var tbody = h('tbody');
+    HOW.forEach(function (r) { tbody.appendChild(h('tr', null, [h('td', { text: txt('how_' + r[0]) }), h('td', { text: typeof r[1] === 'number' ? '+' + r[1] : r[1] }), h('td', { text: r[2] ? String(r[2]) : '—' })])); });
+    tb.appendChild(tbody);
+    box.appendChild(h('div', { class: 'hc-scroll' }, [tb]));
+    box.appendChild(h('h3', { text: txt('how_lv_h'), style: 'font-size:16px;margin:18px 0 6px' }));
+    var lv = h('ol', { class: 'hc-ladder' });
+    LV_E.forEach(function (e, i) { lv.appendChild(h('li', { class: cur === i + 1 ? 'me' : '' }, [h('span', { class: 'e', text: e }), h('b', { text: 'Lv.' + (i + 1) + ' ' + lvName(i + 1) }), h('small', { text: txt('lv_' + (i + 1) + '_d') }), h('span', { class: 'p', text: LV_MIN[i].toLocaleString(LANG) + ' P' })])); });
+    box.appendChild(lv);
+    box.appendChild(h('p', { class: 'hc-note', text: txt('how_note') }));
+    return box;
+  }
+  function googleBox(j, root) {
+    var box = h('div', { class: 'hc-box' }, [h('h2', { text: txt('ac_google') })]);
+    if (j.google) {
+      box.appendChild(h('p', { style: 'margin:4px 0 0' }, [h('b', { text: '✓ ' + txt('ac_google_on') })]));
+      if (j.haspw) box.appendChild(h('button', { type: 'button', class: 'hc-link', style: 'margin-top:8px', text: txt('ac_unlink'), onclick: function () {
+        if (!confirm(txt('ac_unlink') + '?')) return;
+        api('auth/google', { unlink: true }).then(function (r) { if (r.ok) me(root); else toast(errText(r.error)); });
+      } }));
+      return box;
+    }
+    box.appendChild(h('p', { class: 'hc-note', style: 'margin-top:0', text: txt('ac_google_link') }));
+    var b = h('div', { class: 'hc-gbtn' }); box.appendChild(b);
+    box.hidden = true;
+    cfg().then(function (c) { gis(b, c.google, 'continue_with', function (cred) {
+      api('auth/google', { credential: cred, link: true }).then(function (r) { if (r.ok) { toast(txt('ok_linked')); me(root); } else toast(errText(r.error)); });
+    }, function () { box.hidden = false; }); });
+    return box;
+  }
+  function setPwBox(root) {
+    var nw = h('input', { type: 'password', autocomplete: 'new-password', class: 'hc-in' }), nw2 = h('input', { type: 'password', autocomplete: 'new-password', class: 'hc-in' });
+    var err = h('div', { class: 'hc-err', role: 'alert' }), btn = h('button', { type: 'submit', class: 'hc-btn', text: txt('ac_setpw_h'), style: 'margin-top:12px' });
+    var f = h('form', { class: 'hc-box', novalidate: true }, [h('h2', { text: txt('ac_setpw_h') }), h('p', { class: 'hc-note', style: 'margin-top:0', text: txt('ac_setpw_p') }),
+      h('label', { class: 'hc-f' }, [h('span', { text: txt('me_newpw') }), nw, h('small', { text: txt('me_pw_hint') })]), h('label', { class: 'hc-f' }, [h('span', { text: txt('me_pw2') }), nw2]), btn, err]);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); err.textContent = '';
+      if (nw.value.length < 8) { err.textContent = txt('err_pw_short'); return; }
+      if (nw.value !== nw2.value) { err.textContent = txt('err_pw_match'); return; }
+      busy(btn, true);
+      deriveKey(nick(), nw.value).then(function (k) { return api('auth/password', { newkey: k }); }).then(function (j) {
+        busy(btn, false);
+        if (!j.ok) { err.textContent = errText(j.error); return; }
+        if (j.recovery) showRecovery(j.recovery, function () { me(root); }); else me(root);
+      });
+    });
+    return f;
   }
   function pwBox(n) {
     var cur = h('input', { type: 'password', autocomplete: 'current-password', class: 'hc-in' }), nw = h('input', { type: 'password', autocomplete: 'new-password', class: 'hc-in' });
@@ -521,19 +838,19 @@
     });
     return f;
   }
-  function delBox(n, root) {
-    var pw = h('input', { type: 'password', autocomplete: 'current-password', class: 'hc-in' });
+  function delBox(n, root, nopw) {
+    var pw = h('input', { type: nopw ? 'text' : 'password', autocomplete: nopw ? 'off' : 'current-password', class: 'hc-in' });
     var err = h('div', { class: 'hc-err', role: 'alert' }), btn = h('button', { type: 'submit', class: 'hc-btn', text: txt('me_delete'), style: 'margin-top:12px;border-color:#E0B4B0;color:#B3261E' });
     var f = h('form', { class: 'hc-box', novalidate: true }, [h('h2', { text: txt('me_delete') }), h('p', { class: 'hc-note', text: txt('me_delete_p'), style: 'margin-top:0' }),
-      h('label', { class: 'hc-f' }, [h('span', { text: txt('me_pw') }), pw]), btn, err]);
+      h('label', { class: 'hc-f' }, [h('span', { text: txt(nopw ? 'ac_del_type' : 'me_pw') }), pw]), btn, err]);
     f.addEventListener('submit', function (e) {
       e.preventDefault(); err.textContent = '';
       if (!confirm(txt('me_delete') + '?')) return;
       busy(btn, true);
-      deriveKey(n, pw.value).then(function (k) { return api('auth/delete', { key: k }); }).then(function (j) {
+      (nopw ? Promise.resolve({ confirm: pw.value }) : deriveKey(n, pw.value).then(function (k) { return { key: k }; })).then(function (b) { return api('auth/delete', b); }).then(function (j) {
         busy(btn, false);
         if (!j.ok) { err.textContent = errText(j.error); return; }
-        store(NICK_KEY, null); store(SYNC_KEY, null); paintNav(); me(root);
+        store(NICK_KEY, null); store(SYNC_KEY, null); store(LV_KEY, null); paintNav(); me(root);
       });
     });
     return f;
@@ -541,7 +858,12 @@
 
   // ── 시작 ──
   paintNav();
-  if (flag() && !load(NICK_KEY, '')) api('auth/me').then(function (j) { if (j.ok) { store(NICK_KEY, j.nick); paintNav(); } });
+  (function () { var g = null; try { g = JSON.parse(sessionStorage.getItem(GAIN_KEY) || 'null'); } catch (e) {} if (g) strings().then(function () { setTimeout(function () { celebrate(g); }, 400); }); })();
+  // 로그인한 회원은 하루 한 번 방문 점수를 받는다 (마이페이지는 스스로 부른다)
+  if (flag() && (!load(NICK_KEY, '') || load(CK_KEY, '') !== kst()) && !document.querySelector('[data-hc="me"]')) api('auth/me').then(function (j) {
+    if (j.ok) { store(NICK_KEY, j.nick); store(CK_KEY, kst()); paintNav(); }
+    else if (j._status === 401) { store(NICK_KEY, null); store(LV_KEY, null); paintNav(); }
+  });
   syncSaved(false);
   document.querySelectorAll('[data-hc]').forEach(function (el) {
     var k = el.dataset.hc;

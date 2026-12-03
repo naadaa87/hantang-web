@@ -1,5 +1,5 @@
-// /api/config — 화면이 회원 기능을 켤지 정한다 (데이터베이스 연결 여부, 선택: Turnstile 사이트 키)
-// ── 공통 도구 (개발용 소스 site/functions/_lib/community.js 에서 붙임) ──
+// /api/config — 화면이 회원 기능을 켤지 정한다 (데이터베이스 연결 여부, 선택: Turnstile 사이트 키, 구글 로그인 클라이언트 ID — 둘 다 공개 값)
+// ── 공통 도구 (개발용 소스 tools/fn/lib/community.js 에서 붙임) ──
 // 한탕 회원·찜·후기·게시판 — Cloudflare Pages Functions 공통 도구
 // 데이터베이스: Cloudflare D1, 바인딩 이름 HANTANG_DB (Pages 프로젝트 → 설정 → 바인딩 → D1 데이터베이스)
 // 표는 처음 요청 때 저절로 만든다 (CREATE TABLE IF NOT EXISTS). 바인딩이 없으면 모든 API 가 503 not_configured 를 돌려준다.
@@ -27,6 +27,17 @@ const HC_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS likes (post_id INTEGER NOT NULL, user_id INTEGER NOT NULL, PRIMARY KEY (post_id, user_id))`,
   `CREATE TABLE IF NOT EXISTS reports (id INTEGER PRIMARY KEY, kind TEXT NOT NULL, item_id INTEGER NOT NULL, user_id INTEGER NOT NULL, reason TEXT, created INTEGER NOT NULL, UNIQUE (kind, item_id, user_id))`,
   `CREATE TABLE IF NOT EXISTS hits (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp INTEGER NOT NULL)`,
+  // 회원 등급·점수·뱃지 (2026-12)
+  `CREATE TABLE IF NOT EXISTS profiles (user_id INTEGER PRIMARY KEY, pts INTEGER NOT NULL DEFAULT 0, lv INTEGER NOT NULL DEFAULT 1, streak INTEGER NOT NULL DEFAULT 0, best INTEGER NOT NULL DEFAULT 0, last_day TEXT,
+    n_post INTEGER NOT NULL DEFAULT 0, n_comment INTEGER NOT NULL DEFAULT 0, n_review INTEGER NOT NULL DEFAULT 0, n_saved INTEGER NOT NULL DEFAULT 0, n_liked INTEGER NOT NULL DEFAULT 0, n_qa INTEGER NOT NULL DEFAULT 0,
+    regions TEXT NOT NULL DEFAULT '', langs TEXT NOT NULL DEFAULT '', badges TEXT NOT NULL DEFAULT '', hide_rank INTEGER NOT NULL DEFAULT 0)`,
+  `CREATE INDEX IF NOT EXISTS profiles_pts ON profiles(pts)`,
+  `CREATE TABLE IF NOT EXISTS points (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, kind TEXT NOT NULL, ref TEXT NOT NULL, pts INTEGER NOT NULL, day TEXT NOT NULL, created INTEGER NOT NULL, note TEXT, UNIQUE (user_id, kind, ref))`,
+  `CREATE INDEX IF NOT EXISTS points_user ON points(user_id, id)`,
+  `CREATE INDEX IF NOT EXISTS points_day ON points(day)`,
+  // 구글 로그인: 구글 계정 번호(sub)는 SHA-256 으로만 둔다. 이메일·이름은 받지 않는다.
+  `CREATE TABLE IF NOT EXISTS idents (provider TEXT NOT NULL, sub_hash TEXT NOT NULL, user_id INTEGER NOT NULL, created INTEGER NOT NULL, PRIMARY KEY (provider, sub_hash))`,
+  `CREATE INDEX IF NOT EXISTS idents_user ON idents(user_id)`,
 ];
 let hcReady = false;
 
@@ -141,6 +152,7 @@ function authorOf(row, viewer, anonNo) {
     gone: !row.anon && deleted,
     no: row.anon ? (anonNo || 0) : 0,
     mine: !!(viewer && viewer.id === row.user_id),
+    lv: row.anon || deleted ? null : (row.lv || 1),
   };
 }
 
@@ -199,8 +211,157 @@ async function renderPost(ctx, folder) {
     .replace('data-post=""', `data-post="${id}"`);
   return new Response(page, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' } });
 }
+
+// ── 회원 등급·점수·뱃지 ──
+// points 표: 누가(user_id) 무엇으로(kind + ref) 몇 점을 받았는지. 같은 kind+ref 로는 한 번만 받는다.
+// profiles 표: 합계 점수·등급·연속 방문·활동 수·뱃지. 글이 지워지면 그 글로 받은 점수가 빠진다(뱃지는 남는다).
+// 점수표와 등급 기준은 화면(assets/hc.js 의 '점수 얻는 법')과 같아야 한다.
+const KST = 9 * 3600;
+const dayOf = (sec) => new Date((sec + KST) * 1000).toISOString().slice(0, 10);
+const hourOf = (sec) => new Date((sec + KST) * 1000).getUTCHours();
+// 10단계: 신발장 → 냉탕 → 온탕 → 열탕 → 사우나 단골 → 한증막 → 세신 고수 → 찜질방 전설 → 온천 도사 → 탕 마스터
+const LV_MIN = [0, 30, 100, 250, 500, 900, 1500, 2500, 4000, 6000];
+function levelOf(pts) { let l = 1; for (let i = 1; i < LV_MIN.length; i++) if (pts >= LV_MIN[i]) l = i + 1; return l; }
+// kind 뒤에 _s 가 붙은 것은 짧은 글(점수 적음). 기록은 _s 를 뗀 이름으로 한다.
+const PT = { join: 20, daily: 2, streak7: 10, streak30: 30, post: 10, post_s: 3, comment: 2, comment_s: 1, review: 15, review_s: 8, pioneer: 5, liked: 2, replied: 1, saved: 1 };
+const PT_GROUP = { post: 'post', comment: 'comment', review: 'review', pioneer: 'review', liked: 'liked', replied: 'replied', saved: 'saved' };
+const PT_CAP = { post: 40, comment: 20, review: 60, liked: 30, replied: 15, saved: 10 };   // 하루에 받을 수 있는 최대 점수
+const FOUNDING_END = Date.UTC(2027, 2, 1) / 1000 - KST;   // 2027-03-01 00:00 (한국 시각) 전에 가입하면 창립 멤버
+const HC_REGIONS = ['seoul', 'busan', 'incheon', 'daegu', 'daejeon', 'ulsan', 'sejong', 'gyeonggi', 'gangwon', 'chungbuk', 'chungnam', 'jeonbuk', 'jeonnam-gwangju', 'gyeongbuk', 'gyeongnam', 'jeju'];
+const BADGES = ['welcome', 'founding', 'first_post', 'posts_10', 'first_comment', 'comments_50', 'first_review', 'reviews_5', 'reviews_20', 'pioneer',
+  'explorer_3', 'explorer_8', 'saver_10', 'saver_50', 'liked_10', 'liked_50', 'helper_5', 'streak_3', 'streak_7', 'streak_30', 'night_owl', 'early_bird', 'polyglot'];
+const listOf = (s) => (s ? String(s).split(',').filter(Boolean) : []);
+
+function earned(p, created) {
+  const b = new Set(listOf(p.badges)), add = (id, ok) => { if (ok) b.add(id); };
+  add('welcome', true); add('founding', created && created < FOUNDING_END);
+  add('first_post', p.n_post >= 1); add('posts_10', p.n_post >= 10);
+  add('first_comment', p.n_comment >= 1); add('comments_50', p.n_comment >= 50);
+  add('first_review', p.n_review >= 1); add('reviews_5', p.n_review >= 5); add('reviews_20', p.n_review >= 20);
+  const rg = listOf(p.regions).length; add('explorer_3', rg >= 3); add('explorer_8', rg >= 8);
+  add('saver_10', p.n_saved >= 10); add('saver_50', p.n_saved >= 50);
+  add('liked_10', p.n_liked >= 10); add('liked_50', p.n_liked >= 50);
+  add('helper_5', p.n_qa >= 5);
+  add('streak_3', p.best >= 3); add('streak_7', p.best >= 7); add('streak_30', p.best >= 30);
+  add('polyglot', listOf(p.langs).length >= 2);
+  return BADGES.filter((x) => b.has(x));
+}
+
+// 회원의 profiles 줄. 없으면 만든다 — 이 기능이 생기기 전에 쓴 글·후기·댓글·찜도 한 번에 점수로 넣는다.
+async function profileRow(d, uid) {
+  const sel = () => d.prepare('SELECT p.*, u.created AS ucreated FROM profiles p JOIN users u ON u.id = p.user_id WHERE p.user_id = ?').bind(uid).first();
+  const have = await sel();
+  if (have) return have;
+  const c = await d.prepare(`SELECT
+      (SELECT COUNT(*) FROM posts WHERE user_id = ?1 AND status = 'ok') AS np,
+      (SELECT COUNT(*) FROM comments WHERE user_id = ?1 AND status = 'ok' AND NOT (target LIKE 'place:%' AND rating IS NOT NULL)) AS nc,
+      (SELECT COUNT(*) FROM comments WHERE user_id = ?1 AND status = 'ok' AND target LIKE 'place:%' AND rating IS NOT NULL) AS nr,
+      (SELECT COUNT(*) FROM saved WHERE user_id = ?1) AS ns,
+      (SELECT COALESCE(SUM(likes), 0) FROM posts WHERE user_id = ?1 AND status = 'ok') AS nl,
+      (SELECT created FROM users WHERE id = ?1) AS created`).bind(uid).first();
+  const t = nowSec(), day = dayOf(t);
+  const retro = c.np * PT.post + c.nr * PT.review + c.nc * PT.comment + Math.min(c.ns, 50) * PT.saved + c.nl * PT.liked;
+  const pts = PT.join + retro;
+  const badges = earned({ n_post: c.np, n_comment: c.nc, n_review: c.nr, n_saved: c.ns, n_liked: c.nl, n_qa: 0, best: 0, badges: '', regions: '', langs: '' }, c.created).join(',');
+  const st = [
+    d.prepare('INSERT OR IGNORE INTO profiles (user_id, pts, lv, n_post, n_comment, n_review, n_saved, n_liked, badges) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      .bind(uid, pts, levelOf(pts), c.np, c.nc, c.nr, c.ns, c.nl, badges),
+    d.prepare('INSERT OR IGNORE INTO points (user_id, kind, ref, pts, day, created) VALUES (?, ?, ?, ?, ?, ?)').bind(uid, 'join', 'join', PT.join, day, t),
+  ];
+  if (retro) st.push(d.prepare('INSERT OR IGNORE INTO points (user_id, kind, ref, pts, day, created) VALUES (?, ?, ?, ?, ?, ?)').bind(uid, 'retro', 'retro', retro, day, t));
+  await d.batch(st);
+  const row = await sel();
+  row.fresh = true;
+  return row;
+}
+
+// 합계·활동 수·뱃지를 고쳐 적고, 화면에 보여 줄 변화(gain)를 돌려준다
+async function bump(d, p, delta, opt, t) {
+  const before = new Set(listOf(p.badges)), oldLv = p.lv;
+  const q = { ...p };
+  q.pts = Math.max(0, p.pts + delta);
+  for (const [k, v] of Object.entries(opt.inc || {})) q[k] = Math.max(0, (p[k] || 0) + v);
+  for (const [k, v] of Object.entries(opt.set || {})) q[k] = v;
+  if (opt.region && HC_REGIONS.includes(opt.region)) q.regions = [...new Set([...listOf(p.regions), opt.region])].join(',');
+  if (opt.lang && HC_LANGS.includes(opt.lang)) q.langs = [...new Set([...listOf(p.langs), opt.lang])].join(',');
+  const extra = [];
+  if (opt.badge) extra.push(opt.badge);
+  if (opt.content) { const h = hourOf(t); if (h < 5) extra.push('night_owl'); else if (h < 7) extra.push('early_bird'); }
+  q.badges = [...listOf(p.badges), ...extra].join(',');
+  q.badges = earned(q, p.ucreated).join(',');
+  q.lv = levelOf(q.pts);
+  await d.prepare(`UPDATE profiles SET pts = ?, lv = ?, streak = ?, best = ?, last_day = ?, n_post = ?, n_comment = ?, n_review = ?, n_saved = ?, n_liked = ?, n_qa = ?,
+      regions = ?, langs = ?, badges = ? WHERE user_id = ?`)
+    .bind(q.pts, q.lv, q.streak, q.best, q.last_day, q.n_post, q.n_comment, q.n_review, q.n_saved, q.n_liked, q.n_qa, q.regions, q.langs, q.badges, p.user_id).run();
+  return { pts: delta, total: q.pts, lv: q.lv, up: q.lv > oldLv, badges: listOf(q.badges).filter((x) => !before.has(x)) };
+}
+
+// 점수 주기. 이미 같은 kind+ref 로 받았으면 null.
+// opt: { pts(직접 지정), inc:{n_post:1}, set:{n_saved:12}, region, lang, badge, content(글쓰기면 true → 올빼미·일찍 일어난 새 뱃지), note }
+async function award(d, uid, kind, ref, opt = {}) {
+  const p = await profileRow(d, uid);
+  const t = nowSec(), day = dayOf(t), base = kind.replace(/_s$/, '');
+  let pts = opt.pts != null ? Math.round(opt.pts) : (PT[kind] || 0);
+  const g = PT_GROUP[base];
+  if (g && pts > 0) {
+    const ks = Object.keys(PT_GROUP).filter((k) => PT_GROUP[k] === g);
+    const used = await d.prepare(`SELECT COALESCE(SUM(pts), 0) AS s FROM points WHERE user_id = ? AND day = ? AND kind IN (${ks.map(() => '?').join(',')})`).bind(uid, day, ...ks).first();
+    pts = Math.max(0, Math.min(pts, PT_CAP[g] - used.s));
+  }
+  const r = await d.prepare('INSERT OR IGNORE INTO points (user_id, kind, ref, pts, day, created, note) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id')
+    .bind(uid, base, String(ref), pts, day, t, opt.note || null).first();
+  if (!r) return null;
+  return bump(d, p, pts, opt, t);
+}
+
+// 점수 거두기 (글·후기·댓글을 지웠을 때, 좋아요를 취소했을 때). dec: 줄일 활동 수 {n_post:1}
+async function unaward(d, uid, kind, ref, dec = {}) {
+  const r = await d.prepare('DELETE FROM points WHERE user_id = ? AND kind = ? AND ref = ? RETURNING pts').bind(uid, kind, String(ref)).first();
+  if (!r) return null;
+  const p = await profileRow(d, uid), inc = {};
+  for (const [k, v] of Object.entries(dec)) inc[k] = -v;
+  return bump(d, p, -r.pts, { inc }, nowSec());
+}
+
+// 하루 한 번 방문 점수 + 연속 방문(7일·30일마다 보너스)
+async function checkin(d, uid) {
+  const p = await profileRow(d, uid);
+  const t = nowSec(), today = dayOf(t);
+  if (p.last_day === today) return p.fresh ? { pts: p.pts, total: p.pts, lv: p.lv, up: false, badges: listOf(p.badges), join: true } : null;
+  const r = await d.prepare("INSERT OR IGNORE INTO points (user_id, kind, ref, pts, day, created) VALUES (?, 'daily', ?, ?, ?, ?) RETURNING id").bind(uid, today, PT.daily, today, t).first();
+  if (!r) return null;
+  const streak = p.last_day === dayOf(t - 86400) ? p.streak + 1 : 1;
+  let delta = PT.daily;
+  const bonus = streak % 30 === 0 ? PT.streak30 : streak % 7 === 0 ? PT.streak7 : 0;
+  if (bonus) {
+    const b = await d.prepare("INSERT OR IGNORE INTO points (user_id, kind, ref, pts, day, created) VALUES (?, 'streak', ?, ?, ?, ?) RETURNING id").bind(uid, today, bonus, today, t).first();
+    if (b) delta += bonus;
+  }
+  const g = await bump(d, { ...p, streak, best: Math.max(p.best, streak), last_day: today }, delta, {}, t);
+  g.daily = PT.daily; g.bonus = bonus; g.streak = streak;
+  if (p.fresh) { g.join = true; g.pts += p.pts; g.badges = [...new Set([...listOf(p.badges), ...g.badges])]; }
+  return g;
+}
+
+// 화면에 내보낼 등급 정보
+function profileOut(p, full) {
+  const today = dayOf(nowSec()), alive = p.last_day === today || p.last_day === dayOf(nowSec() - 86400);
+  const o = { pts: p.pts, lv: p.lv, cur: LV_MIN[p.lv - 1], next: LV_MIN[p.lv] ?? null, streak: alive ? p.streak : 0, best: p.best, badges: listOf(p.badges), nbadges: BADGES.length };
+  if (full) Object.assign(o, { n: { post: p.n_post, comment: p.n_comment, review: p.n_review, saved: p.n_saved, liked: p.n_liked, qa: p.n_qa, regions: listOf(p.regions).length, langs: listOf(p.langs).length }, hide_rank: !!p.hide_rank });
+  return o;
+}
+
+// 후기를 쓴 지역: 쓴 곳의 주소(/baths/<지역>/…)에서 읽고, 없으면 화면이 보낸 값(r)을 목록과 맞춰 본다
+function reviewRegion(ref) {
+  const m = /\/baths\/([a-z-]+)\//.exec(String((ref && ref.u) || ''));
+  if (m && HC_REGIONS.includes(m[1])) return m[1];
+  return ref && HC_REGIONS.includes(ref.r) ? ref.r : null;
+}
+
+// 점수용 글 길이: 한글·한자·가나는 한 글자에 뜻이 많이 담기므로 두 글자로 센다
+const wlen = (s) => { s = String(s || ''); return s.length + (s.match(/[ᄀ-ᇿ぀-ヿ㐀-鿿가-힯豈-﫿]/g) || []).length; };
 // ── 여기부터 이 경로의 처리 ──
 
 export async function onRequestGet({ env }) {
-  return out({ ok: true, ready: !!env.HANTANG_DB, turnstile: env.TURNSTILE_SITEKEY || null }, 200, { 'cache-control': 'public, max-age=300' });
+  return out({ ok: true, ready: !!env.HANTANG_DB, turnstile: env.TURNSTILE_SITEKEY || null, google: env.GOOGLE_CLIENT_ID || null }, 200, { 'cache-control': 'public, max-age=300' });
 }

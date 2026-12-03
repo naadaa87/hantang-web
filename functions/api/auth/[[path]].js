@@ -1,12 +1,15 @@
-// /api/auth/* — 닉네임 회원 (이메일·전화번호를 받지 않는다)
-//   POST signup   {nick, key, agree, lang, hp, t0, ts}  → {ok, nick, recovery}
-//   POST login    {nick, key}                           → {ok, nick}
+// /api/auth/* — 닉네임 회원 (이메일·전화번호를 받지 않는다) + 구글 계정으로 가입·로그인
+//   POST signup   {nick, key, agree, lang, hp, t0, ts}  → {ok, nick, recovery, gain}
+//   POST login    {nick, key}                           → {ok, nick, gain}
+//   POST google   {credential, nick?, agree?, lang?}    → {ok, nick, gain} | {ok:false, error:'need_nick'}
+//   POST google   {credential, link:true} · {unlink:true}   (로그인한 회원이 구글 계정 연결·해제)
 //   POST logout
-//   GET  me                                             → {ok, nick, created}
-//   POST password {key, newkey}
+//   GET  me                                             → {ok, nick, created, level, google, haspw, gain(하루 첫 방문 점수)}
+//   GET  nick?n=<닉네임>                                → {ok, free}
+//   POST password {key, newkey}  (비밀번호 없는 구글 회원은 key 없이 처음 정하기 → recovery)
 //   POST recover  {nick, code, newkey}                  → {ok, nick, recovery}
-//   POST delete   {key}
-// ── 공통 도구 (개발용 소스 site/functions/_lib/community.js 에서 붙임) ──
+//   POST delete   {key} 또는 비밀번호 없는 구글 회원은 {confirm: 닉네임}
+// ── 공통 도구 (개발용 소스 tools/fn/lib/community.js 에서 붙임) ──
 // 한탕 회원·찜·후기·게시판 — Cloudflare Pages Functions 공통 도구
 // 데이터베이스: Cloudflare D1, 바인딩 이름 HANTANG_DB (Pages 프로젝트 → 설정 → 바인딩 → D1 데이터베이스)
 // 표는 처음 요청 때 저절로 만든다 (CREATE TABLE IF NOT EXISTS). 바인딩이 없으면 모든 API 가 503 not_configured 를 돌려준다.
@@ -34,6 +37,17 @@ const HC_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS likes (post_id INTEGER NOT NULL, user_id INTEGER NOT NULL, PRIMARY KEY (post_id, user_id))`,
   `CREATE TABLE IF NOT EXISTS reports (id INTEGER PRIMARY KEY, kind TEXT NOT NULL, item_id INTEGER NOT NULL, user_id INTEGER NOT NULL, reason TEXT, created INTEGER NOT NULL, UNIQUE (kind, item_id, user_id))`,
   `CREATE TABLE IF NOT EXISTS hits (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp INTEGER NOT NULL)`,
+  // 회원 등급·점수·뱃지 (2026-12)
+  `CREATE TABLE IF NOT EXISTS profiles (user_id INTEGER PRIMARY KEY, pts INTEGER NOT NULL DEFAULT 0, lv INTEGER NOT NULL DEFAULT 1, streak INTEGER NOT NULL DEFAULT 0, best INTEGER NOT NULL DEFAULT 0, last_day TEXT,
+    n_post INTEGER NOT NULL DEFAULT 0, n_comment INTEGER NOT NULL DEFAULT 0, n_review INTEGER NOT NULL DEFAULT 0, n_saved INTEGER NOT NULL DEFAULT 0, n_liked INTEGER NOT NULL DEFAULT 0, n_qa INTEGER NOT NULL DEFAULT 0,
+    regions TEXT NOT NULL DEFAULT '', langs TEXT NOT NULL DEFAULT '', badges TEXT NOT NULL DEFAULT '', hide_rank INTEGER NOT NULL DEFAULT 0)`,
+  `CREATE INDEX IF NOT EXISTS profiles_pts ON profiles(pts)`,
+  `CREATE TABLE IF NOT EXISTS points (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, kind TEXT NOT NULL, ref TEXT NOT NULL, pts INTEGER NOT NULL, day TEXT NOT NULL, created INTEGER NOT NULL, note TEXT, UNIQUE (user_id, kind, ref))`,
+  `CREATE INDEX IF NOT EXISTS points_user ON points(user_id, id)`,
+  `CREATE INDEX IF NOT EXISTS points_day ON points(day)`,
+  // 구글 로그인: 구글 계정 번호(sub)는 SHA-256 으로만 둔다. 이메일·이름은 받지 않는다.
+  `CREATE TABLE IF NOT EXISTS idents (provider TEXT NOT NULL, sub_hash TEXT NOT NULL, user_id INTEGER NOT NULL, created INTEGER NOT NULL, PRIMARY KEY (provider, sub_hash))`,
+  `CREATE INDEX IF NOT EXISTS idents_user ON idents(user_id)`,
 ];
 let hcReady = false;
 
@@ -148,6 +162,7 @@ function authorOf(row, viewer, anonNo) {
     gone: !row.anon && deleted,
     no: row.anon ? (anonNo || 0) : 0,
     mine: !!(viewer && viewer.id === row.user_id),
+    lv: row.anon || deleted ? null : (row.lv || 1),
   };
 }
 
@@ -206,17 +221,215 @@ async function renderPost(ctx, folder) {
     .replace('data-post=""', `data-post="${id}"`);
   return new Response(page, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' } });
 }
+
+// ── 회원 등급·점수·뱃지 ──
+// points 표: 누가(user_id) 무엇으로(kind + ref) 몇 점을 받았는지. 같은 kind+ref 로는 한 번만 받는다.
+// profiles 표: 합계 점수·등급·연속 방문·활동 수·뱃지. 글이 지워지면 그 글로 받은 점수가 빠진다(뱃지는 남는다).
+// 점수표와 등급 기준은 화면(assets/hc.js 의 '점수 얻는 법')과 같아야 한다.
+const KST = 9 * 3600;
+const dayOf = (sec) => new Date((sec + KST) * 1000).toISOString().slice(0, 10);
+const hourOf = (sec) => new Date((sec + KST) * 1000).getUTCHours();
+// 10단계: 신발장 → 냉탕 → 온탕 → 열탕 → 사우나 단골 → 한증막 → 세신 고수 → 찜질방 전설 → 온천 도사 → 탕 마스터
+const LV_MIN = [0, 30, 100, 250, 500, 900, 1500, 2500, 4000, 6000];
+function levelOf(pts) { let l = 1; for (let i = 1; i < LV_MIN.length; i++) if (pts >= LV_MIN[i]) l = i + 1; return l; }
+// kind 뒤에 _s 가 붙은 것은 짧은 글(점수 적음). 기록은 _s 를 뗀 이름으로 한다.
+const PT = { join: 20, daily: 2, streak7: 10, streak30: 30, post: 10, post_s: 3, comment: 2, comment_s: 1, review: 15, review_s: 8, pioneer: 5, liked: 2, replied: 1, saved: 1 };
+const PT_GROUP = { post: 'post', comment: 'comment', review: 'review', pioneer: 'review', liked: 'liked', replied: 'replied', saved: 'saved' };
+const PT_CAP = { post: 40, comment: 20, review: 60, liked: 30, replied: 15, saved: 10 };   // 하루에 받을 수 있는 최대 점수
+const FOUNDING_END = Date.UTC(2027, 2, 1) / 1000 - KST;   // 2027-03-01 00:00 (한국 시각) 전에 가입하면 창립 멤버
+const HC_REGIONS = ['seoul', 'busan', 'incheon', 'daegu', 'daejeon', 'ulsan', 'sejong', 'gyeonggi', 'gangwon', 'chungbuk', 'chungnam', 'jeonbuk', 'jeonnam-gwangju', 'gyeongbuk', 'gyeongnam', 'jeju'];
+const BADGES = ['welcome', 'founding', 'first_post', 'posts_10', 'first_comment', 'comments_50', 'first_review', 'reviews_5', 'reviews_20', 'pioneer',
+  'explorer_3', 'explorer_8', 'saver_10', 'saver_50', 'liked_10', 'liked_50', 'helper_5', 'streak_3', 'streak_7', 'streak_30', 'night_owl', 'early_bird', 'polyglot'];
+const listOf = (s) => (s ? String(s).split(',').filter(Boolean) : []);
+
+function earned(p, created) {
+  const b = new Set(listOf(p.badges)), add = (id, ok) => { if (ok) b.add(id); };
+  add('welcome', true); add('founding', created && created < FOUNDING_END);
+  add('first_post', p.n_post >= 1); add('posts_10', p.n_post >= 10);
+  add('first_comment', p.n_comment >= 1); add('comments_50', p.n_comment >= 50);
+  add('first_review', p.n_review >= 1); add('reviews_5', p.n_review >= 5); add('reviews_20', p.n_review >= 20);
+  const rg = listOf(p.regions).length; add('explorer_3', rg >= 3); add('explorer_8', rg >= 8);
+  add('saver_10', p.n_saved >= 10); add('saver_50', p.n_saved >= 50);
+  add('liked_10', p.n_liked >= 10); add('liked_50', p.n_liked >= 50);
+  add('helper_5', p.n_qa >= 5);
+  add('streak_3', p.best >= 3); add('streak_7', p.best >= 7); add('streak_30', p.best >= 30);
+  add('polyglot', listOf(p.langs).length >= 2);
+  return BADGES.filter((x) => b.has(x));
+}
+
+// 회원의 profiles 줄. 없으면 만든다 — 이 기능이 생기기 전에 쓴 글·후기·댓글·찜도 한 번에 점수로 넣는다.
+async function profileRow(d, uid) {
+  const sel = () => d.prepare('SELECT p.*, u.created AS ucreated FROM profiles p JOIN users u ON u.id = p.user_id WHERE p.user_id = ?').bind(uid).first();
+  const have = await sel();
+  if (have) return have;
+  const c = await d.prepare(`SELECT
+      (SELECT COUNT(*) FROM posts WHERE user_id = ?1 AND status = 'ok') AS np,
+      (SELECT COUNT(*) FROM comments WHERE user_id = ?1 AND status = 'ok' AND NOT (target LIKE 'place:%' AND rating IS NOT NULL)) AS nc,
+      (SELECT COUNT(*) FROM comments WHERE user_id = ?1 AND status = 'ok' AND target LIKE 'place:%' AND rating IS NOT NULL) AS nr,
+      (SELECT COUNT(*) FROM saved WHERE user_id = ?1) AS ns,
+      (SELECT COALESCE(SUM(likes), 0) FROM posts WHERE user_id = ?1 AND status = 'ok') AS nl,
+      (SELECT created FROM users WHERE id = ?1) AS created`).bind(uid).first();
+  const t = nowSec(), day = dayOf(t);
+  const retro = c.np * PT.post + c.nr * PT.review + c.nc * PT.comment + Math.min(c.ns, 50) * PT.saved + c.nl * PT.liked;
+  const pts = PT.join + retro;
+  const badges = earned({ n_post: c.np, n_comment: c.nc, n_review: c.nr, n_saved: c.ns, n_liked: c.nl, n_qa: 0, best: 0, badges: '', regions: '', langs: '' }, c.created).join(',');
+  const st = [
+    d.prepare('INSERT OR IGNORE INTO profiles (user_id, pts, lv, n_post, n_comment, n_review, n_saved, n_liked, badges) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      .bind(uid, pts, levelOf(pts), c.np, c.nc, c.nr, c.ns, c.nl, badges),
+    d.prepare('INSERT OR IGNORE INTO points (user_id, kind, ref, pts, day, created) VALUES (?, ?, ?, ?, ?, ?)').bind(uid, 'join', 'join', PT.join, day, t),
+  ];
+  if (retro) st.push(d.prepare('INSERT OR IGNORE INTO points (user_id, kind, ref, pts, day, created) VALUES (?, ?, ?, ?, ?, ?)').bind(uid, 'retro', 'retro', retro, day, t));
+  await d.batch(st);
+  const row = await sel();
+  row.fresh = true;
+  return row;
+}
+
+// 합계·활동 수·뱃지를 고쳐 적고, 화면에 보여 줄 변화(gain)를 돌려준다
+async function bump(d, p, delta, opt, t) {
+  const before = new Set(listOf(p.badges)), oldLv = p.lv;
+  const q = { ...p };
+  q.pts = Math.max(0, p.pts + delta);
+  for (const [k, v] of Object.entries(opt.inc || {})) q[k] = Math.max(0, (p[k] || 0) + v);
+  for (const [k, v] of Object.entries(opt.set || {})) q[k] = v;
+  if (opt.region && HC_REGIONS.includes(opt.region)) q.regions = [...new Set([...listOf(p.regions), opt.region])].join(',');
+  if (opt.lang && HC_LANGS.includes(opt.lang)) q.langs = [...new Set([...listOf(p.langs), opt.lang])].join(',');
+  const extra = [];
+  if (opt.badge) extra.push(opt.badge);
+  if (opt.content) { const h = hourOf(t); if (h < 5) extra.push('night_owl'); else if (h < 7) extra.push('early_bird'); }
+  q.badges = [...listOf(p.badges), ...extra].join(',');
+  q.badges = earned(q, p.ucreated).join(',');
+  q.lv = levelOf(q.pts);
+  await d.prepare(`UPDATE profiles SET pts = ?, lv = ?, streak = ?, best = ?, last_day = ?, n_post = ?, n_comment = ?, n_review = ?, n_saved = ?, n_liked = ?, n_qa = ?,
+      regions = ?, langs = ?, badges = ? WHERE user_id = ?`)
+    .bind(q.pts, q.lv, q.streak, q.best, q.last_day, q.n_post, q.n_comment, q.n_review, q.n_saved, q.n_liked, q.n_qa, q.regions, q.langs, q.badges, p.user_id).run();
+  return { pts: delta, total: q.pts, lv: q.lv, up: q.lv > oldLv, badges: listOf(q.badges).filter((x) => !before.has(x)) };
+}
+
+// 점수 주기. 이미 같은 kind+ref 로 받았으면 null.
+// opt: { pts(직접 지정), inc:{n_post:1}, set:{n_saved:12}, region, lang, badge, content(글쓰기면 true → 올빼미·일찍 일어난 새 뱃지), note }
+async function award(d, uid, kind, ref, opt = {}) {
+  const p = await profileRow(d, uid);
+  const t = nowSec(), day = dayOf(t), base = kind.replace(/_s$/, '');
+  let pts = opt.pts != null ? Math.round(opt.pts) : (PT[kind] || 0);
+  const g = PT_GROUP[base];
+  if (g && pts > 0) {
+    const ks = Object.keys(PT_GROUP).filter((k) => PT_GROUP[k] === g);
+    const used = await d.prepare(`SELECT COALESCE(SUM(pts), 0) AS s FROM points WHERE user_id = ? AND day = ? AND kind IN (${ks.map(() => '?').join(',')})`).bind(uid, day, ...ks).first();
+    pts = Math.max(0, Math.min(pts, PT_CAP[g] - used.s));
+  }
+  const r = await d.prepare('INSERT OR IGNORE INTO points (user_id, kind, ref, pts, day, created, note) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id')
+    .bind(uid, base, String(ref), pts, day, t, opt.note || null).first();
+  if (!r) return null;
+  return bump(d, p, pts, opt, t);
+}
+
+// 점수 거두기 (글·후기·댓글을 지웠을 때, 좋아요를 취소했을 때). dec: 줄일 활동 수 {n_post:1}
+async function unaward(d, uid, kind, ref, dec = {}) {
+  const r = await d.prepare('DELETE FROM points WHERE user_id = ? AND kind = ? AND ref = ? RETURNING pts').bind(uid, kind, String(ref)).first();
+  if (!r) return null;
+  const p = await profileRow(d, uid), inc = {};
+  for (const [k, v] of Object.entries(dec)) inc[k] = -v;
+  return bump(d, p, -r.pts, { inc }, nowSec());
+}
+
+// 하루 한 번 방문 점수 + 연속 방문(7일·30일마다 보너스)
+async function checkin(d, uid) {
+  const p = await profileRow(d, uid);
+  const t = nowSec(), today = dayOf(t);
+  if (p.last_day === today) return p.fresh ? { pts: p.pts, total: p.pts, lv: p.lv, up: false, badges: listOf(p.badges), join: true } : null;
+  const r = await d.prepare("INSERT OR IGNORE INTO points (user_id, kind, ref, pts, day, created) VALUES (?, 'daily', ?, ?, ?, ?) RETURNING id").bind(uid, today, PT.daily, today, t).first();
+  if (!r) return null;
+  const streak = p.last_day === dayOf(t - 86400) ? p.streak + 1 : 1;
+  let delta = PT.daily;
+  const bonus = streak % 30 === 0 ? PT.streak30 : streak % 7 === 0 ? PT.streak7 : 0;
+  if (bonus) {
+    const b = await d.prepare("INSERT OR IGNORE INTO points (user_id, kind, ref, pts, day, created) VALUES (?, 'streak', ?, ?, ?, ?) RETURNING id").bind(uid, today, bonus, today, t).first();
+    if (b) delta += bonus;
+  }
+  const g = await bump(d, { ...p, streak, best: Math.max(p.best, streak), last_day: today }, delta, {}, t);
+  g.daily = PT.daily; g.bonus = bonus; g.streak = streak;
+  if (p.fresh) { g.join = true; g.pts += p.pts; g.badges = [...new Set([...listOf(p.badges), ...g.badges])]; }
+  return g;
+}
+
+// 화면에 내보낼 등급 정보
+function profileOut(p, full) {
+  const today = dayOf(nowSec()), alive = p.last_day === today || p.last_day === dayOf(nowSec() - 86400);
+  const o = { pts: p.pts, lv: p.lv, cur: LV_MIN[p.lv - 1], next: LV_MIN[p.lv] ?? null, streak: alive ? p.streak : 0, best: p.best, badges: listOf(p.badges), nbadges: BADGES.length };
+  if (full) Object.assign(o, { n: { post: p.n_post, comment: p.n_comment, review: p.n_review, saved: p.n_saved, liked: p.n_liked, qa: p.n_qa, regions: listOf(p.regions).length, langs: listOf(p.langs).length }, hide_rank: !!p.hide_rank });
+  return o;
+}
+
+// 후기를 쓴 지역: 쓴 곳의 주소(/baths/<지역>/…)에서 읽고, 없으면 화면이 보낸 값(r)을 목록과 맞춰 본다
+function reviewRegion(ref) {
+  const m = /\/baths\/([a-z-]+)\//.exec(String((ref && ref.u) || ''));
+  if (m && HC_REGIONS.includes(m[1])) return m[1];
+  return ref && HC_REGIONS.includes(ref.r) ? ref.r : null;
+}
+
+// 점수용 글 길이: 한글·한자·가나는 한 글자에 뜻이 많이 담기므로 두 글자로 센다
+const wlen = (s) => { s = String(s || ''); return s.length + (s.match(/[ᄀ-ᇿ぀-ヿ㐀-鿿가-힯豈-﫿]/g) || []).length; };
 // ── 여기부터 이 경로의 처리 ──
 
 const KEY_RE = /^[0-9a-f]{64}$/;
 
+// ── 구글 로그인 (Google Identity Services 의 ID 토큰을 직접 확인한다. 클라이언트 비밀 키는 쓰지 않는다) ──
+// 환경 변수 GOOGLE_CLIENT_ID 가 없으면 꺼진다.
+let gKeys = null, gKeysExp = 0;
+async function googleKeys() {
+  if (gKeys && Date.now() < gKeysExp) return gKeys;
+  const r = await fetch('https://www.googleapis.com/oauth2/v3/certs');
+  const j = await r.json();
+  const m = /max-age=(\d+)/.exec(r.headers.get('cache-control') || '');
+  gKeys = j.keys || []; gKeysExp = Date.now() + Math.min(86400, m ? +m[1] : 3600) * 1000;
+  return gKeys;
+}
+const b64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+async function googleSub(env, cred) {
+  const id = env.GOOGLE_CLIENT_ID;
+  if (!id || typeof cred !== 'string' || cred.length > 4000) return null;
+  const parts = cred.split('.');
+  if (parts.length !== 3) return null;
+  let head, pay;
+  try { head = JSON.parse(new TextDecoder().decode(b64u(parts[0]))); pay = JSON.parse(new TextDecoder().decode(b64u(parts[1]))); } catch (e) { return null; }
+  if (head.alg !== 'RS256') return null;
+  if (pay.aud !== id || !['accounts.google.com', 'https://accounts.google.com'].includes(pay.iss) || !(pay.exp > nowSec() - 60) || !pay.sub) return null;
+  let jwk = (await googleKeys()).find((k) => k.kid === head.kid);
+  if (!jwk) { gKeysExp = 0; jwk = (await googleKeys()).find((k) => k.kid === head.kid); }
+  if (!jwk) return null;
+  const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+  const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64u(parts[2]), new TextEncoder().encode(parts[0] + '.' + parts[1]));
+  return ok ? String(pay.sub) : null;
+}
+const gHash = (sub) => sha('google|' + sub);
+
+// 새 회원 만들기 (닉네임 가입·구글 가입 공통). key 가 없으면 비밀번호 없는 회원.
+async function createUser(d, nick, key, lang, t) {
+  const salt = randHex(16), rec = key ? newRecovery() : null;
+  const r = await d.prepare('INSERT INTO users (nick, key_hash, salt, rec_hash, lang, created) VALUES (?, ?, ?, ?, ?, ?) RETURNING id')
+    .bind(nick, key ? await sha(salt + key) : '', salt, rec ? await sha(salt + normRec(rec)) : '', langOk(lang), t).first();
+  return { id: r.id, rec };
+}
+const levelInfo = async (d, uid) => { const p = await profileRow(d, uid); return { lv: p.lv, pts: p.pts }; };
+
 export async function onRequestGet({ request, env, params }) {
   const d = await hcDb(env); if (!d) return notReady();
   const p = Array.isArray(params.path) ? params.path : [];
+  if (p[0] === 'nick') {
+    if (!(await hit(d, 'nk:' + clientIp(request), 120, 3600))) return out({ ok: false, error: 'rate' }, 429);
+    const n = String(new URL(request.url).searchParams.get('n') || '').normalize('NFC').trim();
+    if (!nickOk(n)) return out({ ok: true, free: false, bad: true });
+    const u = await d.prepare('SELECT 1 FROM users WHERE nick = ?').bind(n).first();
+    return out({ ok: true, free: !u });
+  }
   if (p[0] !== 'me') return out({ ok: false, error: 'not_found' }, 404);
   const u = await currentUser(request, d);
   if (!u) return out({ ok: false, error: 'login' }, 401, endCookies());
-  return out({ ok: true, nick: u.nick, created: u.created, status: u.status });
+  const gain = await checkin(d, u.id);
+  const pr = await profileRow(d, u.id);
+  const extra = await d.prepare("SELECT (SELECT key_hash FROM users WHERE id = ?1) != '' AS haspw, (SELECT COUNT(*) FROM idents WHERE user_id = ?1 AND provider = 'google') AS g").bind(u.id).first();
+  return out({ ok: true, nick: u.nick, created: u.created, status: u.status, level: { lv: pr.lv, pts: pr.pts }, google: !!extra.g, haspw: !!extra.haspw, gain });
 }
 
 export async function onRequestPost({ request, env, params }) {
@@ -235,11 +448,11 @@ export async function onRequestPost({ request, env, params }) {
     if (!KEY_RE.test(b.key || '')) return out({ ok: false, error: 'bad_request' }, 400);
     if (b.agree !== true) return out({ ok: false, error: 'agree' }, 400);
     if (Number(b.t0) < 2500) return out({ ok: false, error: 'rate' }, 429);   // 2.5초 안에 채운 양식은 로봇으로 본다
-    const salt = randHex(16), rec = newRecovery();
     try {
-      const r = await d.prepare('INSERT INTO users (nick, key_hash, salt, rec_hash, lang, created) VALUES (?, ?, ?, ?, ?, ?) RETURNING id')
-        .bind(nick, await sha(salt + b.key), salt, await sha(salt + normRec(rec)), langOk(b.lang), t).first();
-      return out({ ok: true, nick, recovery: rec }, 200, await startSession(d, r.id));
+      const u = await createUser(d, nick, b.key, b.lang, t);
+      const cookies = await startSession(d, u.id);
+      const gain = await checkin(d, u.id);
+      return out({ ok: true, nick, recovery: u.rec, gain, level: await levelInfo(d, u.id) }, 200, cookies);
     } catch (e) {
       if (/UNIQUE/i.test(String(e && e.message))) return out({ ok: false, error: 'nick_taken' }, 409);
       throw e;
@@ -250,8 +463,57 @@ export async function onRequestPost({ request, env, params }) {
     const nick = String(b.nick || '').normalize('NFC').trim();
     if (!(await hit(d, 'li:' + ip, 30, 3600)) || !(await hit(d, 'ln:' + nick.toLowerCase(), 12, 3600))) return out({ ok: false, error: 'rate' }, 429);
     const u = await d.prepare("SELECT id, nick, key_hash, salt, status FROM users WHERE nick = ? AND status != 'deleted'").bind(nick).first();
-    if (!u || !KEY_RE.test(b.key || '') || !sameKey(await sha(u.salt + b.key), u.key_hash)) return out({ ok: false, error: 'login' }, 401);
-    return out({ ok: true, nick: u.nick }, 200, await startSession(d, u.id));
+    if (!u || !u.key_hash || !KEY_RE.test(b.key || '') || !sameKey(await sha(u.salt + b.key), u.key_hash)) return out({ ok: false, error: 'login' }, 401);
+    const cookies = await startSession(d, u.id);
+    return out({ ok: true, nick: u.nick, gain: await checkin(d, u.id), level: await levelInfo(d, u.id) }, 200, cookies);
+  }
+
+  if (p[0] === 'google') {
+    if (!env.GOOGLE_CLIENT_ID) return out({ ok: false, error: 'not_configured' }, 503);
+    if (!(await hit(d, 'gg:' + ip, 40, 3600))) return out({ ok: false, error: 'rate' }, 429);
+    const me = await currentUser(request, d);
+    if (b.unlink) {
+      if (!me) return out({ ok: false, error: 'login' }, 401);
+      const u = await d.prepare('SELECT key_hash FROM users WHERE id = ?').bind(me.id).first();
+      if (!u.key_hash) return out({ ok: false, error: 'need_pw' }, 400);   // 비밀번호가 없으면 연결을 끊을 수 없다(로그인할 방법이 없어짐)
+      await d.prepare("DELETE FROM idents WHERE user_id = ? AND provider = 'google'").bind(me.id).run();
+      return out({ ok: true });
+    }
+    const sub = await googleSub(env, b.credential);
+    if (!sub) return out({ ok: false, error: 'google' }, 400);
+    const h = await gHash(sub);
+    const link = await d.prepare("SELECT i.user_id, u.nick, u.status FROM idents i JOIN users u ON u.id = i.user_id WHERE i.provider = 'google' AND i.sub_hash = ?").bind(h).first();
+    if (b.link) {
+      if (!me) return out({ ok: false, error: 'login' }, 401);
+      if (link && link.user_id !== me.id && link.status !== 'deleted') return out({ ok: false, error: 'google_used' }, 409);
+      await d.batch([
+        d.prepare("DELETE FROM idents WHERE provider = 'google' AND (sub_hash = ? OR user_id = ?)").bind(h, me.id),
+        d.prepare("INSERT INTO idents (provider, sub_hash, user_id, created) VALUES ('google', ?, ?, ?)").bind(h, me.id, t),
+      ]);
+      return out({ ok: true });
+    }
+    if (link && link.status !== 'deleted') {
+      const cookies = await startSession(d, link.user_id);
+      return out({ ok: true, nick: link.nick, gain: await checkin(d, link.user_id), level: await levelInfo(d, link.user_id) }, 200, cookies);
+    }
+    // 처음 오는 구글 계정 → 닉네임을 정해야 가입이 끝난다
+    const nick = String(b.nick || '').normalize('NFC').trim();
+    if (!nick) return out({ ok: false, error: 'need_nick' });
+    if (!nickOk(nick)) return out({ ok: false, error: 'nick_bad' }, 400);
+    if (b.agree !== true) return out({ ok: false, error: 'agree' }, 400);
+    if (!(await hit(d, 'su:' + ip, 6, 86400))) return out({ ok: false, error: 'rate' }, 429);
+    try {
+      const u = await createUser(d, nick, null, b.lang, t);
+      await d.batch([
+        d.prepare("DELETE FROM idents WHERE provider = 'google' AND sub_hash = ?").bind(h),
+        d.prepare("INSERT INTO idents (provider, sub_hash, user_id, created) VALUES ('google', ?, ?, ?)").bind(h, u.id, t),
+      ]);
+      const cookies = await startSession(d, u.id);
+      return out({ ok: true, nick, created: true, gain: await checkin(d, u.id), level: await levelInfo(d, u.id) }, 200, cookies);
+    } catch (e) {
+      if (/UNIQUE/i.test(String(e && e.message))) return out({ ok: false, error: 'nick_taken' }, 409);
+      throw e;
+    }
   }
 
   if (p[0] === 'logout') {
@@ -264,7 +526,7 @@ export async function onRequestPost({ request, env, params }) {
     if (!(await hit(d, 'rc:' + ip, 10, 3600))) return out({ ok: false, error: 'rate' }, 429);
     const nick = String(b.nick || '').normalize('NFC').trim();
     const u = await d.prepare("SELECT id, nick, salt, rec_hash FROM users WHERE nick = ? AND status != 'deleted'").bind(nick).first();
-    if (!u || !KEY_RE.test(b.newkey || '') || !sameKey(await sha(u.salt + normRec(b.code)), u.rec_hash)) return out({ ok: false, error: 'code' }, 400);
+    if (!u || !u.rec_hash || !KEY_RE.test(b.newkey || '') || !sameKey(await sha(u.salt + normRec(b.code)), u.rec_hash)) return out({ ok: false, error: 'code' }, 400);
     const rec = newRecovery();
     await d.batch([
       d.prepare('UPDATE users SET key_hash = ?, rec_hash = ? WHERE id = ?').bind(await sha(u.salt + b.newkey), await sha(u.salt + normRec(rec)), u.id),
@@ -278,11 +540,17 @@ export async function onRequestPost({ request, env, params }) {
   if (!me) return out({ ok: false, error: 'login' }, 401, endCookies());
   const full = await d.prepare('SELECT key_hash, salt FROM users WHERE id = ?').bind(me.id).first();
   if (!(await hit(d, 'pw:' + me.id, 10, 3600))) return out({ ok: false, error: 'rate' }, 429);
-  const okKey = KEY_RE.test(b.key || '') && sameKey(await sha(full.salt + b.key), full.key_hash);
+  const nopw = !full.key_hash;
+  const okKey = !nopw && KEY_RE.test(b.key || '') && sameKey(await sha(full.salt + b.key), full.key_hash);
 
   if (p[0] === 'password') {
-    if (!okKey) return out({ ok: false, error: 'login' }, 401);
     if (!KEY_RE.test(b.newkey || '')) return out({ ok: false, error: 'bad_request' }, 400);
+    if (nopw) {   // 구글로만 가입한 회원이 비밀번호를 처음 정한다 → 복구 코드도 새로 준다
+      const rec = newRecovery();
+      await d.prepare('UPDATE users SET key_hash = ?, rec_hash = ? WHERE id = ?').bind(await sha(full.salt + b.newkey), await sha(full.salt + normRec(rec)), me.id).run();
+      return out({ ok: true, recovery: rec });
+    }
+    if (!okKey) return out({ ok: false, error: 'login' }, 401);
     await d.batch([
       d.prepare('UPDATE users SET key_hash = ? WHERE id = ?').bind(await sha(full.salt + b.newkey), me.id),
       d.prepare('DELETE FROM sessions WHERE user_id = ? AND token_hash != ?').bind(me.id, me.token_hash),
@@ -291,13 +559,16 @@ export async function onRequestPost({ request, env, params }) {
   }
 
   if (p[0] === 'delete') {
-    if (!okKey) return out({ ok: false, error: 'login' }, 401);
-    // 글·후기는 남기되 '탈퇴한 회원'으로 보이게, 로그인 정보·찜 목록은 지운다
+    if (nopw ? String(b.confirm || '').normalize('NFC').trim().toLowerCase() !== me.nick.toLowerCase() : !okKey) return out({ ok: false, error: 'login' }, 401);
+    // 글·후기는 남기되 '탈퇴한 회원'으로 보이게, 로그인 정보·찜 목록·구글 연결·점수 기록은 지운다
     await d.batch([
       d.prepare("UPDATE users SET status = 'deleted', nick = ?, key_hash = '', rec_hash = '' WHERE id = ?").bind('deleted-' + me.id + '-' + randHex(3), me.id),
       d.prepare('DELETE FROM sessions WHERE user_id = ?').bind(me.id),
       d.prepare('DELETE FROM saved WHERE user_id = ?').bind(me.id),
       d.prepare('DELETE FROM likes WHERE user_id = ?').bind(me.id),
+      d.prepare('DELETE FROM idents WHERE user_id = ?').bind(me.id),
+      d.prepare('DELETE FROM points WHERE user_id = ?').bind(me.id),
+      d.prepare('DELETE FROM profiles WHERE user_id = ?').bind(me.id),
     ]);
     return out({ ok: true }, 200, endCookies());
   }
