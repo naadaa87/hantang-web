@@ -45,6 +45,8 @@ dl{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;margin:0;font-size:
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.acts button{min-height:42px;padding:0 16px;font-size:14px}
 .red{background:var(--red)!important}.green{background:var(--ok)!important}
 .lock{border:1px solid #F0D2CB;background:#FBEFEC;border-radius:16px;padding:18px;margin-top:20px}
+.role{font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:3px 9px;border-radius:99px;background:var(--blue-tint);color:var(--blue-deep);margin-left:6px}
+body.staff [data-a=delete],body.staff [data-op=delete],body.staff [data-op=ban],body.staff [data-op=unban],body.staff [data-op=hide_all],body.staff #inBox{display:none!important}
 @media (max-width:860px){.cols{grid-template-columns:1fr}dl{grid-template-columns:96px 1fr}}
 
 .top nav.anav{display:flex;gap:6px;flex-wrap:wrap}
@@ -59,8 +61,9 @@ dl{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;margin:0;font-size:
 <a href="./kpi/">KPI 대시보드</a><a href="./" class="on">업주 신청</a><a href="./#community">회원 글·후기</a><a href="../partner/">신청 화면 ↗</a></nav></div></header>
 <main class="wrap">
   <h1 style="font-family:var(--serif);font-size:30px">업주 등록 신청</h1>
-  <p class="note">이 화면과 /api/admin 은 Cloudflare Zero Trust Access 로 잠가 둔 관리자만 열 수 있습니다. 승인하면 해당 지역 페이지의 ‘Information from the owners’ 칸에 바로 올라갑니다. 담당자 연락처는 공개되지 않습니다.</p>
-  <div class="lock" style="background:var(--stone);border-color:var(--line);margin:14px 0"><b>검색엔진에 새 페이지 알리기</b><p class="note" style="margin:6px 0 10px">사이트를 크게 고친 뒤 한 번 누르면 Bing·Naver·Yandex 등 IndexNow 참여 검색엔진에 사이트맵의 모든 주소를 알립니다(구글은 Search Console 사이트맵 제출로).</p><button class="btn" id="inBtn" style="min-height:42px;font-size:14px">IndexNow 보내기</button> <span class="note" id="inMsg"></span></div>
+  <p class="note">이 화면과 /api/admin 은 Cloudflare Zero Trust Access 에 등록한 관리자 이메일로만 열 수 있습니다. 승인하면 해당 지역 페이지의 ‘Information from the owners’ 칸에 바로 올라갑니다. 담당자 연락처는 공개되지 않습니다.</p>
+  <p class="note" id="staffNote" hidden>운영자 계정으로 들어왔습니다. 승인·보류·반려·게시 중단과 글 가리기·다시 보이기를 할 수 있습니다. 완전 삭제, 회원 이용 정지, 검색엔진 알림은 총관리자만 할 수 있습니다.</p>
+  <div class="lock" id="inBox" style="background:var(--stone);border-color:var(--line);margin:14px 0"><b>검색엔진에 새 페이지 알리기</b><p class="note" style="margin:6px 0 10px">사이트를 크게 고친 뒤 한 번 누르면 Bing·Naver·Yandex 등 IndexNow 참여 검색엔진에 사이트맵의 모든 주소를 알립니다(구글은 Search Console 사이트맵 제출로).</p><button class="btn" id="inBtn" style="min-height:42px;font-size:14px">IndexNow 보내기</button> <span class="note" id="inMsg"></span></div>
   <div class="bar" id="bar"><button data-s="pending" class="on">검토 대기</button><button data-s="hold">보류</button><button data-s="approved">게시 중</button><button data-s="rejected">반려</button><button data-s="all">전체</button><span class="note" id="who"></span></div>
   <div id="list"><p class="note">불러오는 중…</p></div>
 
@@ -107,11 +110,12 @@ dl{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;margin:0;font-size:
     var body={id:id,action:a,note:v('note'),photos:[].slice.call(c.querySelectorAll('.pp:checked')).map(function(i){return +i.value}),
       pub:{name_ko:x.name_ko,name_en:v('name_en'),region:v('region'),address:v('address'),hours:v('hours'),closed:v('closed'),prices:v('prices'),booking:v('booking'),url:v('url'),desc_en:v('desc_en'),desc_ko:v('desc_ko'),claim:x.claim,type:x.type,english:x.english,tattoo:x.tattoo,features:x.features}};
     b.disabled=true;
-    fetch('../api/admin/decide',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){ b.disabled=false; if(!j.ok){alert('처리하지 못했습니다: '+(j.error||''));return;} load(); });
+    fetch('../api/admin/decide',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){ b.disabled=false; if(!j.ok){alert(j.error==='owner_only'?'총관리자만 할 수 있는 작업입니다.':'처리하지 못했습니다: '+(j.error||''));return;} load(); });
   });
   document.getElementById('inBtn').addEventListener('click',function(){ var b=this, m=document.getElementById('inMsg'); b.disabled=true; m.textContent='보내는 중…';
-    fetch('../api/admin/indexnow',{method:'POST',credentials:'same-origin'}).then(function(r){return r.json()}).then(function(j){ b.disabled=false; m.textContent=j.ok?('완료: '+j.sent+'개 주소 전달 (응답 '+j.status+')'):('실패: '+(j.error||j.status)); }).catch(function(){b.disabled=false; m.textContent='연결 실패';}); });
-  fetch('../api/admin/whoami',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(j){ if(j.email) document.getElementById('who').textContent='로그인: '+j.email; }).catch(function(){});
+    fetch('../api/admin/indexnow',{method:'POST',credentials:'same-origin'}).then(function(r){return r.json()}).then(function(j){ b.disabled=false; m.textContent=j.ok?('완료: '+j.sent+'개 주소 전달 (응답 '+j.status+')'):j.error==='owner_only'?'총관리자만 보낼 수 있습니다.':('실패: '+(j.error||j.status)); }).catch(function(){b.disabled=false; m.textContent='연결 실패';}); });
+  fetch('../api/admin/whoami',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(j){ if(!j.email) return; var staff=j.role==='staff', w=document.getElementById('who'); document.body.classList.toggle('staff',staff); document.getElementById('staffNote').hidden=!staff;
+    w.textContent='로그인: '+j.email; var r=document.createElement('span'); r.className='role'; r.textContent=staff?'운영자':'총관리자'; w.appendChild(r); }).catch(function(){});
   load();
 })();
 (function(){
@@ -154,7 +158,7 @@ dl{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;margin:0;font-size:
     var op=b.dataset.op, msg={delete:'이 항목을 삭제할까요? 되돌릴 수 없습니다.',ban:'이 회원의 이용을 정지할까요? 바로 로그아웃되고 새 글을 쓸 수 없습니다.',hide_all:'이 회원이 쓴 글과 댓글을 모두 가릴까요?'}[op];
     if(msg && !confirm(msg)) return;
     b.disabled=true;
-    fetch('../api/admin/community',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({kind:b.dataset.k,id:+b.dataset.id,op:op})}).then(function(r){return r.json()}).then(function(j){ b.disabled=false; if(!j.ok){alert('처리하지 못했습니다: '+(j.error||''));return;} load(); });
+    fetch('../api/admin/community',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({kind:b.dataset.k,id:+b.dataset.id,op:op})}).then(function(r){return r.json()}).then(function(j){ b.disabled=false; if(!j.ok){alert(j.error==='owner_only'?'총관리자만 할 수 있는 작업입니다.':'처리하지 못했습니다: '+(j.error||''));return;} load(); });
   });
   load();
 })();

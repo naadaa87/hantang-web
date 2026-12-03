@@ -4,6 +4,8 @@
 //   GET/POST /api/admin/community     회원 글·후기·댓글·회원 관리 (D1)
 //   GET  /api/admin/kpi?days=28        방문 통계·지점 인기·커뮤니티·업주 신청 KPI (D1·KV)
 //   POST /api/admin/decide {id, action: approve|hold|reject|unpublish|delete, pub:{...}, photos:[n,...]}
+//   GET  /api/admin/whoami               로그인한 이메일과 권한(owner 총관리자 | staff 운영자)
+//   POST /api/admin/indexnow             사이트맵 주소를 IndexNow 로 알림 (총관리자만)
 // ── 공통 도구 (개발용 소스 site/functions/_lib/common.js 에서 붙임) ──
 // 한탕 업장 등록 — Cloudflare Pages Functions 공통 도구
 // KV 바인딩 이름: HANTANG_KV  (Pages 프로젝트 → 설정 → 바인딩 → KV 네임스페이스)
@@ -467,6 +469,15 @@ async function anReport(d, days) {
 }
 // ── 여기부터 이 경로의 처리 ──
 
+// ── 총관리자·운영자 구분 ──
+// Access 정책을 통과한 이메일 가운데 환경 변수 ADMIN_OWNERS(쉼표로 구분)에 있는 사람이 총관리자, 나머지는 운영자.
+// ADMIN_OWNERS 가 비어 있으면 Access 를 통과한 사람 모두를 총관리자로 본다(처음 설정할 때 막히지 않도록).
+// 운영자는 승인·보류·반려·게시 중단·가리기·다시 보이기만, 총관리자는 완전 삭제·이용 정지·검색엔진 알림까지.
+function ownersOf(env) { return String(env.ADMIN_OWNERS || '').toLowerCase().split(/[\s,;]+/).filter(Boolean); }
+function roleOf(env, email) { const o = ownersOf(env); return !o.length || o.includes(String(email || '').toLowerCase()) ? 'owner' : 'staff'; }
+function ownerOnly() { return json({ ok: false, error: 'owner_only' }, 403); }
+const OWNER_OPS = ['delete', 'ban', 'unban', 'hide_all'];
+
 // ── 회원 글·후기·댓글 관리 (GET /api/admin/community?kind=…, POST /api/admin/community {op, kind, id}) ──
 async function community(request, env, method) {
   const v = await verifyAccess(request, env);
@@ -483,6 +494,7 @@ async function community(request, env, method) {
     return json({ ok: false, error: 'not_found' }, 404);
   }
   let b; try { b = await request.json(); } catch (e) { return json({ ok: false, error: 'bad_request' }, 400); }
+  if (OWNER_OPS.includes(b.op) && roleOf(env, v.email) !== 'owner') return ownerOnly();
   const id = parseInt(b.id, 10); if (!(id > 0)) return json({ ok: false, error: 'bad_id' }, 400);
   const table = b.kind === 'post' ? 'posts' : b.kind === 'comment' ? 'comments' : b.kind === 'user' ? 'users' : '';
   if (!table) return json({ ok: false, error: 'kind' }, 400);
@@ -597,7 +609,11 @@ export async function onRequestGet({ request, env, params }) {
     if (!r || !r.value) return new Response('Not found', { status: 404 });
     return new Response(r.value, { headers: { 'content-type': (r.metadata && r.metadata.type) || 'image/jpeg', 'cache-control': 'private, no-store' } });
   }
-  if (p[0] === 'whoami') { const v = await verifyAccess(request, env); return json({ ok: true, email: v.email }); }
+  if (p[0] === 'whoami') {
+    const v = await verifyAccess(request, env);
+    if (!v.ok) return json({ ok: false, error: 'forbidden', why: v.why }, 403);
+    return json({ ok: true, email: v.email, role: roleOf(env, v.email), owners_set: ownersOf(env).length > 0 });
+  }
   return json({ ok: false, error: 'not_found' }, 404);
 }
 
@@ -605,15 +621,17 @@ export async function onRequestPost({ request, env, params }) {
   const p = Array.isArray(params.path) ? params.path : [];
   if (p[0] === 'community') return community(request, env, 'POST');
   const bad = await guard(request, env); if (bad) return bad;
-  if (p[0] === 'indexnow') return indexNow(request);
+  const who = (await verifyAccess(request, env)).email || '';
+  const owner = roleOf(env, who) === 'owner';
+  if (p[0] === 'indexnow') return owner ? indexNow(request) : ownerOnly();
   if (p[0] !== 'decide') return json({ ok: false, error: 'not_found' }, 404);
   const kv = env.HANTANG_KV;
   let b; try { b = await request.json(); } catch (e) { return json({ ok: false, error: 'bad_request' }, 400); }
+  if (b.action === 'delete' && !owner) return ownerOnly();
   const id = String(b.id || '');
   if (!/^[0-9a-f-]{6,40}$/.test(id)) return json({ ok: false, error: 'bad_id' }, 400);
   const rec = await kv.get('sub:' + id, 'json');
   if (!rec) return json({ ok: false, error: 'not_found' }, 404);
-  const who = (await verifyAccess(request, env)).email || '';
   const now = new Date().toISOString();
 
   async function unpublish() {

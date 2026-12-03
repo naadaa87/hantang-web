@@ -121,14 +121,21 @@
 
 1. **KV 저장소 만들기**: Cloudflare 대시보드 → Storage & Databases → KV → Create → 이름 `hantang-partner`.
 2. **Pages 에 연결**: Workers & Pages → `hantang-web` → Settings → Bindings → Add → KV namespace → 변수 이름 **`HANTANG_KV`**, 방금 만든 `hantang-partner` 선택 → Save. (Production 에 추가)
-3. **관리자 화면 잠그기 (Zero Trust Access)**: Cloudflare 대시보드 → Zero Trust → Access → Applications → Add an application → Self-hosted.
-   - Application domain: `hantang.kr`, Path: `admin` 을 넣고, 같은 앱에 도메인을 하나 더 추가해 Path `api/admin` 도 넣습니다.
-   - Policy: Allow → Include → Emails → 관리자 이메일(예: 본인 Gmail). 로그인 방법은 One-time PIN(이메일 인증번호)이면 충분합니다.
-   - 저장 후 앱 화면의 **Application Audience (AUD) Tag** 값을 복사합니다. 팀 도메인(`<팀이름>.cloudflareaccess.com`)은 Zero Trust → Settings → Custom Pages 위쪽에서 확인합니다.
-4. **환경 변수 넣기**: Workers & Pages → `hantang-web` → Settings → Variables and Secrets → Add
-   - `ACCESS_TEAM_DOMAIN` = `<팀이름>.cloudflareaccess.com`
-   - `ACCESS_AUD` = 3번에서 복사한 AUD 값 (Type 을 Secret 으로)
-5. **다시 배포**: Deployments → 맨 위 배포의 ⋯ → Retry deployment. 이후 `hantang.kr/admin/` 에 들어가 이메일 인증을 거치면 신청 목록이 보입니다.
+3. **관리자 화면 잠그기 (Zero Trust Access)** — 2026-12-03 설정 완료. Zero Trust → Access controls → Applications 의 `한탕 관리자 페이지`가 `hantang.kr/admin`, `hantang.kr/api/admin` 두 경로를 잠그고, 정책 `한탕 관리자`(Allow → Emails)에 적힌 이메일만 들어올 수 있습니다. 로그인은 이메일로 받는 6자리 인증번호(One-time PIN)입니다. 팀 도메인은 `hidden-fire-dba8.cloudflareaccess.com`.
+4. **환경 변수** (Workers & Pages → `hantang-web` → Settings → Variables and secrets, Production) — 설정 완료.
+   - `ACCESS_TEAM_DOMAIN` = `hidden-fire-dba8.cloudflareaccess.com`
+   - `ACCESS_AUD` = 위 앱의 Application Audience(AUD) 값 (Secret). 앱을 지우고 새로 만들면 값이 바뀌므로 다시 넣어야 합니다.
+   - `ADMIN_OWNERS` = 총관리자 이메일(여러 명이면 쉼표로 구분). 아래 '관리자 등록' 참고.
+5. 환경 변수를 바꾼 뒤에는 Deployments → 맨 위 배포의 ⋯ → Retry deployment 를 눌러야 반영됩니다(새 커밋이 올라가도 반영됨).
+
+### 관리자 등록 — 총관리자와 운영자
+
+- **총관리자**: 승인·보류·반려·게시 중단, 글 가리기·다시 보이기에 더해 완전 삭제, 회원 이용 정지·해제, '이 회원 글 모두 가리기', IndexNow 보내기까지 할 수 있습니다.
+- **운영자**: 승인·보류·반려·게시 중단, 글 가리기·다시 보이기만 됩니다. 삭제·정지 버튼은 화면에 나오지 않고, API 도 거부합니다.
+- **운영자 추가**: Zero Trust → Access controls → Policies → `한탕 관리자` → Include 의 Emails 칸에 이메일 추가 → Save. 바로 적용되고 재배포는 필요 없습니다.
+- **총관리자 추가**: 위처럼 정책에 이메일을 넣고, Pages 환경 변수 `ADMIN_OWNERS` 에도 쉼표로 이어 적은 뒤(예: `a@gmail.com,b@gmail.com`) Retry deployment.
+- **권한 빼기**: 정책에서 이메일을 지우면 다음 로그인부터 막힙니다. 이미 열린 세션까지 바로 끊으려면 Zero Trust → Team & Resources → Users 에서 해당 사용자를 Revoke 합니다.
+- `ADMIN_OWNERS` 가 비어 있으면 정책을 통과한 사람 모두가 총관리자로 동작합니다. 처리 기록(`decided_by`)에는 처리한 사람의 이메일이 남습니다.
 
 설정 전에는 신청서가 "접수 시스템을 준비하고 있습니다"라고 안내하고, 관리자 API 는 항상 거부합니다(인증 값이 없으면 열리지 않도록 만들어 둠).
 
