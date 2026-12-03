@@ -142,6 +142,11 @@ const HC_SCHEMA = [
   // 구글 로그인: 구글 계정 번호(sub)는 SHA-256 으로만 둔다. 이메일·이름은 받지 않는다.
   `CREATE TABLE IF NOT EXISTS idents (provider TEXT NOT NULL, sub_hash TEXT NOT NULL, user_id INTEGER NOT NULL, created INTEGER NOT NULL, PRIMARY KEY (provider, sub_hash))`,
   `CREATE INDEX IF NOT EXISTS idents_user ON idents(user_id)`,
+  // 관리자 회원 관리 (2026-12): 회원별 관리자 메모·정지 기간, 가입 설정, 관리 기록
+  `CREATE TABLE IF NOT EXISTS user_admin (user_id INTEGER PRIMARY KEY, note TEXT, ban_reason TEXT, ban_until INTEGER, updated INTEGER, by TEXT)`,
+  `CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT NOT NULL, updated INTEGER, by TEXT)`,
+  `CREATE TABLE IF NOT EXISTS admin_log (id INTEGER PRIMARY KEY, at INTEGER NOT NULL, who TEXT, action TEXT NOT NULL, kind TEXT, target INTEGER, label TEXT, detail TEXT)`,
+  `CREATE INDEX IF NOT EXISTS admin_log_target ON admin_log(kind, target, id)`,
 ];
 let hcReady = false;
 
@@ -222,9 +227,15 @@ function endCookies() { return { 'set-cookie': [COOKIE('ht_s', '', 0, true), COO
 async function currentUser(request, d) {
   const m = /(?:^|;\s*)ht_s=([0-9a-f]{64})/.exec(request.headers.get('Cookie') || '');
   if (!m) return null;
-  const row = await d.prepare(`SELECT u.id, u.nick, u.status, u.created, u.lang, s.token_hash FROM sessions s JOIN users u ON u.id = s.user_id
-    WHERE s.token_hash = ? AND s.expires > ?`).bind(await sha(m[1]), nowSec()).first();
+  const row = await d.prepare(`SELECT u.id, u.nick, u.status, u.created, u.lang, s.token_hash, a.ban_until FROM sessions s JOIN users u ON u.id = s.user_id
+    LEFT JOIN user_admin a ON a.user_id = u.id WHERE s.token_hash = ? AND s.expires > ?`).bind(await sha(m[1]), nowSec()).first();
   if (!row || row.status === 'deleted') return null;
+  // 기간을 정한 이용 정지가 끝났으면 저절로 풀어 준다
+  if (row.status === 'banned' && row.ban_until && row.ban_until <= nowSec()) {
+    await d.batch([d.prepare("UPDATE users SET status = 'ok' WHERE id = ? AND status = 'banned'").bind(row.id),
+      d.prepare('UPDATE user_admin SET ban_until = NULL, ban_reason = NULL WHERE user_id = ?').bind(row.id)]);
+    row.status = 'ok';
+  }
   return row;
 }
 
@@ -464,6 +475,44 @@ function reviewRegion(ref) {
 
 // 점수용 글 길이: 한글·한자·가나는 한 글자에 뜻이 많이 담기므로 두 글자로 센다
 const wlen = (s) => { s = String(s || ''); return s.length + (s.match(/[ᄀ-ᇿ぀-ヿ㐀-鿿가-힯豈-﫿]/g) || []).length; };
+
+// ── 가입 설정 (관리자 화면 → 회원 관리 → 가입 설정) ──
+//   signup_open  '1' 새 회원가입 받기 / '0' 잠시 멈춤 (구글 첫 가입도 함께 멈춘다)
+//   newbie_hold  '1' 가입 24시간 안 된 회원의 글·후기·댓글은 관리자가 확인한 뒤 공개
+//   nick_words   닉네임에 쓸 수 없는 낱말 (쉼표·줄바꿈으로 구분, 대소문자 구분 없음)
+const SET_DEFAULT = { signup_open: '1', newbie_hold: '0', nick_words: '' };
+// 바꾼 설정이 바로 적용되도록 매번 읽는다 (가입·글쓰기 때만 읽는 작은 표라 부담이 없다)
+async function getSettings(d) {
+  const rows = (await d.prepare('SELECT k, v FROM settings').all()).results || [];
+  const o = { ...SET_DEFAULT };
+  for (const r of rows) if (r.k in SET_DEFAULT) o[r.k] = r.v;
+  return o;
+}
+function nickWords(st) { return String(st.nick_words || '').toLowerCase().split(/[\n,]+/).map((x) => x.trim()).filter(Boolean); }
+async function nickBlocked(d, nick) {
+  const n = String(nick || '').toLowerCase();
+  return nickWords(await getSettings(d)).some((w) => n.includes(w));
+}
+// 관리 기록: 누가(관리자 이메일) 무엇을(action) 누구에게(kind·target) 했는지
+async function adminLog(d, who, action, kind, target, label, detail) {
+  try {
+    await d.prepare('INSERT INTO admin_log (at, who, action, kind, target, label, detail) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .bind(nowSec(), who || null, action, kind || null, target || null, label ? String(label).slice(0, 120) : null, detail ? String(detail).slice(0, 500) : null).run();
+  } catch (e) { /* 기록 실패가 작업을 막지 않게 */ }
+}
+// 회원 탈퇴(본인·관리자 공통): 글·후기는 '탈퇴한 회원'으로 남기고 로그인 정보·찜·구글 연결·점수·관리 메모는 지운다
+async function deleteUserData(d, uid) {
+  await d.batch([
+    d.prepare("UPDATE users SET status = 'deleted', nick = ?, key_hash = '', rec_hash = '' WHERE id = ?").bind('deleted-' + uid + '-' + randHex(3), uid),
+    d.prepare('DELETE FROM sessions WHERE user_id = ?').bind(uid),
+    d.prepare('DELETE FROM saved WHERE user_id = ?').bind(uid),
+    d.prepare('DELETE FROM likes WHERE user_id = ?').bind(uid),
+    d.prepare('DELETE FROM idents WHERE user_id = ?').bind(uid),
+    d.prepare('DELETE FROM points WHERE user_id = ?').bind(uid),
+    d.prepare('DELETE FROM profiles WHERE user_id = ?').bind(uid),
+    d.prepare('DELETE FROM user_admin WHERE user_id = ?').bind(uid),
+  ]);
+}
 // ── 여기부터 이 경로의 처리 ──
 // ── 공통 도구 (개발용 소스 tools/fn/lib/analytics.js 에서 붙임) ──
 // 방문 통계 (한탕 자체 집계) — 쿠키·IP·개인 식별값을 저장하지 않고 "날짜별 합계"만 D1 에 쌓는다.
@@ -660,6 +709,8 @@ async function community(request, env, method) {
   const table = b.kind === 'post' ? 'posts' : b.kind === 'comment' ? 'comments' : b.kind === 'user' ? 'users' : '';
   if (!table) return json({ ok: false, error: 'kind' }, 400);
   if (table === 'users') {
+    const un = await d.prepare('SELECT nick FROM users WHERE id = ?').bind(id).first();
+    if (['ban', 'unban', 'hide_all'].includes(b.op)) await adminLog(d, v.email, b.op, 'user', id, un && un.nick, '회원 글·후기 관리 화면');
     if (b.op === 'ban') await d.batch([d.prepare("UPDATE users SET status = 'banned' WHERE id = ? AND status != 'deleted'").bind(id), d.prepare('DELETE FROM sessions WHERE user_id = ?').bind(id)]);
     else if (b.op === 'unban') await d.prepare("UPDATE users SET status = 'ok' WHERE id = ? AND status = 'banned'").bind(id).run();
     else if (b.op === 'hide_all') await d.batch([d.prepare("UPDATE posts SET status = 'hidden' WHERE user_id = ? AND status != 'deleted'").bind(id), d.prepare("UPDATE comments SET status = 'hidden' WHERE user_id = ? AND status != 'deleted'").bind(id)]);
@@ -669,6 +720,7 @@ async function community(request, env, method) {
       const u = await d.prepare("SELECT id FROM users WHERE id = ? AND status != 'deleted'").bind(id).first();
       if (!u) return json({ ok: false, error: 'not_found' }, 404);
       const g = await award(d, id, 'admin', 'a' + Date.now(), { pts: n, note: clean(b.note, 120) || null });
+      await adminLog(d, v.email, 'points', 'user', id, un && un.nick, (n > 0 ? '+' : '') + n + '점' + (b.note ? ' · ' + clean(b.note, 120) : ''));
       return json({ ok: true, total: g && g.total, lv: g && g.lv });
     }
     else return json({ ok: false, error: 'action' }, 400);
@@ -694,7 +746,267 @@ async function community(request, env, method) {
     }
   }
   if (b.op === 'show') await d.prepare('DELETE FROM reports WHERE kind = ? AND item_id = ?').bind(b.kind, id).run();
+  // 게시글 댓글 수: 가린 댓글을 다시 보이면 +1, 보이던 댓글을 가리면 −1
+  if (before && table === 'comments' && before.target.startsWith('post:') && b.op !== 'delete') {
+    const pid = parseInt(before.target.slice(5), 10);
+    if (b.op === 'show' && before.status !== 'ok') await d.prepare('UPDATE posts SET ncomments = ncomments + 1 WHERE id = ?').bind(pid).run();
+    if (b.op === 'hide' && before.status === 'ok') await d.prepare('UPDATE posts SET ncomments = MAX(0, ncomments - 1) WHERE id = ?').bind(pid).run();
+  }
+  if (before) await adminLog(d, v.email, b.op, b.kind, id, table === 'posts' ? before.title : String(before.body || '').slice(0, 60), before.user_id ? '작성자 #' + before.user_id : null);
   return json({ ok: true, status: to, at: nowSec() });
+}
+
+// ── 회원 관리 ──
+//   GET  /api/admin/members/stats                     가입·활동 현황 (수치·30일 추이·등급·언어·뱃지·상위 회원)
+//   GET  /api/admin/members/list?q&status&via&lv&lang&active&sort&page   회원 목록 (50명씩)
+//   GET  /api/admin/members/user?id=                   회원 상세 (글·후기·댓글·점수 기록·받은 신고·관리 기록·메모)
+//   GET  /api/admin/members/log?page&kind              관리 기록
+//   GET  /api/admin/members/settings                   가입 설정
+//   GET  /api/admin/members/export                     회원 목록 CSV (총관리자)
+//   POST /api/admin/members {op, id, …}                note · ban{days,reason} · unban · hide_all · show_all · points{pts,note}
+//                                                      bulk_points{nicks,pts,note} · rename{nick} · recovery · logout · rank_hide{on} · delete
+//   POST /api/admin/members/settings {signup_open, newbie_hold, nick_words}
+// 운영자는 보기와 관리자 메모만, 나머지는 총관리자만.
+const M_STAFF_OPS = ['note'];
+const kstStart = (day) => Math.floor(Date.parse(day + 'T00:00:00+09:00') / 1000);
+const likeEsc = (s) => String(s).replace(/[%_\\]/g, (c) => '\\' + c);
+const REP_SQL = `(SELECT COUNT(*) FROM reports r WHERE (r.kind = 'post' AND r.item_id IN (SELECT id FROM posts WHERE user_id = u.id)) OR (r.kind = 'comment' AND r.item_id IN (SELECT id FROM comments WHERE user_id = u.id)))`;
+const csvCell = (x) => { const s = x == null ? '' : String(x); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+
+async function members(request, env, method, sub) {
+  const v = await verifyAccess(request, env);
+  if (!v.ok) return json({ ok: false, error: 'forbidden', why: v.why }, 403);
+  const d = await hcDb(env);
+  if (!d) return json({ ok: false, error: 'not_configured', what: 'HANTANG_DB' }, 503);
+  const owner = roleOf(env, v.email) === 'owner', who = v.email || '';
+  const q = new URL(request.url).searchParams, t = nowSec(), today = dayOf(t);
+  const one = async (sql, ...a) => (await d.prepare(sql).bind(...a).first()) || {};
+  const all = async (sql, ...a) => (await d.prepare(sql).bind(...a).all()).results || [];
+
+  if (method === 'GET') {
+    if (sub === 'stats') {
+      const d7 = dayOf(t - 6 * 86400), d30 = dayOf(t - 29 * 86400);
+      const c = await one(`SELECT
+          SUM(CASE WHEN status != 'deleted' THEN 1 ELSE 0 END) AS total, SUM(CASE WHEN status = 'banned' THEN 1 ELSE 0 END) AS banned,
+          SUM(CASE WHEN status = 'deleted' THEN 1 ELSE 0 END) AS deleted,
+          SUM(CASE WHEN status != 'deleted' AND created >= ?1 THEN 1 ELSE 0 END) AS new1, SUM(CASE WHEN status != 'deleted' AND created >= ?2 THEN 1 ELSE 0 END) AS new7,
+          SUM(CASE WHEN status != 'deleted' AND created >= ?3 THEN 1 ELSE 0 END) AS new30, SUM(CASE WHEN status != 'deleted' AND key_hash != '' THEN 1 ELSE 0 END) AS haspw
+        FROM users`, kstStart(today), kstStart(d7), kstStart(d30));
+      const g = await one(`SELECT COUNT(DISTINCT i.user_id) AS n FROM idents i JOIN users u ON u.id = i.user_id WHERE u.status != 'deleted'`);
+      const act = await one(`SELECT SUM(CASE WHEN p.last_day = ?1 THEN 1 ELSE 0 END) AS a1, SUM(CASE WHEN p.last_day >= ?2 THEN 1 ELSE 0 END) AS a7,
+          SUM(CASE WHEN p.last_day >= ?3 THEN 1 ELSE 0 END) AS a30, SUM(CASE WHEN p.last_day > date(u.created + 32400, 'unixepoch') THEN 1 ELSE 0 END) AS back, COUNT(*) AS prof
+        FROM profiles p JOIN users u ON u.id = p.user_id WHERE u.status != 'deleted'`, today, d7, d30);
+      const signups = await all(`SELECT date(created + 32400, 'unixepoch') AS d, COUNT(*) AS n FROM users WHERE created >= ? GROUP BY d`, kstStart(d30));
+      const visits = await all(`SELECT day AS d, COUNT(*) AS n FROM points WHERE kind = 'daily' AND day >= ? GROUP BY day`, d30);
+      const levels = await all(`SELECT p.lv, COUNT(*) AS n FROM profiles p JOIN users u ON u.id = p.user_id WHERE u.status != 'deleted' GROUP BY p.lv`);
+      const langs = await all(`SELECT lang, COUNT(*) AS n FROM users WHERE status != 'deleted' GROUP BY lang ORDER BY n DESC`);
+      const bcount = {};
+      for (const r of await all(`SELECT p.badges FROM profiles p JOIN users u ON u.id = p.user_id WHERE u.status != 'deleted' AND p.badges != '' LIMIT 20000`)) for (const b of listOf(r.badges)) bcount[b] = (bcount[b] || 0) + 1;
+      const content = await one(`SELECT (SELECT COUNT(*) FROM posts WHERE status = 'ok') AS posts, (SELECT COUNT(*) FROM comments WHERE status = 'ok' AND target LIKE 'place:%' AND rating IS NOT NULL) AS reviews,
+          (SELECT COUNT(*) FROM comments WHERE status = 'ok' AND NOT (target LIKE 'place:%' AND rating IS NOT NULL)) AS comments, (SELECT COUNT(*) FROM saved) AS saved,
+          (SELECT COUNT(*) FROM posts WHERE status = 'hold') + (SELECT COUNT(*) FROM comments WHERE status = 'hold') AS hold`);
+      const from = today.slice(0, 8) + '01';
+      const topAll = await all(`SELECT u.id, u.nick, u.status, p.lv, p.pts, p.hide_rank FROM profiles p JOIN users u ON u.id = p.user_id WHERE u.status != 'deleted' ORDER BY p.pts DESC, p.user_id LIMIT 10`);
+      const topMonth = await all(`SELECT u.id, u.nick, u.status, p.lv, p.hide_rank, SUM(pt.pts) AS pts FROM points pt JOIN users u ON u.id = pt.user_id JOIN profiles p ON p.user_id = pt.user_id
+          WHERE pt.day >= ? AND pt.kind NOT IN ('join', 'retro') AND u.status != 'deleted' GROUP BY pt.user_id HAVING SUM(pt.pts) > 0 ORDER BY pts DESC LIMIT 10`, from);
+      return json({ ok: true, today, owner, counts: { ...c, google: g.n || 0 }, active: act, signups, visits, levels, langs, badges: bcount, content, topAll, topMonth,
+        setup: { google: !!env.GOOGLE_CLIENT_ID, turnstile: !!env.TURNSTILE_SECRET, settings: await getSettings(d, true) } });
+    }
+
+    if (sub === 'list' || sub === 'export') {
+      if (sub === 'export' && !owner) return ownerOnly();
+      const where = [], args = [];
+      const status = q.get('status') || 'active';
+      if (status === 'active') where.push("u.status != 'deleted'"); else if (['ok', 'banned', 'deleted'].includes(status)) { where.push('u.status = ?'); args.push(status); }
+      const term = String(q.get('q') || '').normalize('NFC').trim().slice(0, 40);
+      if (/^#\d+$/.test(term)) { where.push('u.id = ?'); args.push(parseInt(term.slice(1), 10)); }
+      else if (term) { where.push("u.nick LIKE ? ESCAPE '\\'"); args.push('%' + likeEsc(term) + '%'); }
+      const via = q.get('via');
+      if (via === 'google') where.push('EXISTS (SELECT 1 FROM idents i WHERE i.user_id = u.id)');
+      else if (via === 'pw') where.push("u.key_hash != '' AND NOT EXISTS (SELECT 1 FROM idents i WHERE i.user_id = u.id)");
+      else if (via === 'both') where.push("u.key_hash != '' AND EXISTS (SELECT 1 FROM idents i WHERE i.user_id = u.id)");
+      const lv = parseInt(q.get('lv') || '', 10);
+      if (lv >= 1 && lv <= 10) { where.push('pr.lv = ?'); args.push(lv); }
+      if (q.get('lang') && HC_LANGS.includes(q.get('lang'))) { where.push('u.lang = ?'); args.push(q.get('lang')); }
+      const active = q.get('active');
+      if (active === '7') { where.push('pr.last_day >= ?'); args.push(dayOf(t - 6 * 86400)); }
+      else if (active === '30') { where.push('pr.last_day >= ?'); args.push(dayOf(t - 29 * 86400)); }
+      else if (active === 'dormant') { where.push('(pr.last_day IS NULL OR pr.last_day < ?)'); args.push(dayOf(t - 29 * 86400)); }
+      if (q.get('note') === '1') where.push("a.note IS NOT NULL AND a.note != ''");
+      const W = where.length ? 'WHERE ' + where.join(' AND ') : '';
+      const ORD = { new: 'u.id DESC', old: 'u.id ASC', pts: 'COALESCE(pr.pts, 0) DESC, u.id DESC', active: "COALESCE(pr.last_day, '') DESC, u.id DESC",
+        posts: '(COALESCE(pr.n_post, 0) + COALESCE(pr.n_comment, 0) + COALESCE(pr.n_review, 0)) DESC, u.id DESC', reports: 'rep DESC, u.id DESC' }[q.get('sort')] || 'u.id DESC';
+      const SEL = `SELECT u.id, u.nick, u.status, u.lang, u.created, (u.key_hash != '') AS haspw, EXISTS (SELECT 1 FROM idents i WHERE i.user_id = u.id) AS google,
+          pr.pts, pr.lv, pr.last_day, pr.streak, pr.best, pr.n_post, pr.n_comment, pr.n_review, pr.n_saved, pr.n_liked, pr.badges, pr.hide_rank,
+          (a.note IS NOT NULL AND a.note != '') AS has_note, a.ban_until, a.ban_reason, ${REP_SQL} AS rep
+        FROM users u LEFT JOIN profiles pr ON pr.user_id = u.id LEFT JOIN user_admin a ON a.user_id = u.id ${W}`;
+      if (sub === 'export') {
+        const rows = await all(SEL + ` ORDER BY ${ORD} LIMIT 20000`, ...args);
+        const head = ['회원번호', '닉네임', '상태', '가입 방식', '언어', '가입일', '마지막 방문', '등급', '점수', '글', '댓글', '후기', '찜', '받은 좋아요', '뱃지 수', '받은 신고', '순위표 숨김'];
+        const lines = [head.join(',')].concat(rows.map((r) => [r.id, r.nick, r.status, r.google ? (r.haspw ? '구글+비밀번호' : '구글') : '닉네임', r.lang, dayOf(r.created), r.last_day || '',
+          r.lv || '', r.pts || 0, r.n_post || 0, r.n_comment || 0, r.n_review || 0, r.n_saved || 0, r.n_liked || 0, listOf(r.badges).length, r.rep, r.hide_rank ? 'Y' : ''].map(csvCell).join(',')));
+        await adminLog(d, who, 'export', 'members', null, rows.length + '명', null);
+        return new Response('﻿' + lines.join('\r\n'), { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': `attachment; filename="hantang-members-${today}.csv"`, 'cache-control': 'no-store' } });
+      }
+      const page = Math.max(1, Math.min(1000, parseInt(q.get('page') || '1', 10))), per = 50;
+      const rows = await all(SEL + ` ORDER BY ${ORD} LIMIT ? OFFSET ?`, ...args, per, (page - 1) * per);
+      const total = (await one(`SELECT COUNT(*) AS n FROM users u LEFT JOIN profiles pr ON pr.user_id = u.id LEFT JOIN user_admin a ON a.user_id = u.id ${W}`, ...args)).n || 0;
+      return json({ ok: true, owner, page, per, total, items: rows.map((r) => ({ ...r, badges: listOf(r.badges).length })) });
+    }
+
+    if (sub === 'user') {
+      const id = parseInt(q.get('id') || '', 10);
+      if (!(id > 0)) return json({ ok: false, error: 'bad_id' }, 400);
+      const u = await one(`SELECT id, nick, status, lang, created, (key_hash != '') AS haspw, (rec_hash != '') AS hasrec FROM users WHERE id = ?`, id);
+      if (!u.id) return json({ ok: false, error: 'not_found' }, 404);
+      const gid = await one('SELECT created FROM idents WHERE user_id = ? LIMIT 1', id);
+      const pr = u.status === 'deleted' ? null : await profileRow(d, id);
+      const adm = await one('SELECT note, ban_reason, ban_until, updated, by FROM user_admin WHERE user_id = ?', id);
+      const sess = await one('SELECT COUNT(*) AS n, MAX(created) AS last FROM sessions WHERE user_id = ? AND expires > ?', id, t);
+      const extra = await one(`SELECT (SELECT COUNT(*) FROM saved WHERE user_id = ?1) AS saved, (SELECT COALESCE(SUM(likes), 0) FROM posts WHERE user_id = ?1 AND status = 'ok') AS likes,
+          (SELECT COUNT(*) FROM reports WHERE user_id = ?1) AS reports_made`, id);
+      const posts = await all(`SELECT id, cat, title, lang, anon, created, status, reports, likes, ncomments FROM posts WHERE user_id = ? ORDER BY id DESC LIMIT 30`, id);
+      const comments = await all(`SELECT id, target, tname, turl, substr(body, 1, 160) AS body, rating, anon, created, status, reports FROM comments WHERE user_id = ? ORDER BY id DESC LIMIT 40`, id);
+      const points = await all('SELECT kind, ref, pts, day, note FROM points WHERE user_id = ? ORDER BY id DESC LIMIT 60', id);
+      const reports = await all(`SELECT r.kind, r.item_id, r.reason, r.created FROM reports r WHERE (r.kind = 'post' AND r.item_id IN (SELECT id FROM posts WHERE user_id = ?1))
+          OR (r.kind = 'comment' AND r.item_id IN (SELECT id FROM comments WHERE user_id = ?1)) ORDER BY r.id DESC LIMIT 40`, id);
+      const log = await all(`SELECT at, who, action, label, detail FROM admin_log WHERE kind = 'user' AND target = ? ORDER BY id DESC LIMIT 40`, id);
+      return json({ ok: true, owner, user: { ...u, google: !!gid.created, google_at: gid.created || null }, profile: pr ? { ...profileOut(pr, true), last_day: pr.last_day, regions: listOf(pr.regions), langs: listOf(pr.langs) } : null,
+        admin: adm, sessions: sess, extra, posts, comments, points, reports, log });
+    }
+
+    if (sub === 'log') {
+      const page = Math.max(1, parseInt(q.get('page') || '1', 10)), per = 50;
+      const kind = ['user', 'post', 'comment', 'members', 'settings', 'partner'].includes(q.get('kind')) ? q.get('kind') : '';
+      const rows = await all(`SELECT id, at, who, action, kind, target, label, detail FROM admin_log ${kind ? 'WHERE kind = ?' : ''} ORDER BY id DESC LIMIT ? OFFSET ?`, ...(kind ? [kind] : []), per + 1, (page - 1) * per);
+      const more = rows.length > per; if (more) rows.pop();
+      return json({ ok: true, page, more, items: rows });
+    }
+
+    if (sub === 'settings') return json({ ok: true, owner, settings: await getSettings(d, true), setup: { google: !!env.GOOGLE_CLIENT_ID, turnstile: !!env.TURNSTILE_SECRET } });
+    return json({ ok: false, error: 'not_found' }, 404);
+  }
+
+  // ── POST ──
+  let b; try { b = await request.json(); } catch (e) { return json({ ok: false, error: 'bad_request' }, 400); }
+  if (sub === 'settings') {
+    if (!owner) return ownerOnly();
+    const cur = await getSettings(d, true), next = { ...cur };
+    if (typeof b.signup_open === 'boolean') next.signup_open = b.signup_open ? '1' : '0';
+    if (typeof b.newbie_hold === 'boolean') next.newbie_hold = b.newbie_hold ? '1' : '0';
+    if (typeof b.nick_words === 'string') next.nick_words = b.nick_words.split(/[\n,]+/).map((x) => x.trim()).filter(Boolean).slice(0, 300).join('\n').slice(0, 4000);
+    const changed = Object.keys(SET_DEFAULT).filter((k) => next[k] !== cur[k]);
+    if (changed.length) {
+      await d.batch(changed.map((k) => d.prepare('INSERT INTO settings (k, v, updated, by) VALUES (?, ?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, updated = excluded.updated, by = excluded.by').bind(k, next[k], t, who)));
+      await adminLog(d, who, 'settings', 'settings', null, changed.join(', '), changed.map((k) => k + '=' + (k === 'nick_words' ? nickWords(next).length + '개' : next[k])).join(' · '));
+    }
+    return json({ ok: true, settings: await getSettings(d, true) });
+  }
+  if (!M_STAFF_OPS.includes(b.op) && !owner) return ownerOnly();
+
+  if (b.op === 'bulk_points') {
+    const n = parseInt(b.pts, 10), note = clean(b.note, 120) || null;
+    if (!n || Math.abs(n) > 10000) return json({ ok: false, error: 'pts' }, 400);
+    const nicks = [...new Set(String(b.nicks || '').split(/[\n,]+/).map((x) => x.normalize('NFC').trim()).filter(Boolean))].slice(0, 300);
+    if (!nicks.length) return json({ ok: false, error: 'nicks' }, 400);
+    const results = [], stamp = Date.now();
+    for (const nk of nicks) {
+      const u = await one("SELECT id, nick FROM users WHERE nick = ? AND status != 'deleted'", nk);
+      if (!u.id) { results.push({ nick: nk, ok: false }); continue; }
+      const g = await award(d, u.id, 'admin', 'a' + stamp + '-' + u.id, { pts: n, note });
+      results.push({ nick: u.nick, ok: true, total: g && g.total, lv: g && g.lv });
+    }
+    await adminLog(d, who, 'bulk_points', 'members', null, results.filter((r) => r.ok).length + '명 ' + (n > 0 ? '+' : '') + n + '점', note);
+    return json({ ok: true, results });
+  }
+
+  const id = parseInt(b.id, 10);
+  if (!(id > 0)) return json({ ok: false, error: 'bad_id' }, 400);
+  const u = await one('SELECT id, nick, status, key_hash, salt FROM users WHERE id = ?', id);
+  if (!u.id) return json({ ok: false, error: 'not_found' }, 404);
+  if (u.status === 'deleted' && b.op !== 'note') return json({ ok: false, error: 'deleted' }, 400);
+  const log = (action, detail) => adminLog(d, who, action, 'user', id, u.nick, detail);
+  const upsertAdmin = (cols) => {
+    const ks = Object.keys(cols);
+    return d.prepare(`INSERT INTO user_admin (user_id, ${ks.join(', ')}, updated, by) VALUES (?, ${ks.map(() => '?').join(', ')}, ?, ?)
+      ON CONFLICT(user_id) DO UPDATE SET ${ks.map((k) => k + ' = excluded.' + k).join(', ')}, updated = excluded.updated, by = excluded.by`).bind(id, ...ks.map((k) => cols[k]), t, who);
+  };
+
+  if (b.op === 'note') {
+    const note = String(b.note == null ? '' : b.note).replace(/\r\n?/g, '\n').trim().slice(0, 2000);
+    await upsertAdmin({ note }).run();
+    await log('note', note ? note.slice(0, 80) : '(지움)');
+    return json({ ok: true });
+  }
+  if (b.op === 'ban') {
+    const days = Math.max(0, Math.min(3650, parseInt(b.days, 10) || 0)), reason = clean(b.reason, 200) || null;
+    const until = days ? t + days * 86400 : null;
+    await d.batch([d.prepare("UPDATE users SET status = 'banned' WHERE id = ?").bind(id), d.prepare('DELETE FROM sessions WHERE user_id = ?').bind(id), upsertAdmin({ ban_until: until, ban_reason: reason })]);
+    await log('ban', (days ? days + '일' : '기간 없음') + (reason ? ' · ' + reason : ''));
+    return json({ ok: true, until });
+  }
+  if (b.op === 'unban') {
+    await d.batch([d.prepare("UPDATE users SET status = 'ok' WHERE id = ? AND status = 'banned'").bind(id), upsertAdmin({ ban_until: null, ban_reason: null })]);
+    await log('unban');
+    return json({ ok: true });
+  }
+  if (b.op === 'hide_all' || b.op === 'show_all') {
+    const [from, to] = b.op === 'hide_all' ? ["status IN ('ok', 'hold')", 'hidden'] : ["status = 'hidden'", 'ok'];
+    const r1 = await d.prepare(`UPDATE posts SET status = ? WHERE user_id = ? AND ${from}`).bind(to, id).run();
+    const r2 = await d.prepare(`UPDATE comments SET status = ? WHERE user_id = ? AND ${from}`).bind(to, id).run();
+    const n = ((r1.meta && r1.meta.changes) || 0) + ((r2.meta && r2.meta.changes) || 0);
+    await log(b.op, n + '건');
+    return json({ ok: true, changed: n });
+  }
+  if (b.op === 'points') {
+    const n = parseInt(b.pts, 10);
+    if (!n || Math.abs(n) > 10000) return json({ ok: false, error: 'pts' }, 400);
+    const note = clean(b.note, 120) || null;
+    const g = await award(d, id, 'admin', 'a' + Date.now(), { pts: n, note });
+    await log('points', (n > 0 ? '+' : '') + n + '점' + (note ? ' · ' + note : ''));
+    return json({ ok: true, total: g && g.total, lv: g && g.lv });
+  }
+  if (b.op === 'rename') {
+    // 비밀번호는 브라우저에서 닉네임과 함께 늘리므로, 닉네임을 바꾸면 예전 비밀번호로는 로그인할 수 없다.
+    // → 비밀번호를 비우고 새 복구 코드를 만들어 관리자에게 한 번만 보여 준다(회원에게 전달). 구글 연결 회원은 구글로 바로 로그인 가능.
+    const nick = String(b.nick || '').normalize('NFC').trim();
+    if (!nickOk(nick)) return json({ ok: false, error: 'nick_bad' }, 400);
+    if (nick === u.nick) return json({ ok: false, error: 'same' }, 400);
+    const taken = await one('SELECT id FROM users WHERE nick = ? AND id != ?', nick, id);
+    if (taken.id) return json({ ok: false, error: 'nick_taken' }, 409);
+    let rec = null;
+    if (u.key_hash) {
+      rec = newRecovery();
+      await d.prepare("UPDATE users SET nick = ?, key_hash = '', rec_hash = ? WHERE id = ?").bind(nick, await sha(u.salt + normRec(rec)), id).run();
+    } else await d.prepare('UPDATE users SET nick = ? WHERE id = ?').bind(nick, id).run();
+    await adminLog(d, who, 'rename', 'user', id, nick, u.nick + ' → ' + nick);
+    return json({ ok: true, nick, recovery: rec });
+  }
+  if (b.op === 'recovery') {
+    // 비밀번호와 복구 코드를 모두 잃어버린 회원이 본인임을 확인해 준 경우에만 (확인 방법은 운영 원칙에 따라)
+    const rec = newRecovery();
+    await d.prepare('UPDATE users SET rec_hash = ? WHERE id = ?').bind(await sha(u.salt + normRec(rec)), id).run();
+    await log('recovery');
+    return json({ ok: true, recovery: rec });
+  }
+  if (b.op === 'logout') {
+    const r = await d.prepare('DELETE FROM sessions WHERE user_id = ?').bind(id).run();
+    await log('logout', ((r.meta && r.meta.changes) || 0) + '개 기기');
+    return json({ ok: true });
+  }
+  if (b.op === 'rank_hide') {
+    await profileRow(d, id);
+    await d.prepare('UPDATE profiles SET hide_rank = ? WHERE user_id = ?').bind(b.on ? 1 : 0, id).run();
+    await log('rank_hide', b.on ? '숨김' : '보임');
+    return json({ ok: true });
+  }
+  if (b.op === 'delete') {
+    if (String(b.confirm || '').normalize('NFC').trim() !== u.nick) return json({ ok: false, error: 'confirm' }, 400);
+    await deleteUserData(d, id);
+    await adminLog(d, who, 'delete', 'user', id, u.nick, '관리자 탈퇴 처리');
+    return json({ ok: true });
+  }
+  return json({ ok: false, error: 'action' }, 400);
 }
 
 // ── KPI (GET /api/admin/kpi?days=28) ──
@@ -775,6 +1087,7 @@ async function guard(request, env) {
 export async function onRequestGet({ request, env, params }) {
   const p = Array.isArray(params.path) ? params.path : [];
   if (p[0] === 'community') return community(request, env, 'GET');
+  if (p[0] === 'members') return members(request, env, 'GET', p[1] || 'stats');
   if (p[0] === 'kpi') return kpi(request, env);
   const bad = await guard(request, env); if (bad) return bad;
   const kv = env.HANTANG_KV;
@@ -805,6 +1118,7 @@ export async function onRequestGet({ request, env, params }) {
 export async function onRequestPost({ request, env, params }) {
   const p = Array.isArray(params.path) ? params.path : [];
   if (p[0] === 'community') return community(request, env, 'POST');
+  if (p[0] === 'members') return members(request, env, 'POST', p[1] || '');
   const bad = await guard(request, env); if (bad) return bad;
   const who = (await verifyAccess(request, env)).email || '';
   const owner = roleOf(env, who) === 'owner';
@@ -859,6 +1173,7 @@ export async function onRequestPost({ request, env, params }) {
   }
   rec.note = clean(b.note, 300);
   rec.decided = now; rec.decided_by = who;
+  try { const hd = await hcDb(env); if (hd) await adminLog(hd, who, 'partner_' + b.action, 'partner', null, rec.name_ko, id); } catch (e) { /* 기록 실패 무시 */ }
   await kv.put('sub:' + id, JSON.stringify(rec), { metadata: { status: rec.status, name: rec.name_ko, created: rec.created } });
   return json({ ok: true, status: rec.status });
 }

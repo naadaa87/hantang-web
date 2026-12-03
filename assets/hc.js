@@ -11,7 +11,7 @@
     if (!sP) sP = fetch(ROOT + 'assets/hc.' + LANG + '.json?v=' + C.v).then(function (r) { return r.json(); }).then(function (j) { S = j; return S; }, function () { return S; });
     return sP;
   }
-  var NICK_KEY = 'hantang.me', SAVED_KEY = 'hantang.saved.v1', SYNC_KEY = 'hantang.sync', LV_KEY = 'hantang.lv', CK_KEY = 'hantang.ck', GAIN_KEY = 'hantang.gain';
+  var NICK_KEY = 'hantang.me', SAVED_KEY = 'hantang.saved.v1', SYNC_KEY = 'hantang.sync', LV_KEY = 'hantang.lv', CK_KEY = 'hantang.ck', GAIN_KEY = 'hantang.gain', MSG_KEY = 'hantang.msg';
   // 회원 등급 (서버 tools/fn/lib/community.js 의 LV_MIN·PT·BADGES 와 같아야 한다)
   var LV_E = ['🩴', '🧊', '🫧', '♨️', '🧖', '🔥', '🧽', '🥚', '🌋', '👑'];
   var LV_MIN = [0, 30, 100, 250, 500, 900, 1500, 2500, 4000, 6000];
@@ -59,7 +59,7 @@
 
   var ERR = { nick_taken: 'err_nick_taken', nick_bad: 'err_nick_bad', login: 'err_login', rate: 'err_rate', not_configured: 'err_off', code: 'err_code',
     short: 'err_short', links: 'err_links', banned: 'err_banned', rating: 'err_rating', agree: 'err_agree', captcha: 'err_rate', net: 'err_net',
-    google: 'err_google', google_used: 'err_google_used', need_pw: 'err_need_pw' };
+    google: 'err_google', google_used: 'err_google_used', need_pw: 'err_need_pw', closed: 'err_closed' };
   function errText(code) { return txt(ERR[code] || 'err_net'); }
 
   function api(path, body, method) {
@@ -139,7 +139,11 @@
       tabs.appendChild(h('button', { type: 'button', class: mode === m[0] ? 'on' : '', text: txt(m[1]), onclick: function () { authForm(m[0], done, host); } }));
     });
     if (mode !== 'recover') host.appendChild(tabs); else if (!dlgT) host.appendChild(h('h3', { text: txt('me_recover_h'), style: 'font-size:17px;margin:6px 0 0' }));
-    if (mode === 'signup') host.appendChild(h('p', { class: 'hc-perks', text: txt('me_perks') }));
+    if (mode === 'signup') {
+      var perks = h('p', { class: 'hc-perks', text: txt('me_perks') }); host.appendChild(perks);
+      // 관리자가 새 가입을 잠시 멈춘 경우
+      cfg().then(function (c) { if (c.signup === false) { perks.className = 'hc-perks off'; perks.textContent = txt('err_closed'); } });
+    }
     // 구글로 계속하기 (GOOGLE_CLIENT_ID 가 있을 때만)
     var gbox = null;
     if (mode !== 'recover') {
@@ -488,6 +492,7 @@
           if (j._status === 401) { store(NICK_KEY, null); paintNav(); return needLogin(drawForm); }
           if (!j.ok) { err.textContent = errText(j.error); return; }
           if (window.hxTrack) window.hxTrack(isPlace ? 'review_post' : 'comment', target.split(':')[0]);
+          if (j.held) toast(txt('ok_held'));
           ta.value = ''; oldest = 0; fetchPage(true);
         });
       });
@@ -592,6 +597,7 @@
         if (j._status === 401) { store(NICK_KEY, null); paintNav(); return needLogin(); }
         if (!j.ok) { err.textContent = errText(j.error); return; }
         if (window.hxTrack && !post) window.hxTrack('post', req.cat);
+        if (j.held) { try { sessionStorage.setItem(MSG_KEY, txt('ok_held')); } catch (e2) {} }
         saved(j);
       });
     });
@@ -859,6 +865,7 @@
   // ── 시작 ──
   paintNav();
   (function () { var g = null; try { g = JSON.parse(sessionStorage.getItem(GAIN_KEY) || 'null'); } catch (e) {} if (g) strings().then(function () { setTimeout(function () { celebrate(g); }, 400); }); })();
+  (function () { var m = null; try { m = sessionStorage.getItem(MSG_KEY); sessionStorage.removeItem(MSG_KEY); } catch (e) {} if (m) setTimeout(function () { toast(m); }, 4500); })();
   // 로그인한 회원은 하루 한 번 방문 점수를 받는다 (마이페이지는 스스로 부른다)
   if (flag() && (!load(NICK_KEY, '') || load(CK_KEY, '') !== kst()) && !document.querySelector('[data-hc="me"]')) api('auth/me').then(function (j) {
     if (j.ok) { store(NICK_KEY, j.nick); store(CK_KEY, kst()); paintNav(); }

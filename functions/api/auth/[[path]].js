@@ -48,6 +48,11 @@ const HC_SCHEMA = [
   // 구글 로그인: 구글 계정 번호(sub)는 SHA-256 으로만 둔다. 이메일·이름은 받지 않는다.
   `CREATE TABLE IF NOT EXISTS idents (provider TEXT NOT NULL, sub_hash TEXT NOT NULL, user_id INTEGER NOT NULL, created INTEGER NOT NULL, PRIMARY KEY (provider, sub_hash))`,
   `CREATE INDEX IF NOT EXISTS idents_user ON idents(user_id)`,
+  // 관리자 회원 관리 (2026-12): 회원별 관리자 메모·정지 기간, 가입 설정, 관리 기록
+  `CREATE TABLE IF NOT EXISTS user_admin (user_id INTEGER PRIMARY KEY, note TEXT, ban_reason TEXT, ban_until INTEGER, updated INTEGER, by TEXT)`,
+  `CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT NOT NULL, updated INTEGER, by TEXT)`,
+  `CREATE TABLE IF NOT EXISTS admin_log (id INTEGER PRIMARY KEY, at INTEGER NOT NULL, who TEXT, action TEXT NOT NULL, kind TEXT, target INTEGER, label TEXT, detail TEXT)`,
+  `CREATE INDEX IF NOT EXISTS admin_log_target ON admin_log(kind, target, id)`,
 ];
 let hcReady = false;
 
@@ -128,9 +133,15 @@ function endCookies() { return { 'set-cookie': [COOKIE('ht_s', '', 0, true), COO
 async function currentUser(request, d) {
   const m = /(?:^|;\s*)ht_s=([0-9a-f]{64})/.exec(request.headers.get('Cookie') || '');
   if (!m) return null;
-  const row = await d.prepare(`SELECT u.id, u.nick, u.status, u.created, u.lang, s.token_hash FROM sessions s JOIN users u ON u.id = s.user_id
-    WHERE s.token_hash = ? AND s.expires > ?`).bind(await sha(m[1]), nowSec()).first();
+  const row = await d.prepare(`SELECT u.id, u.nick, u.status, u.created, u.lang, s.token_hash, a.ban_until FROM sessions s JOIN users u ON u.id = s.user_id
+    LEFT JOIN user_admin a ON a.user_id = u.id WHERE s.token_hash = ? AND s.expires > ?`).bind(await sha(m[1]), nowSec()).first();
   if (!row || row.status === 'deleted') return null;
+  // 기간을 정한 이용 정지가 끝났으면 저절로 풀어 준다
+  if (row.status === 'banned' && row.ban_until && row.ban_until <= nowSec()) {
+    await d.batch([d.prepare("UPDATE users SET status = 'ok' WHERE id = ? AND status = 'banned'").bind(row.id),
+      d.prepare('UPDATE user_admin SET ban_until = NULL, ban_reason = NULL WHERE user_id = ?').bind(row.id)]);
+    row.status = 'ok';
+  }
   return row;
 }
 
@@ -370,6 +381,44 @@ function reviewRegion(ref) {
 
 // 점수용 글 길이: 한글·한자·가나는 한 글자에 뜻이 많이 담기므로 두 글자로 센다
 const wlen = (s) => { s = String(s || ''); return s.length + (s.match(/[ᄀ-ᇿ぀-ヿ㐀-鿿가-힯豈-﫿]/g) || []).length; };
+
+// ── 가입 설정 (관리자 화면 → 회원 관리 → 가입 설정) ──
+//   signup_open  '1' 새 회원가입 받기 / '0' 잠시 멈춤 (구글 첫 가입도 함께 멈춘다)
+//   newbie_hold  '1' 가입 24시간 안 된 회원의 글·후기·댓글은 관리자가 확인한 뒤 공개
+//   nick_words   닉네임에 쓸 수 없는 낱말 (쉼표·줄바꿈으로 구분, 대소문자 구분 없음)
+const SET_DEFAULT = { signup_open: '1', newbie_hold: '0', nick_words: '' };
+// 바꾼 설정이 바로 적용되도록 매번 읽는다 (가입·글쓰기 때만 읽는 작은 표라 부담이 없다)
+async function getSettings(d) {
+  const rows = (await d.prepare('SELECT k, v FROM settings').all()).results || [];
+  const o = { ...SET_DEFAULT };
+  for (const r of rows) if (r.k in SET_DEFAULT) o[r.k] = r.v;
+  return o;
+}
+function nickWords(st) { return String(st.nick_words || '').toLowerCase().split(/[\n,]+/).map((x) => x.trim()).filter(Boolean); }
+async function nickBlocked(d, nick) {
+  const n = String(nick || '').toLowerCase();
+  return nickWords(await getSettings(d)).some((w) => n.includes(w));
+}
+// 관리 기록: 누가(관리자 이메일) 무엇을(action) 누구에게(kind·target) 했는지
+async function adminLog(d, who, action, kind, target, label, detail) {
+  try {
+    await d.prepare('INSERT INTO admin_log (at, who, action, kind, target, label, detail) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .bind(nowSec(), who || null, action, kind || null, target || null, label ? String(label).slice(0, 120) : null, detail ? String(detail).slice(0, 500) : null).run();
+  } catch (e) { /* 기록 실패가 작업을 막지 않게 */ }
+}
+// 회원 탈퇴(본인·관리자 공통): 글·후기는 '탈퇴한 회원'으로 남기고 로그인 정보·찜·구글 연결·점수·관리 메모는 지운다
+async function deleteUserData(d, uid) {
+  await d.batch([
+    d.prepare("UPDATE users SET status = 'deleted', nick = ?, key_hash = '', rec_hash = '' WHERE id = ?").bind('deleted-' + uid + '-' + randHex(3), uid),
+    d.prepare('DELETE FROM sessions WHERE user_id = ?').bind(uid),
+    d.prepare('DELETE FROM saved WHERE user_id = ?').bind(uid),
+    d.prepare('DELETE FROM likes WHERE user_id = ?').bind(uid),
+    d.prepare('DELETE FROM idents WHERE user_id = ?').bind(uid),
+    d.prepare('DELETE FROM points WHERE user_id = ?').bind(uid),
+    d.prepare('DELETE FROM profiles WHERE user_id = ?').bind(uid),
+    d.prepare('DELETE FROM user_admin WHERE user_id = ?').bind(uid),
+  ]);
+}
 // ── 여기부터 이 경로의 처리 ──
 
 const KEY_RE = /^[0-9a-f]{64}$/;
@@ -419,7 +468,7 @@ export async function onRequestGet({ request, env, params }) {
   if (p[0] === 'nick') {
     if (!(await hit(d, 'nk:' + clientIp(request), 120, 3600))) return out({ ok: false, error: 'rate' }, 429);
     const n = String(new URL(request.url).searchParams.get('n') || '').normalize('NFC').trim();
-    if (!nickOk(n)) return out({ ok: true, free: false, bad: true });
+    if (!nickOk(n) || (await nickBlocked(d, n))) return out({ ok: true, free: false, bad: true });
     const u = await d.prepare('SELECT 1 FROM users WHERE nick = ?').bind(n).first();
     return out({ ok: true, free: !u });
   }
@@ -443,8 +492,9 @@ export async function onRequestPost({ request, env, params }) {
     if (b.hp) return out({ ok: false, error: 'bad_request' }, 400);
     if (!(await hit(d, 'su:' + ip, 6, 86400))) return out({ ok: false, error: 'rate' }, 429);
     if (!(await turnstileOk(env, b.ts, ip))) return out({ ok: false, error: 'captcha' }, 400);
+    if ((await getSettings(d)).signup_open === '0') return out({ ok: false, error: 'closed' }, 403);
     const nick = String(b.nick || '').normalize('NFC').trim();
-    if (!nickOk(nick)) return out({ ok: false, error: 'nick_bad' }, 400);
+    if (!nickOk(nick) || (await nickBlocked(d, nick))) return out({ ok: false, error: 'nick_bad' }, 400);
     if (!KEY_RE.test(b.key || '')) return out({ ok: false, error: 'bad_request' }, 400);
     if (b.agree !== true) return out({ ok: false, error: 'agree' }, 400);
     if (Number(b.t0) < 2500) return out({ ok: false, error: 'rate' }, 429);   // 2.5초 안에 채운 양식은 로봇으로 본다
@@ -497,9 +547,10 @@ export async function onRequestPost({ request, env, params }) {
       return out({ ok: true, nick: link.nick, gain: await checkin(d, link.user_id), level: await levelInfo(d, link.user_id) }, 200, cookies);
     }
     // 처음 오는 구글 계정 → 닉네임을 정해야 가입이 끝난다
+    if ((await getSettings(d)).signup_open === '0') return out({ ok: false, error: 'closed' }, 403);
     const nick = String(b.nick || '').normalize('NFC').trim();
     if (!nick) return out({ ok: false, error: 'need_nick' });
-    if (!nickOk(nick)) return out({ ok: false, error: 'nick_bad' }, 400);
+    if (!nickOk(nick) || (await nickBlocked(d, nick))) return out({ ok: false, error: 'nick_bad' }, 400);
     if (b.agree !== true) return out({ ok: false, error: 'agree' }, 400);
     if (!(await hit(d, 'su:' + ip, 6, 86400))) return out({ ok: false, error: 'rate' }, 429);
     try {
@@ -560,16 +611,7 @@ export async function onRequestPost({ request, env, params }) {
 
   if (p[0] === 'delete') {
     if (nopw ? String(b.confirm || '').normalize('NFC').trim().toLowerCase() !== me.nick.toLowerCase() : !okKey) return out({ ok: false, error: 'login' }, 401);
-    // 글·후기는 남기되 '탈퇴한 회원'으로 보이게, 로그인 정보·찜 목록·구글 연결·점수 기록은 지운다
-    await d.batch([
-      d.prepare("UPDATE users SET status = 'deleted', nick = ?, key_hash = '', rec_hash = '' WHERE id = ?").bind('deleted-' + me.id + '-' + randHex(3), me.id),
-      d.prepare('DELETE FROM sessions WHERE user_id = ?').bind(me.id),
-      d.prepare('DELETE FROM saved WHERE user_id = ?').bind(me.id),
-      d.prepare('DELETE FROM likes WHERE user_id = ?').bind(me.id),
-      d.prepare('DELETE FROM idents WHERE user_id = ?').bind(me.id),
-      d.prepare('DELETE FROM points WHERE user_id = ?').bind(me.id),
-      d.prepare('DELETE FROM profiles WHERE user_id = ?').bind(me.id),
-    ]);
+    await deleteUserData(d, me.id);   // 글·후기는 '탈퇴한 회원'으로 남기고 로그인 정보·찜·구글 연결·점수 기록은 지운다
     return out({ ok: true }, 200, endCookies());
   }
 

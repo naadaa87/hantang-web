@@ -42,6 +42,11 @@ const HC_SCHEMA = [
   // 구글 로그인: 구글 계정 번호(sub)는 SHA-256 으로만 둔다. 이메일·이름은 받지 않는다.
   `CREATE TABLE IF NOT EXISTS idents (provider TEXT NOT NULL, sub_hash TEXT NOT NULL, user_id INTEGER NOT NULL, created INTEGER NOT NULL, PRIMARY KEY (provider, sub_hash))`,
   `CREATE INDEX IF NOT EXISTS idents_user ON idents(user_id)`,
+  // 관리자 회원 관리 (2026-12): 회원별 관리자 메모·정지 기간, 가입 설정, 관리 기록
+  `CREATE TABLE IF NOT EXISTS user_admin (user_id INTEGER PRIMARY KEY, note TEXT, ban_reason TEXT, ban_until INTEGER, updated INTEGER, by TEXT)`,
+  `CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT NOT NULL, updated INTEGER, by TEXT)`,
+  `CREATE TABLE IF NOT EXISTS admin_log (id INTEGER PRIMARY KEY, at INTEGER NOT NULL, who TEXT, action TEXT NOT NULL, kind TEXT, target INTEGER, label TEXT, detail TEXT)`,
+  `CREATE INDEX IF NOT EXISTS admin_log_target ON admin_log(kind, target, id)`,
 ];
 let hcReady = false;
 
@@ -122,9 +127,15 @@ function endCookies() { return { 'set-cookie': [COOKIE('ht_s', '', 0, true), COO
 async function currentUser(request, d) {
   const m = /(?:^|;\s*)ht_s=([0-9a-f]{64})/.exec(request.headers.get('Cookie') || '');
   if (!m) return null;
-  const row = await d.prepare(`SELECT u.id, u.nick, u.status, u.created, u.lang, s.token_hash FROM sessions s JOIN users u ON u.id = s.user_id
-    WHERE s.token_hash = ? AND s.expires > ?`).bind(await sha(m[1]), nowSec()).first();
+  const row = await d.prepare(`SELECT u.id, u.nick, u.status, u.created, u.lang, s.token_hash, a.ban_until FROM sessions s JOIN users u ON u.id = s.user_id
+    LEFT JOIN user_admin a ON a.user_id = u.id WHERE s.token_hash = ? AND s.expires > ?`).bind(await sha(m[1]), nowSec()).first();
   if (!row || row.status === 'deleted') return null;
+  // 기간을 정한 이용 정지가 끝났으면 저절로 풀어 준다
+  if (row.status === 'banned' && row.ban_until && row.ban_until <= nowSec()) {
+    await d.batch([d.prepare("UPDATE users SET status = 'ok' WHERE id = ? AND status = 'banned'").bind(row.id),
+      d.prepare('UPDATE user_admin SET ban_until = NULL, ban_reason = NULL WHERE user_id = ?').bind(row.id)]);
+    row.status = 'ok';
+  }
   return row;
 }
 
@@ -364,6 +375,44 @@ function reviewRegion(ref) {
 
 // 점수용 글 길이: 한글·한자·가나는 한 글자에 뜻이 많이 담기므로 두 글자로 센다
 const wlen = (s) => { s = String(s || ''); return s.length + (s.match(/[ᄀ-ᇿ぀-ヿ㐀-鿿가-힯豈-﫿]/g) || []).length; };
+
+// ── 가입 설정 (관리자 화면 → 회원 관리 → 가입 설정) ──
+//   signup_open  '1' 새 회원가입 받기 / '0' 잠시 멈춤 (구글 첫 가입도 함께 멈춘다)
+//   newbie_hold  '1' 가입 24시간 안 된 회원의 글·후기·댓글은 관리자가 확인한 뒤 공개
+//   nick_words   닉네임에 쓸 수 없는 낱말 (쉼표·줄바꿈으로 구분, 대소문자 구분 없음)
+const SET_DEFAULT = { signup_open: '1', newbie_hold: '0', nick_words: '' };
+// 바꾼 설정이 바로 적용되도록 매번 읽는다 (가입·글쓰기 때만 읽는 작은 표라 부담이 없다)
+async function getSettings(d) {
+  const rows = (await d.prepare('SELECT k, v FROM settings').all()).results || [];
+  const o = { ...SET_DEFAULT };
+  for (const r of rows) if (r.k in SET_DEFAULT) o[r.k] = r.v;
+  return o;
+}
+function nickWords(st) { return String(st.nick_words || '').toLowerCase().split(/[\n,]+/).map((x) => x.trim()).filter(Boolean); }
+async function nickBlocked(d, nick) {
+  const n = String(nick || '').toLowerCase();
+  return nickWords(await getSettings(d)).some((w) => n.includes(w));
+}
+// 관리 기록: 누가(관리자 이메일) 무엇을(action) 누구에게(kind·target) 했는지
+async function adminLog(d, who, action, kind, target, label, detail) {
+  try {
+    await d.prepare('INSERT INTO admin_log (at, who, action, kind, target, label, detail) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .bind(nowSec(), who || null, action, kind || null, target || null, label ? String(label).slice(0, 120) : null, detail ? String(detail).slice(0, 500) : null).run();
+  } catch (e) { /* 기록 실패가 작업을 막지 않게 */ }
+}
+// 회원 탈퇴(본인·관리자 공통): 글·후기는 '탈퇴한 회원'으로 남기고 로그인 정보·찜·구글 연결·점수·관리 메모는 지운다
+async function deleteUserData(d, uid) {
+  await d.batch([
+    d.prepare("UPDATE users SET status = 'deleted', nick = ?, key_hash = '', rec_hash = '' WHERE id = ?").bind('deleted-' + uid + '-' + randHex(3), uid),
+    d.prepare('DELETE FROM sessions WHERE user_id = ?').bind(uid),
+    d.prepare('DELETE FROM saved WHERE user_id = ?').bind(uid),
+    d.prepare('DELETE FROM likes WHERE user_id = ?').bind(uid),
+    d.prepare('DELETE FROM idents WHERE user_id = ?').bind(uid),
+    d.prepare('DELETE FROM points WHERE user_id = ?').bind(uid),
+    d.prepare('DELETE FROM profiles WHERE user_id = ?').bind(uid),
+    d.prepare('DELETE FROM user_admin WHERE user_id = ?').bind(uid),
+  ]);
+}
 // ── 여기부터 이 경로의 처리 ──
 
 const PER = 20;
@@ -417,10 +466,12 @@ export async function onRequestPost({ request, env }) {
     const title = cleanText(b.title, 100).replace(/\n/g, ' '), body = cleanText(b.body, 8000);
     if (title.length < 2 || body.length < 5) return out({ ok: false, error: 'short' }, 400);
     if (linkCount(title + ' ' + body) > (young ? 1 : 4)) return out({ ok: false, error: 'links' }, 400);
-    const r = await d.prepare('INSERT INTO posts (cat, title, body, user_id, anon, lang, created) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id, lang')
-      .bind(cat, title, body, me.id, b.anon ? 1 : 0, langOk(b.lang), t).first();
+    // 가입 설정 '새 회원 글 검토 후 공개'가 켜져 있으면 가입 24시간 안의 글은 관리자가 확인할 때까지 가린다
+    const held = young && (await getSettings(d)).newbie_hold === '1';
+    const r = await d.prepare('INSERT INTO posts (cat, title, body, user_id, anon, lang, created, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING id, lang')
+      .bind(cat, title, body, me.id, b.anon ? 1 : 0, langOk(b.lang), t, held ? 'hold' : 'ok').first();
     const gain = await award(d, me.id, wlen(body) >= 100 ? 'post' : 'post_s', 'p' + r.id, { inc: { n_post: 1 }, lang: r.lang, content: true });
-    return out({ ok: true, id: r.id, url: urlOf(r), gain });
+    return out({ ok: true, id: r.id, url: urlOf(r), gain, held });
   }
 
   const id = parseInt(b.id, 10);

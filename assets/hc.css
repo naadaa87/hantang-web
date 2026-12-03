@@ -184,3 +184,4 @@ dialog.hc-up .hc-x{position:absolute;right:0;top:0}
 @keyframes hcPop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.hc-up-e{animation:none}}
 @media (max-width:600px){.hc-pf-e{width:62px;height:62px;font-size:32px}.hc-pf-n{font-size:19px}.hc-badges{grid-template-columns:repeat(2,minmax(0,1fr))}.hc-hist li{grid-template-columns:1fr auto;}.hc-hist li small{grid-column:1;grid-row:2}.hc-hist li b{grid-row:1/3;grid-column:2}}
+.hc-perks.off{background:#FBEFEC;color:#9E2A1E;font-weight:600}
