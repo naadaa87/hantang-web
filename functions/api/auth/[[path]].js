@@ -1,13 +1,15 @@
 // /api/auth/* — 닉네임 회원 (이메일·전화번호를 받지 않는다) + 구글 계정으로 가입·로그인
-//   POST signup   {nick, key, agree, lang, hp, t0, ts}  → {ok, nick, recovery, gain}
-//   POST login    {nick, key}                           → {ok, nick, gain}
+//   POST signup   {id, nick, key, agree, lang, hp, t0, ts}  → {ok, nick, recovery, gain}   (id: 로그인 아이디, nick: 공개 닉네임)
+//   POST login    {id, key}  (예전 화면은 nick 으로 보냄)   → {ok, nick, gain}
+//   POST rename   {nick}   회원이 직접 닉네임 바꾸기 (30일에 한 번, 아이디·비밀번호는 그대로)
+//   GET  id?n=<아이디>                                   → {ok, free}
 //   POST google   {credential, nick?, agree?, lang?}    → {ok, nick, gain} | {ok:false, error:'need_nick'}
 //   POST google   {credential, link:true} · {unlink:true}   (로그인한 회원이 구글 계정 연결·해제)
 //   POST logout
 //   GET  me                                             → {ok, nick, created, level, google, haspw, gain(하루 첫 방문 점수)}
 //   GET  nick?n=<닉네임>                                → {ok, free}
-//   POST password {key, newkey}  (비밀번호 없는 구글 회원은 key 없이 처음 정하기 → recovery)
-//   POST recover  {nick, code, newkey}                  → {ok, nick, recovery}
+//   POST password {key, newkey}  (비밀번호 없는 구글 회원은 {id, newkey} 로 아이디와 비밀번호를 처음 정하기 → recovery)
+//   POST recover  {id, code, newkey}                    → {ok, nick, recovery}
 //   POST delete   {key} 또는 비밀번호 없는 구글 회원은 {confirm: 닉네임}
 // ── 공통 도구 (개발용 소스 tools/fn/lib/community.js 에서 붙임) ──
 // 한탕 회원·찜·후기·게시판 — Cloudflare Pages Functions 공통 도구
@@ -59,7 +61,19 @@ let hcReady = false;
 async function hcDb(env) {
   const d = env.HANTANG_DB;
   if (!d) return null;
-  if (!hcReady) { await d.batch(HC_SCHEMA.map((s) => d.prepare(s))); hcReady = true; }
+  if (!hcReady) {
+    await d.batch(HC_SCHEMA.map((s) => d.prepare(s)));
+    // 2026-12-04: 로그인 아이디(login_id)를 닉네임과 분리. 기존 회원은 지금 닉네임을 그대로 아이디로 옮긴다
+    // (비밀번호는 브라우저에서 '아이디 소문자'로 늘리므로, 아이디 = 예전 닉네임이면 예전 비밀번호가 그대로 맞는다).
+    for (const m of ['ALTER TABLE users ADD COLUMN login_id TEXT COLLATE NOCASE', 'ALTER TABLE users ADD COLUMN nick_at INTEGER']) {
+      try { await d.prepare(m).run(); } catch (e) { /* 이미 있음 */ }
+    }
+    await d.batch([
+      d.prepare('CREATE UNIQUE INDEX IF NOT EXISTS users_login ON users(login_id)'),
+      d.prepare("UPDATE OR IGNORE users SET login_id = nick WHERE login_id IS NULL AND key_hash != '' AND status != 'deleted'"),
+    ]);
+    hcReady = true;
+  }
   return d;
 }
 
@@ -112,6 +126,11 @@ async function hit(d, k, limit, windowSec) {
 }
 
 const RESERVED = /admin|hantang|한탕|운영자|관리자|manager|moderator|official|anonymous|익명|匿名|ẩn danh|ไม่ระบุชื่อ|аноним|deleted|system/i;
+// 로그인 아이디: 영문 소문자로 시작, 소문자·숫자·_.- 4~20자. 다른 회원에게는 보이지 않는다.
+function idOk(n) {
+  return typeof n === 'string' && /^[a-z0-9][a-z0-9._-]{3,19}$/.test(n) && !RESERVED.test(n);
+}
+const normId = (v) => String(v || '').normalize('NFC').trim().toLowerCase().slice(0, 40);
 function nickOk(n) {
   return typeof n === 'string' && /^[\p{L}\p{M}\p{N}_.\-]{2,20}$/u.test(n) && !RESERVED.test(n);
 }
@@ -409,7 +428,7 @@ async function adminLog(d, who, action, kind, target, label, detail) {
 // 회원 탈퇴(본인·관리자 공통): 글·후기는 '탈퇴한 회원'으로 남기고 로그인 정보·찜·구글 연결·점수·관리 메모는 지운다
 async function deleteUserData(d, uid) {
   await d.batch([
-    d.prepare("UPDATE users SET status = 'deleted', nick = ?, key_hash = '', rec_hash = '' WHERE id = ?").bind('deleted-' + uid + '-' + randHex(3), uid),
+    d.prepare("UPDATE users SET status = 'deleted', nick = ?, login_id = NULL, key_hash = '', rec_hash = '' WHERE id = ?").bind('deleted-' + uid + '-' + randHex(3), uid),
     d.prepare('DELETE FROM sessions WHERE user_id = ?').bind(uid),
     d.prepare('DELETE FROM saved WHERE user_id = ?').bind(uid),
     d.prepare('DELETE FROM likes WHERE user_id = ?').bind(uid),
@@ -454,12 +473,16 @@ async function googleSub(env, cred) {
 const gHash = (sub) => sha('google|' + sub);
 
 // 새 회원 만들기 (닉네임 가입·구글 가입 공통). key 가 없으면 비밀번호 없는 회원.
-async function createUser(d, nick, key, lang, t) {
+async function createUser(d, nick, key, lang, t, loginId) {
   const salt = randHex(16), rec = key ? newRecovery() : null;
-  const r = await d.prepare('INSERT INTO users (nick, key_hash, salt, rec_hash, lang, created) VALUES (?, ?, ?, ?, ?, ?) RETURNING id')
-    .bind(nick, key ? await sha(salt + key) : '', salt, rec ? await sha(salt + normRec(rec)) : '', langOk(lang), t).first();
+  const r = await d.prepare('INSERT INTO users (nick, login_id, key_hash, salt, rec_hash, lang, created) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id')
+    .bind(nick, loginId || null, key ? await sha(salt + key) : '', salt, rec ? await sha(salt + normRec(rec)) : '', langOk(lang), t).first();
   return { id: r.id, rec };
 }
+// 같은 이름이 이미 있는지 (UNIQUE 오류가 어느 칸 때문인지 알려 주려고 먼저 본다)
+const idTaken = async (d, id, exceptUid) => !!(await d.prepare('SELECT 1 FROM users WHERE login_id = ? AND id != ?').bind(id, exceptUid || 0).first());
+const nickTaken = async (d, nick, exceptUid) => !!(await d.prepare('SELECT 1 FROM users WHERE nick = ? AND id != ?').bind(nick, exceptUid || 0).first());
+const NICK_GAP = 30 * 86400;   // 닉네임은 30일에 한 번 바꿀 수 있다
 const levelInfo = async (d, uid) => { const p = await profileRow(d, uid); return { lv: p.lv, pts: p.pts }; };
 
 export async function onRequestGet({ request, env, params }) {
@@ -472,13 +495,21 @@ export async function onRequestGet({ request, env, params }) {
     const u = await d.prepare('SELECT 1 FROM users WHERE nick = ?').bind(n).first();
     return out({ ok: true, free: !u });
   }
+  if (p[0] === 'id') {
+    if (!(await hit(d, 'nk:' + clientIp(request), 120, 3600))) return out({ ok: false, error: 'rate' }, 429);
+    const n = normId(new URL(request.url).searchParams.get('n'));
+    if (!idOk(n)) return out({ ok: true, free: false, bad: true });
+    return out({ ok: true, free: !(await idTaken(d, n)) });
+  }
   if (p[0] !== 'me') return out({ ok: false, error: 'not_found' }, 404);
   const u = await currentUser(request, d);
   if (!u) return out({ ok: false, error: 'login' }, 401, endCookies());
   const gain = await checkin(d, u.id);
   const pr = await profileRow(d, u.id);
-  const extra = await d.prepare("SELECT (SELECT key_hash FROM users WHERE id = ?1) != '' AS haspw, (SELECT COUNT(*) FROM idents WHERE user_id = ?1 AND provider = 'google') AS g").bind(u.id).first();
-  return out({ ok: true, nick: u.nick, created: u.created, status: u.status, level: { lv: pr.lv, pts: pr.pts }, google: !!extra.g, haspw: !!extra.haspw, gain });
+  const extra = await d.prepare("SELECT u.key_hash != '' AS haspw, u.login_id, u.nick_at, (SELECT COUNT(*) FROM idents WHERE user_id = ?1 AND provider = 'google') AS g FROM users u WHERE u.id = ?1").bind(u.id).first();
+  const nickNext = extra.nick_at ? extra.nick_at + NICK_GAP : 0;
+  return out({ ok: true, nick: u.nick, login_id: extra.login_id || null, created: u.created, status: u.status, level: { lv: pr.lv, pts: pr.pts }, google: !!extra.g, haspw: !!extra.haspw,
+    nick_next: nickNext > nowSec() ? nickNext : 0, gain });
 }
 
 export async function onRequestPost({ request, env, params }) {
@@ -495,11 +526,15 @@ export async function onRequestPost({ request, env, params }) {
     if ((await getSettings(d)).signup_open === '0') return out({ ok: false, error: 'closed' }, 403);
     const nick = String(b.nick || '').normalize('NFC').trim();
     if (!nickOk(nick) || (await nickBlocked(d, nick))) return out({ ok: false, error: 'nick_bad' }, 400);
+    const loginId = normId(b.id);
+    if (!idOk(loginId)) return out({ ok: false, error: 'id_bad' }, 400);
     if (!KEY_RE.test(b.key || '')) return out({ ok: false, error: 'bad_request' }, 400);
+    if (await idTaken(d, loginId)) return out({ ok: false, error: 'id_taken' }, 409);
+    if (await nickTaken(d, nick)) return out({ ok: false, error: 'nick_taken' }, 409);
     if (b.agree !== true) return out({ ok: false, error: 'agree' }, 400);
     if (Number(b.t0) < 2500) return out({ ok: false, error: 'rate' }, 429);   // 2.5초 안에 채운 양식은 로봇으로 본다
     try {
-      const u = await createUser(d, nick, b.key, b.lang, t);
+      const u = await createUser(d, nick, b.key, b.lang, t, loginId);
       const cookies = await startSession(d, u.id);
       const gain = await checkin(d, u.id);
       return out({ ok: true, nick, recovery: u.rec, gain, level: await levelInfo(d, u.id) }, 200, cookies);
@@ -510,9 +545,10 @@ export async function onRequestPost({ request, env, params }) {
   }
 
   if (p[0] === 'login') {
-    const nick = String(b.nick || '').normalize('NFC').trim();
-    if (!(await hit(d, 'li:' + ip, 30, 3600)) || !(await hit(d, 'ln:' + nick.toLowerCase(), 12, 3600))) return out({ ok: false, error: 'rate' }, 429);
-    const u = await d.prepare("SELECT id, nick, key_hash, salt, status FROM users WHERE nick = ? AND status != 'deleted'").bind(nick).first();
+    const lid = String(b.id || b.nick || '').normalize('NFC').trim();
+    if (!lid || lid.length > 40) return out({ ok: false, error: 'login' }, 401);
+    if (!(await hit(d, 'li:' + ip, 30, 3600)) || !(await hit(d, 'ln:' + lid.toLowerCase(), 12, 3600))) return out({ ok: false, error: 'rate' }, 429);
+    const u = await d.prepare("SELECT id, nick, key_hash, salt, status FROM users WHERE login_id = ? AND status != 'deleted'").bind(lid).first();
     if (!u || !u.key_hash || !KEY_RE.test(b.key || '') || !sameKey(await sha(u.salt + b.key), u.key_hash)) return out({ ok: false, error: 'login' }, 401);
     const cookies = await startSession(d, u.id);
     return out({ ok: true, nick: u.nick, gain: await checkin(d, u.id), level: await levelInfo(d, u.id) }, 200, cookies);
@@ -575,8 +611,8 @@ export async function onRequestPost({ request, env, params }) {
 
   if (p[0] === 'recover') {
     if (!(await hit(d, 'rc:' + ip, 10, 3600))) return out({ ok: false, error: 'rate' }, 429);
-    const nick = String(b.nick || '').normalize('NFC').trim();
-    const u = await d.prepare("SELECT id, nick, salt, rec_hash FROM users WHERE nick = ? AND status != 'deleted'").bind(nick).first();
+    const lid = String(b.id || b.nick || '').normalize('NFC').trim().slice(0, 40);
+    const u = await d.prepare("SELECT id, nick, salt, rec_hash FROM users WHERE login_id = ? AND status != 'deleted'").bind(lid).first();
     if (!u || !u.rec_hash || !KEY_RE.test(b.newkey || '') || !sameKey(await sha(u.salt + normRec(b.code)), u.rec_hash)) return out({ ok: false, error: 'code' }, 400);
     const rec = newRecovery();
     await d.batch([
@@ -589,17 +625,22 @@ export async function onRequestPost({ request, env, params }) {
   // 아래는 로그인한 사람만
   const me = await currentUser(request, d);
   if (!me) return out({ ok: false, error: 'login' }, 401, endCookies());
-  const full = await d.prepare('SELECT key_hash, salt FROM users WHERE id = ?').bind(me.id).first();
+  const full = await d.prepare('SELECT key_hash, salt, login_id, nick_at FROM users WHERE id = ?').bind(me.id).first();
   if (!(await hit(d, 'pw:' + me.id, 10, 3600))) return out({ ok: false, error: 'rate' }, 429);
   const nopw = !full.key_hash;
   const okKey = !nopw && KEY_RE.test(b.key || '') && sameKey(await sha(full.salt + b.key), full.key_hash);
 
   if (p[0] === 'password') {
     if (!KEY_RE.test(b.newkey || '')) return out({ ok: false, error: 'bad_request' }, 400);
-    if (nopw) {   // 구글로만 가입한 회원이 비밀번호를 처음 정한다 → 복구 코드도 새로 준다
+    if (nopw) {   // 구글로만 가입한 회원이 로그인 아이디와 비밀번호를 처음 정한다 → 복구 코드도 새로 준다
+      const loginId = full.login_id || normId(b.id);
+      if (!full.login_id) {
+        if (!idOk(loginId)) return out({ ok: false, error: 'id_bad' }, 400);
+        if (await idTaken(d, loginId, me.id)) return out({ ok: false, error: 'id_taken' }, 409);
+      }
       const rec = newRecovery();
-      await d.prepare('UPDATE users SET key_hash = ?, rec_hash = ? WHERE id = ?').bind(await sha(full.salt + b.newkey), await sha(full.salt + normRec(rec)), me.id).run();
-      return out({ ok: true, recovery: rec });
+      await d.prepare('UPDATE users SET login_id = ?, key_hash = ?, rec_hash = ? WHERE id = ?').bind(loginId, await sha(full.salt + b.newkey), await sha(full.salt + normRec(rec)), me.id).run();
+      return out({ ok: true, recovery: rec, login_id: loginId });
     }
     if (!okKey) return out({ ok: false, error: 'login' }, 401);
     await d.batch([
@@ -607,6 +648,16 @@ export async function onRequestPost({ request, env, params }) {
       d.prepare('DELETE FROM sessions WHERE user_id = ? AND token_hash != ?').bind(me.id, me.token_hash),
     ]);
     return out({ ok: true });
+  }
+
+  if (p[0] === 'rename') {
+    const nick = String(b.nick || '').normalize('NFC').trim();
+    if (nick === me.nick) return out({ ok: true, nick });
+    if (full.nick_at && full.nick_at + NICK_GAP > nowSec()) return out({ ok: false, error: 'nick_wait', next: full.nick_at + NICK_GAP }, 429);
+    if (!nickOk(nick) || (await nickBlocked(d, nick))) return out({ ok: false, error: 'nick_bad' }, 400);
+    if (await nickTaken(d, nick, me.id)) return out({ ok: false, error: 'nick_taken' }, 409);
+    await d.prepare('UPDATE users SET nick = ?, nick_at = ? WHERE id = ?').bind(nick, nowSec(), me.id).run();
+    return out({ ok: true, nick });
   }
 
   if (p[0] === 'delete') {

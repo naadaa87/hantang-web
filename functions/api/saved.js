@@ -52,7 +52,19 @@ let hcReady = false;
 async function hcDb(env) {
   const d = env.HANTANG_DB;
   if (!d) return null;
-  if (!hcReady) { await d.batch(HC_SCHEMA.map((s) => d.prepare(s))); hcReady = true; }
+  if (!hcReady) {
+    await d.batch(HC_SCHEMA.map((s) => d.prepare(s)));
+    // 2026-12-04: 로그인 아이디(login_id)를 닉네임과 분리. 기존 회원은 지금 닉네임을 그대로 아이디로 옮긴다
+    // (비밀번호는 브라우저에서 '아이디 소문자'로 늘리므로, 아이디 = 예전 닉네임이면 예전 비밀번호가 그대로 맞는다).
+    for (const m of ['ALTER TABLE users ADD COLUMN login_id TEXT COLLATE NOCASE', 'ALTER TABLE users ADD COLUMN nick_at INTEGER']) {
+      try { await d.prepare(m).run(); } catch (e) { /* 이미 있음 */ }
+    }
+    await d.batch([
+      d.prepare('CREATE UNIQUE INDEX IF NOT EXISTS users_login ON users(login_id)'),
+      d.prepare("UPDATE OR IGNORE users SET login_id = nick WHERE login_id IS NULL AND key_hash != '' AND status != 'deleted'"),
+    ]);
+    hcReady = true;
+  }
   return d;
 }
 
@@ -105,6 +117,11 @@ async function hit(d, k, limit, windowSec) {
 }
 
 const RESERVED = /admin|hantang|한탕|운영자|관리자|manager|moderator|official|anonymous|익명|匿名|ẩn danh|ไม่ระบุชื่อ|аноним|deleted|system/i;
+// 로그인 아이디: 영문 소문자로 시작, 소문자·숫자·_.- 4~20자. 다른 회원에게는 보이지 않는다.
+function idOk(n) {
+  return typeof n === 'string' && /^[a-z0-9][a-z0-9._-]{3,19}$/.test(n) && !RESERVED.test(n);
+}
+const normId = (v) => String(v || '').normalize('NFC').trim().toLowerCase().slice(0, 40);
 function nickOk(n) {
   return typeof n === 'string' && /^[\p{L}\p{M}\p{N}_.\-]{2,20}$/u.test(n) && !RESERVED.test(n);
 }
@@ -402,7 +419,7 @@ async function adminLog(d, who, action, kind, target, label, detail) {
 // 회원 탈퇴(본인·관리자 공통): 글·후기는 '탈퇴한 회원'으로 남기고 로그인 정보·찜·구글 연결·점수·관리 메모는 지운다
 async function deleteUserData(d, uid) {
   await d.batch([
-    d.prepare("UPDATE users SET status = 'deleted', nick = ?, key_hash = '', rec_hash = '' WHERE id = ?").bind('deleted-' + uid + '-' + randHex(3), uid),
+    d.prepare("UPDATE users SET status = 'deleted', nick = ?, login_id = NULL, key_hash = '', rec_hash = '' WHERE id = ?").bind('deleted-' + uid + '-' + randHex(3), uid),
     d.prepare('DELETE FROM sessions WHERE user_id = ?').bind(uid),
     d.prepare('DELETE FROM saved WHERE user_id = ?').bind(uid),
     d.prepare('DELETE FROM likes WHERE user_id = ?').bind(uid),

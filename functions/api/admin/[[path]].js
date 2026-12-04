@@ -153,7 +153,19 @@ let hcReady = false;
 async function hcDb(env) {
   const d = env.HANTANG_DB;
   if (!d) return null;
-  if (!hcReady) { await d.batch(HC_SCHEMA.map((s) => d.prepare(s))); hcReady = true; }
+  if (!hcReady) {
+    await d.batch(HC_SCHEMA.map((s) => d.prepare(s)));
+    // 2026-12-04: 로그인 아이디(login_id)를 닉네임과 분리. 기존 회원은 지금 닉네임을 그대로 아이디로 옮긴다
+    // (비밀번호는 브라우저에서 '아이디 소문자'로 늘리므로, 아이디 = 예전 닉네임이면 예전 비밀번호가 그대로 맞는다).
+    for (const m of ['ALTER TABLE users ADD COLUMN login_id TEXT COLLATE NOCASE', 'ALTER TABLE users ADD COLUMN nick_at INTEGER']) {
+      try { await d.prepare(m).run(); } catch (e) { /* 이미 있음 */ }
+    }
+    await d.batch([
+      d.prepare('CREATE UNIQUE INDEX IF NOT EXISTS users_login ON users(login_id)'),
+      d.prepare("UPDATE OR IGNORE users SET login_id = nick WHERE login_id IS NULL AND key_hash != '' AND status != 'deleted'"),
+    ]);
+    hcReady = true;
+  }
   return d;
 }
 
@@ -206,6 +218,11 @@ async function hit(d, k, limit, windowSec) {
 }
 
 const RESERVED = /admin|hantang|한탕|운영자|관리자|manager|moderator|official|anonymous|익명|匿名|ẩn danh|ไม่ระบุชื่อ|аноним|deleted|system/i;
+// 로그인 아이디: 영문 소문자로 시작, 소문자·숫자·_.- 4~20자. 다른 회원에게는 보이지 않는다.
+function idOk(n) {
+  return typeof n === 'string' && /^[a-z0-9][a-z0-9._-]{3,19}$/.test(n) && !RESERVED.test(n);
+}
+const normId = (v) => String(v || '').normalize('NFC').trim().toLowerCase().slice(0, 40);
 function nickOk(n) {
   return typeof n === 'string' && /^[\p{L}\p{M}\p{N}_.\-]{2,20}$/u.test(n) && !RESERVED.test(n);
 }
@@ -503,7 +520,7 @@ async function adminLog(d, who, action, kind, target, label, detail) {
 // 회원 탈퇴(본인·관리자 공통): 글·후기는 '탈퇴한 회원'으로 남기고 로그인 정보·찜·구글 연결·점수·관리 메모는 지운다
 async function deleteUserData(d, uid) {
   await d.batch([
-    d.prepare("UPDATE users SET status = 'deleted', nick = ?, key_hash = '', rec_hash = '' WHERE id = ?").bind('deleted-' + uid + '-' + randHex(3), uid),
+    d.prepare("UPDATE users SET status = 'deleted', nick = ?, login_id = NULL, key_hash = '', rec_hash = '' WHERE id = ?").bind('deleted-' + uid + '-' + randHex(3), uid),
     d.prepare('DELETE FROM sessions WHERE user_id = ?').bind(uid),
     d.prepare('DELETE FROM saved WHERE user_id = ?').bind(uid),
     d.prepare('DELETE FROM likes WHERE user_id = ?').bind(uid),
@@ -820,7 +837,7 @@ async function members(request, env, method, sub) {
       if (status === 'active') where.push("u.status != 'deleted'"); else if (['ok', 'banned', 'deleted'].includes(status)) { where.push('u.status = ?'); args.push(status); }
       const term = String(q.get('q') || '').normalize('NFC').trim().slice(0, 40);
       if (/^#\d+$/.test(term)) { where.push('u.id = ?'); args.push(parseInt(term.slice(1), 10)); }
-      else if (term) { where.push("u.nick LIKE ? ESCAPE '\\'"); args.push('%' + likeEsc(term) + '%'); }
+      else if (term) { where.push("(u.nick LIKE ? ESCAPE '\\' OR u.login_id LIKE ? ESCAPE '\\')"); args.push('%' + likeEsc(term) + '%', '%' + likeEsc(term) + '%'); }
       const via = q.get('via');
       if (via === 'google') where.push('EXISTS (SELECT 1 FROM idents i WHERE i.user_id = u.id)');
       else if (via === 'pw') where.push("u.key_hash != '' AND NOT EXISTS (SELECT 1 FROM idents i WHERE i.user_id = u.id)");
@@ -857,7 +874,7 @@ async function members(request, env, method, sub) {
     if (sub === 'user') {
       const id = parseInt(q.get('id') || '', 10);
       if (!(id > 0)) return json({ ok: false, error: 'bad_id' }, 400);
-      const u = await one(`SELECT id, nick, status, lang, created, (key_hash != '') AS haspw, (rec_hash != '') AS hasrec FROM users WHERE id = ?`, id);
+      const u = await one(`SELECT id, nick, login_id, nick_at, status, lang, created, (key_hash != '') AS haspw, (rec_hash != '') AS hasrec FROM users WHERE id = ?`, id);
       if (!u.id) return json({ ok: false, error: 'not_found' }, 404);
       const gid = await one('SELECT created FROM idents WHERE user_id = ? LIMIT 1', id);
       const pr = u.status === 'deleted' ? null : await profileRow(d, id);
@@ -922,7 +939,7 @@ async function members(request, env, method, sub) {
 
   const id = parseInt(b.id, 10);
   if (!(id > 0)) return json({ ok: false, error: 'bad_id' }, 400);
-  const u = await one('SELECT id, nick, status, key_hash, salt FROM users WHERE id = ?', id);
+  const u = await one('SELECT id, nick, login_id, status, key_hash, salt FROM users WHERE id = ?', id);
   if (!u.id) return json({ ok: false, error: 'not_found' }, 404);
   if (u.status === 'deleted' && b.op !== 'note') return json({ ok: false, error: 'deleted' }, 400);
   const log = (action, detail) => adminLog(d, who, action, 'user', id, u.nick, detail);
@@ -967,27 +984,23 @@ async function members(request, env, method, sub) {
     return json({ ok: true, total: g && g.total, lv: g && g.lv });
   }
   if (b.op === 'rename') {
-    // 비밀번호는 브라우저에서 닉네임과 함께 늘리므로, 닉네임을 바꾸면 예전 비밀번호로는 로그인할 수 없다.
-    // → 비밀번호를 비우고 새 복구 코드를 만들어 관리자에게 한 번만 보여 준다(회원에게 전달). 구글 연결 회원은 구글로 바로 로그인 가능.
+    // 로그인 아이디와 비밀번호는 그대로 두고 닉네임만 바꾼다 (2026-12-04 아이디·닉네임 분리 이후)
     const nick = String(b.nick || '').normalize('NFC').trim();
     if (!nickOk(nick)) return json({ ok: false, error: 'nick_bad' }, 400);
     if (nick === u.nick) return json({ ok: false, error: 'same' }, 400);
     const taken = await one('SELECT id FROM users WHERE nick = ? AND id != ?', nick, id);
     if (taken.id) return json({ ok: false, error: 'nick_taken' }, 409);
-    let rec = null;
-    if (u.key_hash) {
-      rec = newRecovery();
-      await d.prepare("UPDATE users SET nick = ?, key_hash = '', rec_hash = ? WHERE id = ?").bind(nick, await sha(u.salt + normRec(rec)), id).run();
-    } else await d.prepare('UPDATE users SET nick = ? WHERE id = ?').bind(nick, id).run();
+    await d.prepare('UPDATE users SET nick = ? WHERE id = ?').bind(nick, id).run();
     await adminLog(d, who, 'rename', 'user', id, nick, u.nick + ' → ' + nick);
-    return json({ ok: true, nick, recovery: rec });
+    return json({ ok: true, nick });
   }
   if (b.op === 'recovery') {
     // 비밀번호와 복구 코드를 모두 잃어버린 회원이 본인임을 확인해 준 경우에만 (확인 방법은 운영 원칙에 따라)
+    if (!u.login_id) return json({ ok: false, error: 'no_id' }, 400);   // 구글로만 가입해 아이디가 없는 회원은 구글로 로그인
     const rec = newRecovery();
     await d.prepare('UPDATE users SET rec_hash = ? WHERE id = ?').bind(await sha(u.salt + normRec(rec)), id).run();
     await log('recovery');
-    return json({ ok: true, recovery: rec });
+    return json({ ok: true, recovery: rec, login_id: u.login_id });
   }
   if (b.op === 'logout') {
     const r = await d.prepare('DELETE FROM sessions WHERE user_id = ?').bind(id).run();

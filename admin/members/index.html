@@ -157,7 +157,7 @@ body.staff .owner-only{display:none!important}
   <section class="pane" id="p-overview"><p class="note">불러오는 중…</p></section>
   <section class="pane" id="p-list" hidden>
     <div class="filters">
-      <form class="grow" id="fSearch"><input class="in" id="fq" type="search" placeholder="닉네임 일부 또는 #회원번호" autocomplete="off"></form>
+      <form class="grow" id="fSearch"><input class="in" id="fq" type="search" placeholder="닉네임·아이디 일부 또는 #회원번호" autocomplete="off"></form>
       <select class="in" id="fstatus"><option value="active">탈퇴 제외 전체</option><option value="ok">정상</option><option value="banned">이용 정지</option><option value="deleted">탈퇴</option></select>
       <select class="in" id="fvia"><option value="">가입 방식 전체</option><option value="pw">닉네임만</option><option value="google">구글 연결</option><option value="both">구글+비밀번호</option></select>
       <select class="in" id="flv"><option value="">등급 전체</option></select>
@@ -243,7 +243,7 @@ body.staff .owner-only{display:none!important}
   function stChip(s){return s==='banned'?'<span class="chip red">정지</span>':s==='deleted'?'<span class="chip">탈퇴</span>':'<span class="chip green">정상</span>'}
   function viaText(r){return r.google?(r.haspw?'구글+비밀번호':'구글'):'닉네임'}
   function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},3200)}
-  function errMsg(j){return {owner_only:'총관리자만 할 수 있는 작업입니다.',nick_bad:'닉네임 규칙에 맞지 않습니다 (2~20자 글자·숫자·_.-, 사칭 단어 금지).',nick_taken:'이미 쓰는 닉네임입니다.',same:'지금 닉네임과 같습니다.',confirm:'확인용 닉네임이 맞지 않습니다.',pts:'점수를 숫자로 넣어 주세요 (±10,000 이내).',nicks:'닉네임을 넣어 주세요.',deleted:'탈퇴한 회원입니다.',forbidden:'관리자 인증이 필요합니다.',not_configured:'D1 연결(HANTANG_DB)이 필요합니다.'}[j.error]||('처리하지 못했습니다 ('+(j.error||j._status)+')')}
+  function errMsg(j){return {owner_only:'총관리자만 할 수 있는 작업입니다.',nick_bad:'닉네임 규칙에 맞지 않습니다 (2~20자 글자·숫자·_.-, 사칭 단어 금지).',nick_taken:'이미 쓰는 닉네임입니다.',same:'지금 닉네임과 같습니다.',confirm:'확인용 닉네임이 맞지 않습니다.',pts:'점수를 숫자로 넣어 주세요 (±10,000 이내).',nicks:'닉네임을 넣어 주세요.',deleted:'탈퇴한 회원입니다.',no_id:'로그인 아이디가 없는 회원(구글 전용)입니다.',forbidden:'관리자 인증이 필요합니다.',not_configured:'D1 연결(HANTANG_DB)이 필요합니다.'}[j.error]||('처리하지 못했습니다 ('+(j.error||j._status)+')')}
   function get(path){return fetch(API+path,{credentials:'same-origin'}).then(function(r){return r.json().then(function(j){j._status=r.status;return j},function(){return {ok:false,error:'net',_status:r.status}})},function(){return {ok:false,error:'net'}})}
   function post(path,body){return fetch(API+path,{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){j._status=r.status;return j},function(){return {ok:false,error:'net',_status:r.status}})},function(){return {ok:false,error:'net'}})}
   function fail(el,j){el.innerHTML='<div class="lock"><b>열 수 없습니다 ('+esc(j.why||j.what||j.error||j._status)+')</b><p class="note">Cloudflare Zero Trust Access 로그인과 D1 연결(HANTANG_DB)을 확인해 주세요. README 의 ‘업주 등록 기능 설정’과 ‘회원·후기·게시판 기능 켜기’에 순서가 있습니다.</p></div>'}
@@ -365,7 +365,8 @@ body.staff .owner-only{display:none!important}
     var h='<div class="dr-top"><h2>'+(p?LV_E[p.lv-1]+' ':'')+esc(u.nick)+' <span class="chip">#'+u.id+'</span>'+stChip(u.status)+'</h2><button class="x" type="button" aria-label="닫기">×</button></div>';
     if(u.status==='banned') h+='<div class="banbox"><b>이용 정지 중</b> · '+(ad.ban_until?dt(ad.ban_until)+'까지 (그 뒤 자동 해제)':'기간 없음')+(ad.ban_reason?' · 사유: '+esc(ad.ban_reason):'')+'</div>';
     h+='<div class="facts">'
-      +'<div class="fact"><div class="l">가입</div><div class="v">'+dt(u.created)+'</div></div>'
+      +'<div class="fact"><div class="l">로그인 아이디</div><div class="v">'+(u.login_id?esc(u.login_id):'없음 (구글로만 로그인)')+'</div></div>'
+      +'<div class="fact"><div class="l">가입</div><div class="v">'+dt(u.created)+(u.nick_at?'<div class="note" style="font-weight:500;font-size:12px">닉네임 변경 '+day(u.nick_at)+'</div>':'')+'</div></div>'
       +'<div class="fact"><div class="l">가입 방식</div><div class="v">'+(u.google?'구글':'닉네임')+(u.google&&u.haspw?' + 비밀번호':'')+(!u.google&&!u.haspw&&!del?' (비밀번호 없음)':'')+'</div></div>'
       +'<div class="fact"><div class="l">언어</div><div class="v">'+esc(LANGS[u.lang]||u.lang||'—')+'</div></div>'
       +'<div class="fact"><div class="l">마지막 방문</div><div class="v">'+esc(p&&p.last_day||'—')+'</div></div>'
@@ -385,8 +386,8 @@ body.staff .owner-only{display:none!important}
           :'<div class="act danger"><b>이용 정지</b><p>바로 로그아웃되고, 기간 동안 글·후기·댓글을 쓸 수 없습니다. 기간이 끝나면 저절로 풀립니다.</p><div class="row"><select class="in" id="banDays"><option value="3">3일</option><option value="7" selected>7일</option><option value="30">30일</option><option value="90">90일</option><option value="0">기간 없음</option></select><input class="in" id="banWhy" maxlength="200" placeholder="사유 (관리 기록에 남음)"></div><div class="row"><button class="btn sm warn" data-op="ban" type="button">정지하기</button></div></div>')
         +'<div class="act"><b>점수 조정</b><p>이벤트 보너스나 부정 사용 차감. 회원 점수 기록에 사유가 보입니다.</p><div class="row"><input class="in" id="ptN" type="number" placeholder="예: 50 또는 -30" style="flex:0 1 130px"><input class="in" id="ptWhy" maxlength="120" placeholder="사유"></div><div class="row"><button class="btn sm" data-op="points" type="button">적용</button></div></div>'
         +'<div class="act"><b>글·후기·댓글 한꺼번에</b><p>도배·광고 계정 정리용. 지우지 않고 가리기만 하므로 되돌릴 수 있습니다.</p><div class="row"><button class="btn sm ghost" data-op="hide_all" type="button">모두 가리기</button><button class="btn sm ghost" data-op="show_all" type="button">가린 것 다시 보이기</button></div></div>'
-        +'<div class="act"><b>닉네임 바꾸기</b><p>부적절한 닉네임 정리용. 비밀번호가 닉네임과 묶여 있어 새 복구 코드가 나오며, 회원에게 전달해야 합니다.</p><div class="row"><input class="in" id="newNick" maxlength="20" placeholder="새 닉네임"><button class="btn sm ghost" data-op="rename" type="button">바꾸기</button></div></div>'
-        +'<div class="act"><b>복구 코드 새로 발급</b><p>비밀번호와 복구 코드를 모두 잃어버린 회원의 본인 확인을 마친 뒤에만 씁니다.</p><div class="row"><button class="btn sm ghost" data-op="recovery" type="button">발급하기</button></div></div>'
+        +'<div class="act"><b>닉네임 바꾸기</b><p>부적절한 닉네임 정리용. 로그인 아이디와 비밀번호는 그대로라 회원은 평소처럼 로그인합니다.</p><div class="row"><input class="in" id="newNick" maxlength="20" placeholder="새 닉네임"><button class="btn sm ghost" data-op="rename" type="button">바꾸기</button></div></div>'
+        +'<div class="act"><b>복구 코드 새로 발급</b><p>비밀번호와 복구 코드를 모두 잃어버린 회원의 본인 확인을 마친 뒤에만 씁니다.'+(u.login_id?'':' 이 회원은 아이디 없이 구글로만 로그인하므로 필요 없습니다.')+'</p><div class="row"><button class="btn sm ghost" data-op="recovery" type="button"'+(u.login_id?'':' disabled')+'>발급하기</button></div></div>'
         +'<div class="act"><b>로그아웃·순위표</b><p>모든 기기에서 로그아웃시키거나, 순위표에서 이 회원을 숨깁니다.</p><div class="row"><button class="btn sm ghost" data-op="logout" type="button">모든 기기 로그아웃</button><button class="btn sm ghost" data-op="rank_hide" data-on="'+(p&&p.hide_rank?0:1)+'" type="button">'+(p&&p.hide_rank?'순위표에 다시 보이기':'순위표에서 숨기기')+'</button></div></div>'
         +'<div class="act danger"><b>탈퇴 처리</b><p>로그인 정보·찜·점수·구글 연결을 지웁니다. 글·후기는 \'탈퇴한 회원\'으로 남습니다. 되돌릴 수 없습니다.</p><div class="row"><input class="in" id="delConfirm" placeholder="확인: 닉네임 그대로 입력"><button class="btn sm warn" data-op="delete" type="button">탈퇴 처리</button></div></div>'
         +'</div><div id="codeOut"></div></div>';
@@ -413,7 +414,7 @@ body.staff .owner-only{display:none!important}
     else if(op==='points'){body.pts=parseInt($('#ptN').value,10);body.note=$('#ptWhy').value;if(!body.pts){toast('점수를 숫자로 넣어 주세요.');return}if(!confirm((body.pts>0?'+':'')+body.pts+'점을 적용할까요?'))return}
     else if(op==='hide_all'){if(!confirm('이 회원의 글·후기·댓글을 모두 가릴까요? (나중에 다시 보이게 할 수 있습니다)'))return}
     else if(op==='show_all'){if(!confirm('가려진 글·후기·댓글을 모두 다시 보이게 할까요?'))return}
-    else if(op==='rename'){body.nick=$('#newNick').value.trim();if(!body.nick){toast('새 닉네임을 넣어 주세요.');return}if(!confirm(u.nick+' → '+body.nick+' 으로 바꿀까요? 기존 비밀번호로는 로그인할 수 없게 됩니다.'))return}
+    else if(op==='rename'){body.nick=$('#newNick').value.trim();if(!body.nick){toast('새 닉네임을 넣어 주세요.');return}if(!confirm(u.nick+' → '+body.nick+' 으로 바꿀까요? 로그인 아이디와 비밀번호는 그대로입니다.'))return}
     else if(op==='recovery'){if(!confirm('본인 확인을 마쳤나요? 새 복구 코드를 발급하면 예전 복구 코드는 쓸 수 없습니다.'))return}
     else if(op==='logout'){if(!confirm('모든 기기에서 로그아웃시킬까요?'))return}
     else if(op==='rank_hide'){body.on=b.dataset.on==='1'}
@@ -421,7 +422,7 @@ body.staff .owner-only{display:none!important}
     b.disabled=true;
     post('',body).then(function(r){b.disabled=false;
       if(!r.ok){toast(errMsg(r));return}
-      if(r.recovery){var box=$('#codeOut');box.innerHTML='<div class="sec"><h3>새 복구 코드 — 지금 한 번만 보입니다</h3><div class="code">'+esc(r.recovery)+'</div><p class="note">회원에게 이 코드를 전달하세요. 회원은 로그인 화면의 \'비밀번호를 잊었어요\'에서 '+(op==='rename'?'새 닉네임 <b>'+esc(r.nick)+'</b>':'닉네임')+'과 이 코드로 새 비밀번호를 정할 수 있습니다.</p></div>';box.scrollIntoView({block:'center'});toast('처리했습니다.');if(op==='rename'){var t2=drIn.querySelector('.dr-top h2');if(t2)t2.innerHTML=t2.innerHTML.replace(esc(u.nick),esc(r.nick));u.nick=r.nick}if(loaded.list)list();return}
+      if(r.recovery){var box=$('#codeOut');box.innerHTML='<div class="sec"><h3>새 복구 코드 — 지금 한 번만 보입니다</h3><div class="code">'+esc(r.recovery)+'</div><p class="note">회원에게 이 코드를 전달하세요. 회원은 로그인 화면의 \'비밀번호를 잊었어요\'에서 아이디 <b>'+esc(r.login_id||'')+'</b>와 이 코드로 새 비밀번호를 정할 수 있습니다.</p></div>';box.scrollIntoView({block:'center'});toast('처리했습니다.');if(op==='rename'){var t2=drIn.querySelector('.dr-top h2');if(t2)t2.innerHTML=t2.innerHTML.replace(esc(u.nick),esc(r.nick));u.nick=r.nick}if(loaded.list)list();return}
       toast(op==='delete'?'탈퇴 처리했습니다.':'처리했습니다.'+(r.changed!=null?' ('+r.changed+'건)':''));
       if(op==='delete'){dr.close();if(loaded.list)list();return}
       openUser(u.id);if(loaded.list)list();
