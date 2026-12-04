@@ -1,0 +1,18 @@
+{
+  "pillar": "spot",
+  "related": ["regions", "rooms", "tattoos", "prices-hours"],
+  "sources": [
+    {"title": "Spa Land Centum City (스파랜드 센텀시티)", "url": "https://ktriptips.com/eng/tourspot/1000306", "note": "K-Trip Tips에 실린 한국관광공사 관광정보(영문), 2026-11-11 수정"},
+    {"title": "스파랜드 센텀시티", "url": "https://www.ktriptips.com/kor/tourspot/702551", "note": "K-Trip Tips에 실린 한국관광공사 관광정보, 2026-05-12 수정"},
+    {"title": "美 CNN, 부산 찜질방 집중 조명... \"한국서만 경험할 수 있는 특별한 경험\"", "url": "https://www.insight.co.kr/news/568533", "note": "인사이트, 2026-08-17"},
+    {"title": "신세계백화점 \"부산 '롯데 센텀시티점' 전격 인수\"", "url": "https://www.khan.co.kr/article/202610291503001", "note": "경향신문, 2026-10-29 (2009년 개점한 신세계 센텀시티와 스파랜드 언급)"},
+    {"title": "신세계 센텀시티 그랜드 오픈", "url": "https://www.busan.com/view/busan/view.php?code=20090303000137", "note": "부산일보, 2009-03-03"},
+    {"title": "신세계 센텀시티 세계 최대 백화점으로 기네스북 등재", "url": "https://www.segye.com/newsView/20090628001497", "note": "세계일보, 2009-06-28"},
+    {"title": "신세계 센텀시티엔 □□□가 있다", "url": "https://www.mt.co.kr/living/2009/02/26/2009022610132547457", "note": "머니투데이, 2009-02-26"},
+    {"title": "세계 최대백화점 센텀시티점 10주년 맞아, \"국내 넘어 글로벌 관광허브 도약\"", "url": "https://www.ajunews.com/view/20190305174621975", "note": "아주경제, 2019-03-06"},
+    {"title": "SpaLand Centum City Ticket in Busan", "url": "https://www.klook.com/en-US/activity/33180-spa-land-centum-city-ticket-busan/", "note": "Klook(예매 플랫폼 판매 페이지, 보조 자료), 2026-12 확인 (겨울 연장 영업·4시간 제한·초과 요금·출생 연도 기준·문신·짐 보관)"},
+    {"title": "스파랜드 부산 입장권 | 신세계 센텀시티", "url": "https://pelago.com/ko/activity/pq4ta-busan-spa-land-centum-city-ticket-busan", "note": "Pelago(예매 플랫폼 판매 페이지, 보조 자료), 2026-12 확인 (초과 요금·6시간 연장 조건·수영복·휴대전화·문신·신분증)"},
+    {"title": "Busan Centum City Spaland Discount Ticket", "url": "https://www.trazy.com/experience/detail/busan-spaland-centum-city-discount-ticket", "note": "Trazy(예매 플랫폼 판매 페이지, 보조 자료), 2026-12 확인 (초과 요금 3,000원·월 1회 휴점 서술)"},
+    {"title": "부산 신세계 센텀시티 스파랜드 4시간 이용권 (외국인 전용)", "url": "https://www.waug.com/ko/activities/176051", "note": "와그(예매 플랫폼 판매 페이지, 보조 자료), 2026-12 확인 (입장 후 4시간·1층 입구 위치)"}
+  ]
+}
