@@ -3,6 +3,7 @@
 
 하는 일 (여러 번 돌려도 결과는 같다)
   1) 가이드 15편의 검색용 제목(<title>, og:title, twitter:title)을 titles.json 대로 맞춘다. 본문 제목(h1)은 그대로.
+  2-1) 지점 상세 아래에 같은 시·도의 가까운 지점(최대 6곳)과 가기 전에 읽을 가이드 3편 링크를 붙인다.
   2) 지점 상세(84곳), 관광지 주변(25곳), 지역 목록(16곳) 페이지 아래에 '자주 묻는 질문'을 붙인다.
      답은 그 페이지에 이미 있는 사실(요금·영업시간·문신 규정·가는 길, 거리·종류별 수, 구별 수)만 옮긴다.
      같은 내용을 FAQPage 구조화 데이터로도 넣어 검색엔진·AI 답변이 읽기 쉽게 한다.
@@ -352,6 +353,137 @@ def kind_of(sub):
     return parts[1] if len(parts) > 1 else ''
 
 
+# ─────────────────── 2-1) 지점 상세: 가까운 다른 지점 · 가기 전에 읽을 가이드 ───────────────────
+# 지점 페이지끼리 서로 이어 주는 링크가 없어서 검색엔진이 지점 페이지를 따로 떨어진 얇은 페이지로 보기 쉽다.
+# 같은 시·도의 다른 지점(같은 구·시·군 먼저, 좌표가 둘 다 있으면 가까운 순)과 종류에 맞는 가이드 3편을 붙인다.
+# 거리는 두 곳 모두 페이지에 좌표가 있을 때만 적는다(직선거리).
+REL = {
+ 'en': dict(h='Bathhouses close to {n}', note='Distances are in a straight line from {n}; walking routes are longer.', before='Before you go', km='{d} km', dot='.'),
+ 'ja': dict(h='{n}の近くの施設', note='距離は{n}からの直線距離です。実際の道のりはもう少し長くなります。', before='行く前に', km='{d} km', dot='.'),
+ 'zh-hant': dict(h='{n}附近的澡堂', note='距離是從{n}算起的直線距離，實際走路會更遠。', before='出發前先看', km='{d} 公里', dot='.'),
+ 'zh-hans': dict(h='{n}附近的澡堂', note='距离是从{n}算起的直线距离，实际步行会更远。', before='出发前先看', km='{d} 公里', dot='.'),
+ 'vi': dict(h='Nhà tắm gần {n}', note='Khoảng cách tính theo đường thẳng từ {n}; đường đi bộ thực tế sẽ xa hơn.', before='Trước khi đi', km='{d} km', dot=','),
+ 'th': dict(h='โรงอาบน้ำใกล้ {n}', note='ระยะทางวัดเป็นเส้นตรงจาก {n} เส้นทางเดินจริงจะไกลกว่านี้', before='อ่านก่อนไป', km='{d} กม.', dot='.'),
+ 'ru': dict(h='Бани рядом: {n}', note='Расстояние от {n} указано по прямой, пешком путь будет длиннее.', before='Перед походом', km='{d} км', dot=','),
+ 'ko': dict(h='{n} 근처의 다른 시설', note='거리는 {n}에서 잰 직선거리입니다. 실제로 걷는 길은 더 깁니다.', before='가기 전에', km='{d}km', dot='.'),
+}
+REL_CSS = ('<style data-seorel>'
+           '.srel{margin-top:44px}.srel h2{font-size:22px;margin:0}.srel-n{font-size:13px;color:var(--mute);margin:6px 0 0}'
+           '.srel-l{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}'
+           '.srel-l a{display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;color:var(--ink);min-width:0}'
+           '.srel-l a:hover{border-color:var(--blue)}.srel-l b{font-size:15px;line-height:1.35;word-break:keep-all}.srel-l .nko{display:inline-block;color:var(--blue);font-size:13.5px;margin-left:5px}'
+           '.srel-l small{display:block;font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.5}'
+           '.srel-g{margin-top:16px;font-size:14px;color:var(--mute);line-height:1.8}.srel-g b{color:var(--ink);margin-right:6px}.srel-g a{color:var(--blue);font-weight:700}'
+           '@media (max-width:700px){.srel-l{grid-template-columns:1fr}}</style>')
+
+
+def add_rel_css(s):
+    s = re.sub(r'<style data-seorel>.*?</style>\n?', '', s, flags=re.S)
+    if 'class="srel"' in s:
+        # tools/media 가 </head> 바로 앞에 붙이는 mx.css·일러스트 모양보다 앞에 둔다(두 도구가 서로 자리를 바꾸지 않게)
+        head_end = s.find('</head>')
+        cand = [m.start() for m in (re.search(r'<style data-seo>', s), re.search(r'<link rel="stylesheet" href="[^"]*assets/mx\.css[^"]*" data-mx>', s),
+                                     re.search(r'<style data-il>', s)) if m and m.start() < head_end]
+        at = min(cand) if cand else head_end
+        s = s[:at] + REL_CSS + '\n' + s[at:]
+    return s
+
+
+REL_GUIDE = {'oncheon': 'hot-springs', 'seawater': 'bath-types', 'hanjeungmak': 'bath-types', 'sauna24': 'overnight',
+             'jjimjil': 'overnight', 'spa': 'families', 'bath': 'prices-hours', 'seshin': 'seshin', 'private': 'tattoos'}
+
+
+def _km(a, b):
+    import math
+    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 2 * 6371 * math.asin(math.sqrt(h))
+
+
+def place_info(pid, lang):
+    rel = PREFIX[lang] + 'baths/p/%s/index.html' % pid
+    if not os.path.exists(os.path.join(ROOT, rel)):
+        return None
+    s = rd(rel)
+    a = re.search(r'<article\b[^>]*\bdata-hx="%s"[^>]*>' % re.escape(pid), s)
+    if not a:
+        return None
+    tag = a.group(0)
+    at = lambda k: html.unescape((re.search(r'\b%s="([^"]*)"' % k, tag) or [None, ''])[1])
+    h = re.search(r'<h3[^>]*>(.*?)</h3>', s[a.end():a.end() + 4000], re.S)
+    ko = re.search(r'<span class="nko"[^>]*>(.*?)</span>', h.group(1), re.S) if h else None
+    g = re.search(r'"latitude":\s*([\d.]+),\s*"longitude":\s*([\d.]+)', s)
+    return {'name': place_name(pid, lang) or pid, 'ko': text(ko.group(1)) if ko else '', 'sub': at('data-sub'),
+            'addr': at('data-addr'), 'type': at('data-type') or ('seshin' if 'seshin' in pid else 'private'),
+            'geo': (float(g.group(1)), float(g.group(2))) if g else None}
+
+
+def do_related():
+    pids = sorted(os.listdir(os.path.join(ROOT, 'baths', 'p')))
+    en = {p: place_info(p, 'en') for p in pids}
+    en = {p: v for p, v in en.items() if v}
+    region = {p: v['sub'].split('·')[0].strip().lower() for p, v in en.items()}
+    district = {p: (v['addr'].split()[1] if len(v['addr'].split()) > 1 else '') for p, v in en.items()}
+    near = {}
+    for p, v in en.items():
+        cand = []
+        for q, w in en.items():
+            if q == p or region[q] != region[p]:
+                continue
+            dist = _km(v['geo'], w['geo']) if v['geo'] and w['geo'] else None
+            same = 0 if district[p] and district[q] == district[p] else 1
+            cand.append((same if dist is None else (0 if dist <= 3 else same), dist if dist is not None else 999, q, dist))
+        near[p] = [(q, dist) for _, _, q, dist in sorted(cand)[:6]]
+    for c, pre, _ in LANGS:
+        t = REL[c]
+        guides = {}
+        for g in set(REL_GUIDE.values()) | {'first-visit', 'etiquette'}:
+            if os.path.exists(os.path.join(ROOT, PREFIX[c] + 'guide/%s/index.html' % g)):
+                guides[g] = guide_h1(g, c)
+        for p in en:
+            rel = pre + 'baths/p/%s/index.html' % p
+            if not os.path.exists(os.path.join(ROOT, rel)):
+                continue
+            old = rd(rel)
+            s = re.sub(r'<!--seo:rel-->.*?<!--/seo:rel-->', '', old, flags=re.S)
+            me = place_info(p, c)
+            r0 = root_of(rel)
+            items, any_d = [], False
+            for q, dist in near[p]:
+                w = place_info(q, c)
+                if not w:
+                    continue
+                sub = w['sub']
+                if dist is not None and dist <= 50:
+                    any_d = True
+                    sub += ' · ' + t['km'].format(d=('%.1f' % dist).replace('.', t['dot']))
+                items.append('<li><a href="%s%sbaths/p/%s/"><b>%s</b>%s<small>%s</small></a></li>' % (
+                    r0, PREFIX[c], q, e(w['name']),
+                    '<span class="nko" lang="ko">%s</span>' % e(w['ko']) if w['ko'] and w['ko'] != w['name'] else '', e(sub)))
+            gl = []
+            for g in ['first-visit', 'etiquette', REL_GUIDE.get(me['type'], 'tattoos')]:
+                if g in guides and g not in [x[0] for x in gl]:
+                    gl.append((g, guides[g]))
+            block = '<!--seo:rel--><section class="srel" id="nearby">'
+            if items:
+                block += '<h2>%s</h2>' % e(t['h'].format(n=me['name']))
+                if any_d:
+                    block += '<p class="srel-n">%s</p>' % e(t['note'].format(n=me['name']))
+                block += '<ul class="srel-l">%s</ul>' % ''.join(items)
+            if not items and not gl:
+                wr(rel, add_rel_css(s), old)
+                continue
+            if gl:
+                block += '<p class="srel-g"><b>%s</b>%s</p>' % (
+                    e(t['before']), ' · '.join('<a href="%s%sguide/%s/">%s</a>' % (r0, PREFIX[c], g, e(h)) for g, h in gl))
+            block += '</section><!--/seo:rel-->'
+            rv = re.search(r'<section class="pl-rev" id="reviews">.*?</section>', s, re.S)
+            if not rv:
+                continue
+            s = s[:rv.end()] + block + s[rv.end():]
+            wr(rel, add_rel_css(s), old)
+
+
 def do_near():
     for c, p, _ in LANGS:
         base = os.path.join(ROOT, p, 'baths', 'near')
@@ -684,6 +816,7 @@ def do_llms():
 def main():
     do_titles()
     do_places()
+    do_related()
     do_near()
     do_regions()
     do_glossary()
