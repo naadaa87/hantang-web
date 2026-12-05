@@ -1,0 +1,24 @@
+{
+  "pillar": "trip",
+  "related": ["hot-springs", "hot-spring-trips", "tattoos", "health-safety"],
+  "sources": [
+    {"title": "산방산탄산온천 운영안내", "url": "https://www.tansanhot.com/bbs/board.php?bo_table=yp_guide01&wr_id=1", "note": "시설 공식 누리집(게시 날짜 없음), 2026-12-05 확인 (영업시간·요금·이용 시간·노천탕 복장)"},
+    {"title": "산방산 탄산온천", "url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500288&menuId=DOM_000001718004000000", "note": "비짓제주(제주관광공사, 게시 날짜 없음), 2026-12-05 확인 (지하 600m·토출온도 31°C, 영업시간·요금)"},
+    {"title": "겨울철 가볼 만한 온천 6곳…설악의 설경부터 제주 화산 풍경까지", "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148957563", "note": "대한민국 정책브리핑(행정안전부 발표), 2026-01-06"},
+    {"title": "디아넥스호텔, 국내 유일 아라고나이트 심층고 온천스파 자랑", "url": "https://biz.sbs.co.kr/amp/article/10000798557", "note": "SBS Biz, 2016-04-28 (2001년 발견)"},
+    {"title": "지하 2000m서 솟는 탄산수 '삼매봉 밸리스파'… 제주 1호 보양온천 지정", "url": "https://www.twig24.com/news/travel-news/2024/02/01/20240201500045", "note": "TWIG24(트윅), 2024-02-01"},
+    {"title": "제주 1호 보양온천 '오레브 핫스프링앤스파' 1일 정식 오픈", "url": "https://www.twig24.com/news/travel-news/2024/04/30/20240430500004", "note": "TWIG24(트윅), 2024-04-30 (개장일·정상가 8만 원)"},
+    {"title": "오레브핫스프링앤스파", "url": "https://www.ktriptips.com/kor/tourspot/3343597", "note": "K-Trip Tips에 실린 한국관광공사 관광정보, 2026-05-14 수정 (영업시간·시설·지하 2,003m)"},
+    {"title": "제주 서귀포 오레브 핫 스프링 & 스파 입장권", "url": "https://www.waug.com/ko/activities/137599", "note": "와그(예매 플랫폼 판매 페이지, 보조 자료), 2026-12-05 확인 (25,000원부터 판매 중)"},
+    {"title": "용두암해수랜드", "url": "https://www.ktriptips.com/kor/tourspot/250412", "note": "K-Trip Tips에 실린 한국관광공사 관광정보, 2026-11-11 수정 (영업시간·요금·연중무휴)"},
+    {"title": "Yongduam Haesu Spa Land (용두암해수랜드)", "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=71451", "note": "VisitKorea(한국관광공사 영문, 게시 날짜 없음), 2026-12-05 확인"},
+    {"title": "제주 도두해수파크 사우나 이용권", "url": "https://www.waug.com/ko/activities/139347", "note": "와그(예매 플랫폼 판매 페이지, 보조 자료), 2026-12-05 확인 (24시간 표기)"},
+    {"title": "최고 물맛 삼다수의 고향… 제주의 여름은 용천수로 빛난다", "url": "https://m.go.seoul.co.kr/news/2023/08/16/20230816014001", "note": "서울신문, 2023-08-16 (용천수 수·오래물)"},
+    {"title": "프라이빗 목욕탕 가실 분?", "url": "https://www.harpersbazaar.co.kr/article/1898177", "note": "하퍼스 바자 코리아, 2026-03-04 (제주온쉼 영업시간·휴무)"},
+    {"title": "제주 조천 바다뷰 사우나 온쉼", "url": "https://www.trvlogue.com/ko/onshim-jeju-sauna-review", "note": "TRVLOGUE 여행 블로그(공식 출처 아님, 보조 자료), 2026-07-27 게시·2026-10-06 수정 (1인 2시간 20,000원·10:00~19:00·화요일 휴무·네이버 예약)"},
+    {"title": "제주 사우나 제주온쉼 조천 오션뷰 핀란드식 프라이빗 사우나 내돈내산 후기", "url": "https://www.trvlogue.com/ko/jeju-onshim-private-sauna-review", "note": "TRVLOGUE 여행 블로그(공식 출처 아님, 보조 자료), 2026-07-24 게시·2026-10-07 수정 (2인 2시간 60,000원·10:00~21:00 표기)"},
+    {"title": "'초속 37m' 태풍급 강풍, 폭설까지…제주 곳곳 사고 속출(종합)", "url": "https://www.newsis.com/view/NISX20260111_0003472548", "note": "뉴시스, 2026-01-11 (1100도로·5·16도로 통제, 제주공항 순간풍속)"},
+    {"title": "[르포] “내일 항공편도 없대요. 출근 어쩌죠”… 눈폭풍에 발묶인 제주 여행객들", "url": "https://m.seoul.co.kr/news/2026/02/08/20260208500035", "note": "서울신문, 2026-02-08 (활주로 오전 11시까지 운영 중단)"},
+    {"title": "주말밤 제주공항 심야 체류객은 24명… 오늘 임시편 4편 증편 결항 승객 수송", "url": "https://www.twig24.com/news/travel-news/2026/02/09/20260209500022", "note": "TWIG24(트윅), 2026-02-09 (2월 8일 결항 176편, 한국공항공사 제주공항 집계)"}
+  ]
+}
