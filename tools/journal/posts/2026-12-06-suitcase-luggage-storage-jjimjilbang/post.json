@@ -1,0 +1,141 @@
+{
+  "pillar": "howto",
+  "related": [
+    "overnight",
+    "prices-hours",
+    "first-visit",
+    "phrases"
+  ],
+  "sources": [
+    {
+      "title": "[Seoul] Dongdaemun SPAREX Jjimjilbang Sauna Admission Ticket",
+      "url": "https://seoultravelpass.com/en/products/1496-seoul-dongdaemun-sparex-jjimjilbang-sauna-admission-ticket",
+      "note": "Seoul Travel Pass(예매 플랫폼 판매 페이지, 보조 자료), 2026-12 확인 (이용 중 무료 보관, 큰 짐은 카운터에서 확인증을 받고 지정 구역 보관, 본인 짐만, 퇴장 뒤 보관·재입장 불가, 짐 보관+외출 1회 20,000원·결제 후 24시간)"
+    },
+    {
+      "title": "Seoul Dongdaemun SPAREX Good Morning City Admission Ticket",
+      "url": "https://www.klook.com/activity/133675-seoul-dongdaemun-sparex-jjimjilbang-sauna-admission-ticket/",
+      "note": "Klook(예매 플랫폼 판매 페이지, 보조 자료), 2026-12 확인 (짐 보관·외출 1회가 붙은 입장권 옵션. 원화 가격 표시 없음)"
+    },
+    {
+      "title": "서울 종로 스파렉스 동묘점 찜질방 입장권 (WAUG Exclusive)",
+      "url": "https://www.waug.com/ko/activities/143291",
+      "note": "와그(예매 플랫폼 판매 페이지, 보조 자료), 2026-12 확인 (짐 보관·1회 외출·발권 기준 24시간, 옵션 원화 가격 표시 없음)"
+    },
+    {
+      "title": "[Seoul] SPAREX Jjimjilbang Sauna Dongmyo branch Admission Ticket",
+      "url": "https://www.pelago.com/en/activity/pmzlzh89t-seoul-sparex-jjimjilbang-sauna-dongmyo-branch-admission-ticket-seoul/",
+      "note": "Pelago(예매 플랫폼 판매 페이지, 보조 자료), 2026-12 확인 (재입장 불가, 외출하지 않으면 무료 보관, 큰 짐은 카운터)"
+    },
+    {
+      "title": "\"하루 숙박비 1만6000원 실화냐\"…한국 온 중국인 '바글바글' [현장+]",
+      "url": "https://www.hankyung.com/article/2026022414127",
+      "note": "한국경제(한경닷컴), 2026-02-24 (신발 보관함 옆 캐리어, 지점장의 '외출 1회' 설명. 찜질방 상호는 밝히지 않음)"
+    },
+    {
+      "title": "부산 센텀 스파랜드 이용권",
+      "url": "https://www.klook.com/ko/activity/68360-spa-land-ticket-busan/",
+      "note": "Klook(예매 플랫폼 판매 페이지, 보조 자료), 2026-12 확인 (캐리어 유료 보관 5시간 3,000원·추가 1시간당 1,000원)"
+    },
+    {
+      "title": "Aquafield Spa & Water Park Ticket - Goyang & Hanam",
+      "url": "https://www.trazy.com/experience/detail/aquafield-goyang-hanam-discount-ticket",
+      "note": "Trazy(예매 플랫폼 판매 페이지, 보조 자료), 2026-12 확인 (짐·큰 물건은 프런트에 보관 가능, 요금 표기 없음)"
+    },
+    {
+      "title": "“목욕탕에서 잠까지 잔다고?”…외국인이 놀라는 한국 찜질방",
+      "url": "https://www.wikitree.co.kr/articles/1149242",
+      "note": "위키트리, 2026-07-29 (대형 여행가방 보관이 안 되는 찜질방도 있을 수 있으니 미리 확인)"
+    },
+    {
+      "title": "2단락카27★W300xH900xD490(1칸)",
+      "url": "https://bipum114.com/product/detail.html?product_no=27450",
+      "note": "비품114(판매처 상품 페이지, 보조 자료), 2026-12 확인 (사우나·헬스장용 2단 옷장 한 칸 300×490×900mm. 표준 규격이 아니라 상품 한 가지의 치수)"
+    },
+    {
+      "title": "휴대 수하물",
+      "url": "https://www.koreanair.com/contents/plan-your-travel/baggage/carry-on-baggage?lang=ja",
+      "note": "대한항공 공식 누리집, 2026-12 확인 (일반석 기내 반입 55×40×20cm. 같은 수치가 대한항공 뉴스룸 2023-04-26 기사에도 있음)"
+    },
+    {
+      "title": "물품보관부터 배송까지! '또타라커'앱 깔고 두 손 가볍게 서울여행",
+      "url": "https://mediahub.seoul.go.kr/archives/2013639",
+      "note": "서울시 내 손안에 서울, 2025-03-11 (또타라커 크기 소·중·대, 평일 4시간 2,200·3,300·4,400원)"
+    },
+    {
+      "title": "[단독] 싸졌다던 지하철 라커, 6시간에 만원 넘는다",
+      "url": "https://biz.sbs.co.kr/article/20000346782",
+      "note": "SBS Biz, 2026-11-16 (273개 역 약 5,560칸, 12월부터 기본 3시간·10분 단위 추가 요금. 본문은 전재본으로 읽음)"
+    },
+    {
+      "title": "서울 지하철 물품보관함 QR 찍고 바로 이용",
+      "url": "https://biz.heraldcorp.com/article/10864457",
+      "note": "헤럴드경제, 2026-09-07 (앱 설치·회원가입 없이 QR을 찍어 웹페이지에서 이용, 2026년 8월 전 역 확대)"
+    },
+    {
+      "title": "철도역 보관함, 짐 크기와 회수 시간 확인",
+      "url": "https://www.vegannews.co.kr/news/article.html?no=387459",
+      "note": "비건뉴스, 2026-09-25 (서울시 안내 인용: 지하철 물품보관함 이용 시간 05:00~24:00)"
+    },
+    {
+      "title": "서울역에 내렸다면 짐부터 맡기자! 두 손 가볍게 즐기는 스마트 서울 여행",
+      "url": "https://mediahub.seoul.go.kr/archives/2019938",
+      "note": "서울시 내 손안에 서울(시민기자), 2026-11-10 (또타러기지 서울역점 지하 1층·09:00~22:00, 무인 보관함 QR 결제 영·중·일)"
+    },
+    {
+      "title": "또타러기지",
+      "url": "https://www.tluggage.co.kr/",
+      "note": "또타러기지 운영사 누리집, 2026-12 확인 (지점 목록: 서울역·홍대입구·명동 등)"
+    },
+    {
+      "title": "서울역 > 서울",
+      "url": "https://zimcarry.net/reserve/item.php?it_id=1700634173",
+      "note": "짐캐리(운영사 예약 페이지), 2026-12 확인 (서울역 2층 3번 출구 안, 08:00~21:50, 4시간 5,000원부터·하루 최대 20,000원)"
+    },
+    {
+      "title": "부산역 > 부산",
+      "url": "https://www.zimcarry.net/reserve/item.php?it_id=1606882887",
+      "note": "짐캐리(운영사 예약 페이지), 2026-12 확인 (부산역 매장 09:00~22:00, 하루 5,000·8,000·10,000원)"
+    },
+    {
+      "title": "Luggage Storage",
+      "url": "https://www.busan.go.kr/intobusan-BTS-BOF-en/checkroom",
+      "note": "부산광역시 영문 누리집, 2026-12 확인 (부산역 5번 출구 안 짐캐리)"
+    },
+    {
+      "title": "LuggageQ Hongdae 24-Hour Self-Service Luggage Storage",
+      "url": "https://english.visitseoul.net/MapoArea/luggageq-HongikUniversity/ENPqyzmh2",
+      "note": "Visit Seoul(서울관광재단), 2026-11-30 수정 (홍대입구역 7번 출구 근처, 24시간 무인)"
+    },
+    {
+      "title": "LuggageQ Seoul Station 24-Hour Self-Service Luggage Storage",
+      "url": "https://english.visitseoul.net/area/luggageq-SeoulStation/ENP60cztf",
+      "note": "Visit Seoul(서울관광재단), 2026-11-30 수정 (서울역 15번 출구 근처, 24시간 무인)"
+    },
+    {
+      "title": "도심공항터미널 이용",
+      "url": "https://airport.kr/ap_ko/893/subview.do",
+      "note": "인천국제공항공사, 2026-12 확인 (서울역 도심공항터미널 탑승수속 05:20~19:00, 직통열차 이용객)"
+    },
+    {
+      "title": "이지드랍(Easy Drop)",
+      "url": "https://www.airport.kr/ap_ko/890/subview.do",
+      "note": "인천국제공항공사, 2026-12 확인 (홍대 홀리데이인 익스프레스 07:30~16:30, 명동 09:00~16:00, 수하물 1개당 35,000원, 수요일·공휴일 휴무)"
+    },
+    {
+      "title": "편의·공공시설",
+      "url": "https://airport.kr/ap_ko/1008/subview.do",
+      "note": "인천국제공항공사, 2026-12 확인 (제1여객터미널 3층 짐캐리 보관소, 24시간 매장 포함)"
+    },
+    {
+      "title": "안내·서비스",
+      "url": "https://airport.kr/ap_ko/1376/subview.do",
+      "note": "인천국제공항공사, 2026-12 확인 (제2여객터미널 3층 한진택배 24시간 보관)"
+    },
+    {
+      "title": "인천공항T1 서편 > 서울",
+      "url": "https://zimcarry.net/reserve/item.php?it_id=1774659487",
+      "note": "짐캐리(운영사 예약 페이지), 2026-12 확인 (캐리어 24시간 5,000·8,000·10,000원)"
+    }
+  ]
+}
