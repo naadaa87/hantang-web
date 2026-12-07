@@ -1,0 +1,22 @@
+{
+  "pillar": "spot",
+  "related": ["seshin", "families", "regions", "prices-hours"],
+  "sources": [
+    {"title": "明洞花マッド汗蒸幕", "url": "https://www.hanamud.co.kr/", "note": "하나머드 한증막 공식 홈페이지(코스·요금·영업시간·오시는 길·자주 묻는 질문), 2026-12-07 확인"},
+    {"title": "明洞花マッド汗蒸幕 :: クチコミ・質問", "url": "https://hanamud.co.kr/review", "note": "하나머드 한증막 공식 홈페이지 문의 게시판의 업소 답변(2026-11-30 여성 전용, 2026-12-04 현금 요금), 2026-12-07 확인"},
+    {"title": "행정안전부 「생활 목욕장업」 인허가 공공데이터", "url": "https://www.data.go.kr/", "note": "행정안전부 (공공데이터포털), 당사 목록 data/places.min.json 의 2026-10-31 내려받은 자료 기준"},
+    {"title": "외국인 다시 몰리는 명동…K-뷰티 넘어 K-의료관광 허브로", "url": "https://www.ddaily.co.kr/page/view/2026062511291288350", "note": "디지털데일리, 2026-06-25 (서울관광재단 서울관광 실태조사 인용)"},
+    {"title": "Revitalize at Hana Mud Massage Sauna Myeongdong", "url": "https://creatrip.com/en/spot/13324", "note": "Creatrip 예약 페이지(하나머드 코스·요금·명절 영업), 2026-12 확인"},
+    {"title": "[Seoul] Myeongdong Hana Mud Korean Sauna, Body Scrub & Massage Spa for Women in Seoul", "url": "https://world.nol.com/en/tna/products/997d7dd2-c7e4-45c9-b4dc-6d94ac8125ad", "note": "NOL World 예약 페이지(하나머드 마지막 입장 시각), 2026-12 확인"},
+    {"title": "A3spa明洞店 明洞駅徒歩3分の女性専用個室アカスリ", "url": "https://www.veltra.com/jp/asia/korea/seoul/a/192236", "note": "Veltra 예약 페이지(A3 명동 코스·요금·영업시간·주의사항), 2026-12 확인"},
+    {"title": "A3 Myeongdong Women-Only Private Body Scrub Spa", "url": "https://www.klook.com/activity/175303-korea-basic-scrub-course/", "note": "Klook 예약 페이지(A3 명동 주소·여성 전용), 2026-12 확인"},
+    {"title": "Women-only Private Bath & Body Scrub | ONA", "url": "https://creatrip.com/en/spot/15023", "note": "Creatrip 예약 페이지(ONA 코스·요금·응대 언어·취소 조건), 2026-12 확인"},
+    {"title": "Women-only Private Bath & Body Scrub | ONA (Creatrip 안내 글)", "url": "https://creatrip.com/en/blog/14776", "note": "Creatrip 안내 글(ONA 찾아가는 길·방 구성), 2026-12 확인"},
+    {"title": "Myeongdong Akasuri ONA SPA ((Private room for women only)", "url": "https://www.pelago.com/en/activity/py27duhps-myeongdong-akasuri-ona-spa-private-room-for-women-only-KR/", "note": "Pelago 예약 페이지(ONA 주소·주의사항), 2026-12 확인"},
+    {"title": "HERA Spa Esthetics Myeongdong Sejong Hotel, Superior Akasuri", "url": "https://www.klook.com/activity/194184-hera-spaesthetics-myeongdong-sejong-hotel-superior-akasuri-japanese/", "note": "Klook 예약 페이지(헤라 스파 에스테 개업 시기·코스·요금), 2026-12-07 확인"},
+    {"title": "HERA Esthetics Myeongdong Sejong Hotel : Facial & Body Care in Seoul", "url": "https://www.klook.com/activity/194153-hera-esthetics-myeongdong-facial-body-care-in-seoul/", "note": "Klook 예약 페이지(같은 스파의 마사지·피부 관리 메뉴, 남성·단체 이용), 2026-12 확인"},
+    {"title": "A3ネイチャー東大門店 東大門歴史文化公園駅すぐの個室アカスリ", "url": "https://www.veltra.com/jp/asia/korea/seoul/a/197388", "note": "Veltra 예약 페이지(A3 네이처 동대문점 남성·커플 코스 요금), 2026-12 확인"},
+    {"title": "黄金サウナ", "url": "https://sauna-ikitai.com/saunas/65356", "note": "사우나 이키타이(이용자 편집 사우나 정보 사이트, 보조 자료 — 황금사우나 이용 대상 표기와 2026-06 이용자 글), 2026-12 확인"},
+    {"title": "Golden Sauna | Myeongdong", "url": "https://creatrip.com/en/blog/14008", "note": "Creatrip 안내 글(황금사우나 여성 전용 서술, 작성 시점 '3년 전' 표기), 2026-12 확인"}
+  ]
+}
