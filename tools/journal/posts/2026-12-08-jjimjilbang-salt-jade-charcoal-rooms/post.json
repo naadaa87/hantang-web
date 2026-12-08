@@ -1,0 +1,24 @@
+{
+  "pillar": "culture",
+  "related": ["rooms", "health-safety", "bath-types", "first-visit"],
+  "sources": [
+    {"title": "[토종의 세계3부 황토기행](11)황토와 올바른 찜질문화", "url": "https://knnews.co.kr/news/articleView.php?idxno=366548", "note": "경남신문, 2003-04-07"},
+    {"title": "한 주간의 피로, 여기서 풀자! 찜질방 100배 즐기기", "url": "https://lady.khan.co.kr/finance/article/5465", "note": "레이디경향, 2004-11-01"},
+    {"title": "Gettin' steamy in Korea: Tourists flock to 'jjimjilbang'", "url": "https://asianews.network/gettin-steamy-in-korea-tourists-flock-to-jjimjilbang/", "note": "The Korea Herald (Asia News Network 전재, 사진 설명), 2026-04-13"},
+    {"title": "우리 나라 황토(풍화토)의 구성광물 및 화학성분", "url": "https://koreascience.kr/article/JAKO200011921112595.page?lang=ko", "note": "한국광물학회지 13권 3호 (KoreaScience, 초록만 확인), 2000-09-01"},
+    {"title": "숯의 수분 흡착성능 연구", "url": "https://koreascience.or.kr/article/JAKO202221359165111.page?lang=ko", "note": "Korean Chemical Engineering Research 60권 3호 (KoreaScience, 초록만 확인), 2022-08-01"},
+    {"title": "음이온을 얻고 싶으면 숲으로 가자", "url": "https://www.sciencetimes.co.kr/news/%EC%9D%8C%EC%9D%B4%EC%98%A8%EC%9D%84-%EC%96%BB%EA%B3%A0-%EC%8B%B6%EC%9C%BC%EB%A9%B4-%EC%88%B2%EC%9C%BC%EB%A1%9C-%EA%B0%80%EC%9E%90/", "note": "사이언스타임즈 (한국과학창의재단), 2022-07-01"},
+    {"title": "안전기준에 적합한 가공제품을 제조 또는 수출입해야 합니다 (생활주변방사선 안전관리법 제15조 제2항·제15조의2)", "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1970/2-1-3-4/parsed/content.view.html", "note": "법제처 찾기쉬운 생활법령정보 (주제 기준일 2026-11-15), 2026-12-08 확인"},
+    {"title": "'음이온 효과' 원료 사용 금지...라돈 사태 막는다", "url": "https://kormedi.com/1261678/", "note": "코메디닷컴, 2019-01-15"},
+    {"title": "라돈침대의 문제 및 대책", "url": "https://koreascience.kr/article/JAKO201867551545872.pdf", "note": "산업보건 362호 (KoreaScience), 2018-06"},
+    {"title": "다중 이용 건물 또는 지하 실내 공간의 용도에 따른 라돈 오염도 비교와 지하 공간의 시간 별 라돈 농도 변화", "url": "https://koreascience.kr/article/JAKO200919061725649.pdf", "note": "Journal of Environmental Toxicology 24권 3호 (KoreaScience), 2009-09"},
+    {"title": "Could Salt Therapy Improve Your Health?", "url": "https://health.clevelandclinic.org/salt-cave-benefits", "note": "Cleveland Clinic, 2025-04-21"},
+    {"title": "A review of halotherapy for chronic obstructive pulmonary disease", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3937102", "note": "International Journal of Chronic Obstructive Pulmonary Disease 9 (PMC), 2014-02-21"},
+    {"title": "Promising or Placebo? Halo Salt Therapy: Resurgence of a Salt Cave Spa Treatment", "url": "https://www.lung.org/blog/promising-placebo-salt-halotherapy", "note": "American Lung Association, 2016-06-08 (2025-10-24 수정)"},
+    {"title": "'선풍기에 죽는다' 괴담은 어디서 시작했을까?", "url": "https://kormedi.com/1257139/", "note": "코메디닷컴 (2018 과학기자대회 토론회 보도), 2018-11-29"},
+    {"title": "Clinical Effects of Regular Dry Sauna Bathing: A Systematic Review", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5941775", "note": "Evidence-Based Complementary and Alternative Medicine (PMC), 2018-04-24"},
+    {"title": "찜질방·한증막등 이용요령", "url": "https://www.seoul.co.kr/news/2001/03/05/20010305014001", "note": "서울신문, 2001-03-05"},
+    {"title": "Can you really sweat out toxins?", "url": "https://www.nationalgeographic.com/science/article/sweating-toxins-myth-detox-facts-saunas-pollutants-science", "note": "National Geographic, 2018-04-06 (2023-08-07 수정)"},
+    {"title": "A million ways to warm up", "url": "https://www.koreajoongangdaily.com/lifestyle/a-million-ways-to-warm-up/11786819", "note": "Korea JoongAng Daily, 2010-01-15"}
+  ]
+}
