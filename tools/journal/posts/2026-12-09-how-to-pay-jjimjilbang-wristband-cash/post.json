@@ -1,0 +1,96 @@
+{
+  "pillar": "howto",
+  "related": [
+    "first-visit",
+    "prices-hours",
+    "seshin",
+    "phrases"
+  ],
+  "sources": [
+    {
+      "title": "Manual ticketing and post payment system",
+      "url": "https://www.assaabloy.com/kr/ko/solutions/products/digital-locker-locks/assaabloy/system/manual-ticketing-and-post-payment-system",
+      "note": "아사아블로이 한국 누리집 제품 소개(제조사 자료, 보조 자료), 2026-12 확인 (디지털 키 하나로 신발장·옷장·후불 구매·정산, 후불 이용 고객은 정산소에서 정산, 적용 분야 사우나·찜질방·워터파크 등. 제목은 검색 결과 표기)"
+    },
+    {
+      "title": "CORNSPA System 일반 고객 동선 기준 간략 설명서",
+      "url": "https://www.assaabloy.com/kr2/market-images/product-assets/digital-locker-locks/assaabloy/system/assets/documents/system-automatic-ticketing-postpaid-system-general-customer-korean.pdf",
+      "note": "아사아블로이 한국 누리집 PDF(제조사 자료, 보조 자료), 2026-12 확인 (키를 리더기에 터치해 후불 등록, 안마기·자판기 후불 사용, 미정산 키는 신발장이 열리지 않음, 퇴장 때 현금·카드로 정산)"
+    },
+    {
+      "title": "파라다이스시티 씨메르 이용권",
+      "url": "https://nol.yanolja.com/leisure/10389531",
+      "note": "NOL(예매 플랫폼 판매 페이지, 보조 자료), 2026-12 확인 (입장료 외 모든 결제는 락커키로, 퇴장 전 1층 정산소에서 후불 결제. 이용 시간 초과 시 시간당 10,000원. 제목은 상품 내용을 요약한 표기)"
+    },
+    {
+      "title": "영업자준수사항안내",
+      "url": "https://www.ydp.go.kr/health/contents.do?key=3766&",
+      "note": "영등포구 보건소, 2026-12 확인 (목욕장업자: 영업소 안에 목욕업신고증, 접객대에 목욕요금표 게시)"
+    },
+    {
+      "title": "영업자 준수사항",
+      "url": "https://www.ddm.go.kr/health/contents.do?key=1317",
+      "note": "동대문구 보건소, 2026-12 확인 (같은 문장)"
+    },
+    {
+      "title": "남탕보다 최대 1만원 비싼 여탕 세신비···여성들 \"왜 돈 더내야 하나\"",
+      "url": "https://www.segye.com/newsView/20190405510270",
+      "note": "세계일보, 2019-04-07 (서울 목욕탕 20곳 세신비 조사. 입장료는 접객대에 게시되지만 세신비는 안에 들어가야 알 수 있다)"
+    },
+    {
+      "title": "모바일금융, 5명 중 4명이 이용…60대도 절반이 활용",
+      "url": "https://www.newsis.com/view/NISX20250325_0003111896",
+      "note": "뉴시스, 2025-03-25 (한국은행 2024년 지급수단 및 모바일금융서비스 이용행태 조사, 성인 3,551명. 이용 건수 기준 신용카드 46.2%·체크카드 16.4%·현금 15.9%)"
+    },
+    {
+      "title": "“돈 쓰기도 어렵네”…외국인 관광객 불편신고 4건 중 1건은 ‘결제’",
+      "url": "https://www.ddaily.co.kr/page/view/2026091512162644158",
+      "note": "디지털데일리, 2026-09-15 (한국관광공사: 2025년 외국인 관광불편신고 1,744건 가운데 결제 440건, 25.2%)"
+    },
+    {
+      "title": "한국여행 최고인데 \"결제하다 멘붕\"...돈 쓰기도 힘겨운 외국인",
+      "url": "https://www.mt.co.kr/article/2026052413381924159",
+      "note": "머니투데이, 2026-05-24 (소규모 식당·전통시장은 해외 발행 카드를 받지 않는 단말기가 많다)"
+    },
+    {
+      "title": "[단독] 해외 신용카드 안되는 외국인 전용 매표기",
+      "url": "https://www.hankyung.com/article/2026030644871",
+      "note": "한국경제, 2026-03-06 (서울 지하철 새 발매기 440대가 비자·마스터·아멕스를 인식하지 못함. 이후 개선 여부는 확인하지 않음)"
+    },
+    {
+      "title": "신용카드 이용자 > 신용카드 이용하기 > 신용카드 결제 > 준수사항 및 이용한도 조정",
+      "url": "https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?ccfNo=2&cciNo=1&cnpClsNo=1&csmSeq=2984",
+      "note": "법제처 찾기쉬운 생활법령정보, 2026-12 확인 (여신전문금융업법 제19조제1항 결제 거절·불리한 대우 금지, 제4항 가맹점수수료 전가 금지, 제70조제4항 벌칙)"
+    },
+    {
+      "title": "신용카드 가맹점의 결제 거부",
+      "url": "https://easylaw.go.kr/CSP/OnhunqueansInfoRetrieve.laf?onhunqnaAstSeq=92&targetRow=91&sortType=RECOM&pagingType=default&onhunqueSeq=1871",
+      "note": "법제처 찾기쉬운 생활법령정보 백문백답, 2026-08-15 기준 (같은 조항, 민원은 여신금융협회)"
+    },
+    {
+      "title": "\"와우(WOW)! 너무 편해요\"...외국인 관광객 필수템된 이 '결제 카드'",
+      "url": "https://economist.co.kr/article/view/ecn202603310058",
+      "note": "이코노미스트, 2026-04-04 (와우패스: 오렌지스퀘어 운영, 국내 결제망 활용, 키오스크 397대, 20여 개국 통화 현금을 넣어 충전. 수치는 회사 쪽 설명을 보도한 것)"
+    },
+    {
+      "title": "목욕탕과 찜질방, 제대로 알고 가기 (2026)",
+      "url": "https://seoulstart.com/ko/guides/korean-spa-jjimjilbang",
+      "note": "Seoulstart(외국인 거주자 대상 안내 사이트, 보조 자료), 2026-06 수정 (소규모 시설은 현금만 받는 곳도 있다, 목욕탕·찜질방에서는 팁을 주지 않는다)"
+    },
+    {
+      "title": "'수건 500원·비누 700원' 여성에게만 부과?…목욕탕 관행에 \"성차별\"",
+      "url": "https://economist.co.kr/article/view/ecn202608130059",
+      "note": "이코노미스트, 2026-08-13 (일부 목욕탕은 드라이기도 3분당 100원 등 유료로 운영해 동전을 챙겨야 한다는 여성 고객 불편, 경북 지역 목욕장의 여성 대상 수건 500원·비누 700원에 대한 국가인권위원회 차별 판단)"
+    },
+    {
+      "title": "[현장] 돌아온 '때밀이' 열풍…1인 세신숍 늘자 목욕관리사도 인기",
+      "url": "https://bizhankook.com/bk/article/25382",
+      "note": "비즈한국, 2023-03-23 (목욕탕 세신 베드 보증금 1,000만~2,000만 원, 월 약 100만 원, 수입은 세신사 몫)"
+    },
+    {
+      "title": "[EXPLAINER] Why tipping culture remains controversial in Korea",
+      "url": "https://www.koreatimes.co.kr/southkorea/society/20250807/explainer-why-tipping-culture-remains-controversial-in-korea",
+      "note": "The Korea Times, 2025-08-07 (한국의 '팁 없는 문화', 2013년 식품위생법 개정의 최종지불가격 표시)"
+    }
+  ]
+}
