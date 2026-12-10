@@ -1,0 +1,18 @@
+{
+  "pillar": "korea",
+  "related": ["phrases", "etiquette", "seshin", "first-visit"],
+  "sources": [
+    {"title": "일반 사회(공공장소)에서의 언어 예절", "url": "https://www.korean.go.kr/nkview/nklife/2018_1/28_0104.pdf", "note": "국립국어원 누리집 게재 글(한양대 한국어문화원장 기고, 2018년 1호; 2017년 '사회적 소통을 위한 언어 실태 조사' 수치와 2011년 「표준 언어 예절」 내용), 2026-12 확인"},
+    {"title": "[카드뉴스] 헷갈리고 궁금했던 호칭‧지칭어, 정리해드립니다!", "url": "https://www.mcst.go.kr/site/s_policy/comm/studentNews/studentNewsView.jsp?pSeq=5255", "note": "문화체육관광부 대학생기자단(국립국어원 2020년 안내서 「우리, 뭐라고 부를까요?」 요약), 2020-06-01"},
+    {"title": "[슬기로운 말글살이 17] 우리, 서로 뭐라고 부를까요?", "url": "https://mediahub.seoul.go.kr/archives/1299067", "note": "서울특별시 내 손안에 서울(오마이뉴스·세종국어문화원 제작 카드뉴스; 국립국어원(2020) 「우리, 뭐라고 부를까요?」 인용), 2020-10-19"},
+    {"title": "짱깨·짭새·식모·청소부·아가씨…누군가 들으면 불편한 호칭들", "url": "https://www.seoul.co.kr/news/2018/12/10/20181210015008", "note": "서울신문(2017년 국립국어원 조사: 응답자 4,000명, 서비스·판매직 종사자 불쾌감 수치), 2018-12-10"},
+    {"title": "[WHY] From 'oppa' to 'ajumma': The dos and don'ts of addressing people in Korean", "url": "https://www.koreajoongangdaily.com/kjd-special/why-from-oppa-to-ajumma-the-dos-and-donts-of-addressing-people-in-korean/12122769", "note": "Korea JoongAng Daily, 2025-06-21"},
+    {"title": "[What should I call you?] No one wants to be called 'ajumma'", "url": "https://www.koreaherald.com/view.php?ud=20220627000813", "note": "The Korea Herald, 2022-06-28"},
+    {"title": "[Newsmaker] [What should I call you?] Will 'nim' do?", "url": "https://www.koreaherald.com/article/3081031", "note": "The Korea Herald, 2023-03-14"},
+    {"title": "[홍성호 기자의 열려라! 우리말] '이모와 누나·형' 수난시대", "url": "https://sgsg.hankyung.com/article/2026010907811", "note": "한국경제 생글생글 926호(우리말 칼럼), 2026-01-12"},
+    {"title": "[현장] 돌아온 ‘때밀이’ 열풍…1인 세신숍 늘자 목욕관리사도 인기", "url": "https://bizhankook.com/bk/article/25382", "note": "비즈한국, 2023-03-23"},
+    {"title": "[레트로K] 40여년 그 자리에… ‘언니들’의 사랑방, 수원 무등탕", "url": "https://www.kyeongin.com/article/1753678", "note": "경인일보, 2025-10-19"},
+    {"title": "남녀가 서로 몰랐던 목욕탕 벗겨보기", "url": "https://weekly.khan.co.kr/article/202001031558481", "note": "주간경향, 2020-01-03"},
+    {"title": "손맛의 절대 경지, 직접 경험한 K-세신의 끝", "url": "https://www.vogue.co.kr/2026/07/31/%ec%86%90%eb%a7%9b%ec%9d%98-%ec%a0%88%eb%8c%80-%ea%b2%bd%ec%a7%80-%ec%a7%81%ec%a0%91-%ea%b2%bd%ed%97%98%ed%95%9c-k-%ec%84%b8%ec%8b%a0%ec%9d%98-%eb%81%9d/", "note": "보그 코리아, 2026-07-31"}
+  ]
+}
