@@ -1,0 +1,19 @@
+{
+  "pillar": "trip",
+  "related": ["families", "rooms", "health-safety", "prices-hours"],
+  "sources": [
+    {"title": "[2026년 여름철 기후특성] 여름철 평균기온 3위, 7월 하순 폭염 → 8월 전반 가뭄 → 중하순 호우 등 단기간에 이어진 극한기후로 복합재난 뚜렷", "url": "https://www.kma.go.kr/kma/flexer/html/press/2026/09/03/ATC202609031517582_d773a312-c6eb-45b3-8904-4e32dcbe8ce8.hwp.files/Sections1.html", "note": "기상청 보도자료(2026년 중부지방 장마 시작·종료일과 평년값), 2026-09-03"},
+    {"title": "[2026년 6월 기후특성] 평년보다 높은 6월 평균기온, 블로킹 발달과 북태평양고기압 확장 지연의 영향으로 장마 시작 늦어져", "url": "https://www.kma.go.kr/kma/flexer/html/press/2026/07/03/ATC202607031026343_3ed4aa2f-04c4-42ed-b159-cac74a266fed.hwp.files/Sections1.html", "note": "기상청 보도자료(중부지방 장마 평년 기간 31.5일·강수일수 17.7일), 2026-07-03"},
+    {"title": "신(新)기후평년값이 보여준 기후변화", "url": "https://www.kma.go.kr/kma/flexer/html/press/2021/03/25/ATC202103250932093_863521e7-fd31-4f26-bfce-04a9e14ffb33.hwp.files/Sections1.html", "note": "기상청 보도자료(서울 연강수량·7월 강수량 평년값 1991~2020), 2021-03-25"},
+    {"title": "한국 지역별 기후특성", "url": "https://www.weather.go.kr/w/climate/statistics/regional-char.do?area=1", "note": "기상청 날씨누리(서울 여름철 강수량이 연강수량의 약 63%), 2026-12-12 확인"},
+    {"title": "에어코리아 : 오늘/내일/모레 대기정보", "url": "https://www.airkorea.or.kr/web/dustForecast?pMENU_NO=113", "note": "한국환경공단 에어코리아(예보 등급 기준, 등급별 행동요령), 2026-12-12 확인"},
+    {"title": "고농도 미세먼지 대응요령", "url": "https://m.airkorea.or.kr/info/behavior", "note": "한국환경공단 에어코리아(보건용 마스크 KF80·KF94·KF99), 2026-12-12 확인"},
+    {"title": "AirKorea : Introduction to the CAI", "url": "https://www.airkorea.or.kr/eng/khaiInfo?pMENU_NO=166", "note": "에어코리아 영문판(등급 영문 표기), 2026-12-12 확인"},
+    {"title": "겨울철 '미세먼지 계절관리제' 가동! 시민 참여혜택은?", "url": "https://mediahub.seoul.go.kr/archives/2020204", "note": "서울시 내 손안에 서울(제8차 계절관리제 기간, 3월 평균농도), 2026-11-30"},
+    {"title": "서울 초미세먼지 연평균 농도 20년간 약 40% 감소", "url": "https://scpm.seoul.go.kr/seoul-policy/evt0266", "note": "서울시 스마트서울뷰(2025년 '나쁨' 32일, 2006년 108일), 2026-05-13"},
+    {"title": "Nation hit by severe cold wave with heavy snow forecast in southern regions", "url": "https://www.koreatimes.co.kr/southkorea/society/20260102/nation-hit-by-severe-cold-wave-with-heavy-snow-forecast-in-southern-regions", "note": "The Korea Times (연합뉴스), 2026-01-02"},
+    {"title": "겨울바람 막아줄 실내 나들이 명소 7", "url": "https://korean.visitseoul.net/tours/%EA%B2%A8%EC%9A%B8%EB%B0%94%EB%9E%8C-%EB%A7%89%EC%95%84%EC%A4%84-%EC%8B%A4%EB%82%B4-%EB%82%98%EB%93%A4%EC%9D%B4-%EB%AA%85%EC%86%8C-7-kr_/10162", "note": "서울관광재단 Visit Seoul, 2026-09-07 수정"},
+    {"title": "서울 찜질방 추천 BEST 3, 추위를 녹이는 겨울 이색 데이트 장소", "url": "https://korean.visitseoul.net/editorspicks/%EC%84%9C%EC%9A%B8-%EC%B0%9C%EC%A7%88%EB%B0%A9/KON042914", "note": "서울관광재단 Visit Seoul, 2025-12-05 수정"},
+    {"title": "내일부터 목욕탕 남녀동반 출입금지 연령 만5세 → 만4세 하향 조정", "url": "https://www.ytn.co.kr/_ln/0103_202206212321309306", "note": "YTN, 2022-06-21"}
+  ]
+}
