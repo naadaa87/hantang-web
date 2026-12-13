@@ -1,0 +1,101 @@
+{
+  "pillar": "howto",
+  "related": [
+    "etiquette",
+    "tattoos",
+    "families",
+    "first-visit"
+  ],
+  "sources": [
+    {
+      "title": "7 in 10 foreign residents say 'racism exists' in S. Korea",
+      "url": "https://www.koreaherald.com/article/2263301",
+      "note": "The Korea Herald, 2020-03-20 (국가인권위원회 2019년 7~9월 조사, 외국인 주민 310명. '불쾌한 시선을 받았다' 43.1%, 언어적 비하 56%. 어디서 겪었는지는 나누어 싣지 않음)"
+    },
+    {
+      "title": "차별 없는 경기도 - 우리의 부끄러운 모습, 유색 외국인 차별",
+      "url": "https://www.gg.go.kr/myggd/vol149/sub3_6.html",
+      "note": "경기도 누리집 칼럼(날짜 표시 없음), 2026-12 확인 (같은 인권위 연구(2020.3.)의 항목별 수치: 기분 나쁜 시선 43.1%, 언어적 비하 56.1%. 본문 수치 대조용)"
+    },
+    {
+      "title": "Tips For Visiting A South Korean Bathhouse",
+      "url": "https://www.lonelyplanet.com/articles/first-time-korean-bathhouse",
+      "note": "Lonely Planet, 2026-10-15 표시 (처음 가는 사람도 다른 사람의 눈길을 거의 받지 않는다는 설명)"
+    },
+    {
+      "title": "Korean Spa and Bathhouse Guide: How Jjimjilbang Work",
+      "url": "https://seoulstart.com/guides/korean-spa-jjimjilbang",
+      "note": "Seoulstart(외국인 거주자 대상 안내 사이트, 보조 자료), 2026-12 수정 (다른 손님은 자기 목욕에 집중한다, 씻지 않고 탕에 들어가면 다른 손님이 알아차리는 큰 결례)"
+    },
+    {
+      "title": "Korean Bath House Guide: What To Expect In A Jjimjilbang",
+      "url": "https://thesoulofseoul.net/korean-bath-house/",
+      "note": "The Soul of Seoul(개인 블로그, 경험담·보조 자료), 2026-10-12 수정 (큰 타투가 있는 필자: 사람들이 쳐다보는 것은 타투다. 씻지 않고 탕에 가면 시선을 받고 나이 든 여성이 와서 먼저 씻으라고 할 수 있다)"
+    },
+    {
+      "title": "[MORNING CALM TALES] From taboo to trendy: Korea's slow proliferation of tattoos",
+      "url": "https://www.koreatimes.co.kr/southkorea/globalcommunity/20250929/morning-calm-tales-from-taboo-to-trendy-koreas-slow-proliferation-of-tattoos",
+      "note": "The Korea Times 연재 기고(1990년대 초부터 한국에 산 외국인 필자의 경험담), 2025-09-29 (사우나에서 나이 든 남성들의 곁눈질을 받은 적이 여러 번 있다)"
+    },
+    {
+      "title": "Naked With Strangers: My Korean Spa Experience",
+      "url": "https://www.xonecole.com/getting-naked-at-a-korean-spa-helped-me-fall-in-love-with-my-body/",
+      "note": "xoNecole(필자 경험담, 보조 자료), 2017-09-06 (한국에 사는 흑인 여성 필자: 한국에서 이미 여러 번 시선을 받았지만 부산 센텀시티 스파랜드 탈의실에서는 아무도 쳐다보지 않았다)"
+    },
+    {
+      "title": "I Spent a Year in South Korea—Here's My Advice to Other Black Travelers Considering Trips",
+      "url": "https://www.yahoo.com/lifestyle/articles/spent-south-korea-advice-other-005229592.html",
+      "note": "Travel + Leisure 기사의 Yahoo Life 전재본(인터뷰, 보조 자료), 2025-10-27 (한국에서 1년간 가르치며 울산에 산 영국인 흑인 여성: 일상에서 받은 시선은 악의보다 호기심이었다. 목욕탕 이야기는 없음)"
+    },
+    {
+      "title": "Gettin' steamy in Korea: Tourists flock to 'jjimjilbang'",
+      "url": "https://asianews.network/gettin-steamy-in-korea-tourists-flock-to-jjimjilbang/",
+      "note": "The Korea Herald 기사의 Asia News Network 전재본, 2026-04-13 (조선호텔앤리조트 스파 시설 외국인 비중 2023년 8.7% → 2026년 20.2%, 아쿠아필드 하남·안성·고양과 센텀 스파랜드)"
+    },
+    {
+      "title": "약국·목욕탕·미용실 누빈 외국인 관광객… 서울서 10조 썼다",
+      "url": "https://www.fnnews.com/news/202612021832109770",
+      "note": "파이낸셜뉴스, 2026-12-02 (서울시 '2026년 1~10월 서울 관광·소비 동향' 분석: 사우나와 대중목욕탕의 외국인 카드 결제액 42.4% 증가. 이 문장에는 비교 기준이 적혀 있지 않음)"
+    },
+    {
+      "title": "\"하루 숙박비 1만6000원 실화냐\"…한국 온 중국인 '바글바글' [현장+]",
+      "url": "https://www.hankyung.com/article/2026022414127",
+      "note": "한국경제, 2026-02-24 (명동의 한 찜질방 업주: 손님 대부분은 단골)"
+    },
+    {
+      "title": "“여탕 들어와 카메라 ‘찰칵’ 공포였다”…히잡 쓴 외국인들 ‘히죽’, 경찰 대응도 논란 [이슈픽]",
+      "url": "https://www.seoul.co.kr/news/newsView.php?id=20261110500231",
+      "note": "서울신문, 2026-11-10 (부산 해운대의 찜질방에서 여탕 안 촬영을 본 이용객이 경찰에 신고했다는 당사자 글을 전한 기사. 성폭력처벌법 제14조 제1항 7년 이하 징역 또는 5천만 원 이하 벌금. 입건 여부는 기사에 없음)"
+    },
+    {
+      "title": "\"에이즈 우려\" 귀화 외국인 사우나서 문전박대",
+      "url": "https://www.segye.com/newsView/20111013003120",
+      "note": "세계일보(연합뉴스), 2011-10-13 (2011년 9월 25일 부산 동구의 사우나가 우즈베키스탄 출신 귀화 여성의 출입을 거부. 당사자 설명으로는 경찰이 외국인 출입을 거부한 개인 업소를 규제할 현행 법률이 없다고 함)"
+    },
+    {
+      "title": "Sauna operator advised not to discriminate against foreign residents",
+      "url": "https://www.koreatimes.co.kr/southkorea/20120117/sauna-operator-advised-not-to-discriminate-against-foreign-residents",
+      "note": "The Korea Times, 2012-01-17 (국가인권위원회가 업주에게 출입 허용을, 부산시장과 구청장에게 재발 방지 대책을 권고)"
+    },
+    {
+      "title": "[동향1] 대한민국의 인종차별과 외국인 혐오의 현황과 제도적 동향",
+      "url": "https://peoplepower21.org/welfarenow/2057693",
+      "note": "참여연대 월간 복지동향 2026년 12월호, 2026-12-09 (사회학 교수 기고: 포괄적 차별금지법은 여러 차례 발의됐으나 번번이 무산, 인종차별을 정의·금지하는 법률 부재, 구제는 구속력 없는 인권위 권고와 개별 법령의 산발적 조항에 의존. 2011년 목욕탕 사례 언급)"
+    },
+    {
+      "title": "National Human Rights Commission of Korea: complaint guide (English)",
+      "url": "https://www.humanrights.go.kr/template/resources_eng/file/English2026.pdf",
+      "note": "국가인권위원회 영문 안내 리플릿 PDF(제목은 내용을 요약한 표기, 파일 이름은 English2026), 2026-12 확인 (재화·용역 이용에서 인종·피부색·출신 국가 등을 이유로 한 차별 진정 가능, 진정서 양식 8개 언어, 권고는 법적 구속력 없음, 전화 1331 평일 9~18시, 영어 상담은 전자우편·우편)"
+    },
+    {
+      "title": "Tourist Interpretation 1330",
+      "url": "https://www.hanam.go.kr/english/contents.do?key=9667",
+      "note": "하남시 영문 누리집, 2026-12 확인 (한국관광공사 1330: 24시간, 관광 안내·통역·관광불편신고 접수, 국내 1330·해외 +82-2-1330. 베트남어·태국어·말레이어·인도네시아어는 08:00~19:00)"
+    },
+    {
+      "title": "American Tourist Swept Away by Waves Says \"Thank You to Korean Police Officer\"... Letter Arrives at 1330 Center",
+      "url": "https://view.asiae.co.kr/en/article/2026070312562503888",
+      "note": "아시아경제 영문판, 2026-07-03 (한국관광공사 1330 관광불편신고센터는 8개 언어로 24시간 운영: 한국어·영어·일본어·중국어·러시아어·베트남어·태국어·인도네시아어. 하남시 안내와 언어별 시간이 다름)"
+    }
+  ]
+}
