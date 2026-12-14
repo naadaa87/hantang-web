@@ -1,0 +1,18 @@
+{
+  "pillar": "spot",
+  "related": ["rooms", "bath-types", "health-safety", "overnight"],
+  "sources": [
+    {"title": "숲속한방랜드", "url": "https://korean.visitseoul.net/entertainment/2024-sshbl/KOPnnbbgy", "note": "Visit Seoul(서울관광재단), 제작 2024-07-19·수정 2026-11-05 (운영 06:30~22:00·숯가마 08:00~21:00·매일, 전화, 화로방·식당·놀이방·하늘정원, 경의중앙선 신촌역 2번 출구 2.1km)"},
+    {"title": "Supsok Hanbang Land (숲속한방랜드)", "url": "https://www.ktriptips.com/eng/tourspot/3110038", "note": "K-Trip Tips에 실린 한국관광공사 관광정보(영문), 2024-03-18 수정 (15,000원, 꽃탕 화상 주의·양말과 면장갑, 연중무휴, 촬영지 'BLACKPINK House')"},
+    {"title": "“서울 도심 한가운데도 숯가마가 있었어요”... 4가지 온도 땀 빼고 화로 간식까지 즐기는 찜질방", "url": "https://www.telltrip.com/domestic-travel/supsok-hanbang-land-seoul-charcoal-sauna/", "note": "여행을 말하다(Telltrip), 2026-11-12 (숯가마 4곳, 요금 17,000·11,000·10,000원, 층별 구성, 화로 반입 금지 품목, 무료 주차 시간, 주말 혼잡)"},
+    {"title": "눈 펑펑 내리는날 SNS 핫플 '숲속 찜질방' 가봤다", "url": "https://www.newsis.com/view/NISX20240119_0002598761", "note": "뉴시스, 2024-01-22 (현장 방문기: 양말 필수, 찜질복·수건 3장, 여성 수면실·소금방, 당시 요금 15,000원)"},
+    {"title": "한국 찜질방 추천 6곳, 처음 가도 쉬운 이용법과 예절", "url": "https://www.lguplus.com/korea-sim/kor/pc/support/blog/korea_jjimjilbang_guide", "note": "LG유플러스 여행 블로그(기업 블로그, 보조 자료), 2026-11-03 수정 (숯가마 대인 16,000·초등 9,000원, 목욕 대인 10,000원, 7024번 버스 종점 봉원사)"},
+    {"title": "맘이 추운 날엔 몸부터 뜨끈하게…이색 찜질 여행지 4선 [여행 라이프]", "url": "https://www.econovill.com/news/articleView.html?idxno=756710", "note": "ER 이코노믹리뷰, 2026-11-27 (꽃탕, 매점에서 고구마·가래떡을 사서 화로에 굽는다는 서술)"},
+    {"title": "'외국인도 반하는 곳' 꼭 방문해야 할 서울 찜찔방 BEST 5", "url": "https://www.ardentnews.co.kr/news/articleView.html?idxno=2549", "note": "아던트뉴스, 2024-01-19 (소나무를 태운다는 서술, 당시 요금 15,000원)"},
+    {"title": "서울 7024번 버스 실시간 위치·첫차·막차 시간표", "url": "https://makka.co.kr/bus/seoul/route/100100342", "note": "막카(버스 시간표 사이트, 보조 자료), 데이터 기준일 2026-11-09 (지선버스, 봉원사~서울역, 봉원사 출발 05:30~23:10, 약 16분 간격)"},
+    {"title": "서울 7024번 버스 노선 및 시간표", "url": "https://bustrain.kr/citybus/14563", "note": "bustrain(공공데이터포털 자료 재게시, 보조 자료), 2026-12-13 갱신 (정류소: 봉원사·서울역버스환승센터·신촌역2호선·신촌기차역 등)"},
+    {"title": "초보 '등산러'에게 안성맞춤… 낮지만 깊은 산, 안산", "url": "https://www.hankyung.com/article/202512243186K", "note": "한국경제, 2025-12-26 (해발 295.9m, 7km 안산자락길 '전국 최초의 순환형 무장애 자락길')"},
+    {"title": "걸으며 봄 마중해 볼까! 울창한 숲 기대되는 안산자락길", "url": "https://mediahub.seoul.go.kr/archives/2007312", "note": "내 손안에 서울(서울시 뉴스, 시민기자), 2023-03-22 (7km·약 2시간, 독립문역 5번 출구)"},
+    {"title": "어디서 출발해도 2시간이면 충분! 안산자락길", "url": "https://mediahub.seoul.go.kr/archives/854214", "note": "내 손안에 서울(서울시 뉴스, 시민기자), 2015-03-31 (출발 지점의 하나로 봉원사를 듦)"}
+  ]
+}
