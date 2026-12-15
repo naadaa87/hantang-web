@@ -1,0 +1,23 @@
+{
+  "pillar": "culture",
+  "related": ["history", "bath-types", "regions", "first-visit"],
+  "sources": [
+    {"title": "[영상]흉물로 남은 목욕탕 폐굴뚝, 철거 왜 못 하나?", "url": "https://www.kookje.co.kr/contents/newsbody.asp?code=0300&clss_cd=320400&key=20230422.99099006829", "note": "국제신문, 2023-04-22"},
+    {"title": "울산시, 2025년 목욕탕 노후굴뚝 정비사업 완료", "url": "https://www.vegannews.co.kr/news/article.html?no=339942", "note": "비건뉴스 (울산시 발표 보도), 2025-11-02"},
+    {"title": "Aging Bathhouse Chimneys Threatening Safety Fade Into History... Ulsan City Presents a Successful Urban Solution Model", "url": "https://www.asiae.co.kr/en/article/2025103117230426003", "note": "아시아경제 영문판 (The Asia Business Daily), 2025-11-01"},
+    {"title": "공동목욕탕 노후굴뚝 사라지고 있다", "url": "https://www.heraldk.com/article/2025080419460896042", "note": "헤럴드경제 미주판, 2025-08-04"},
+    {"title": "도심 애물단지 ‘노후 목욕탕 굴뚝’…경남도 철거 속도낸다", "url": "https://go.seoul.co.kr/news/newsView.php?id=20250530500147", "note": "서울신문, 2025-05-31"},
+    {"title": "‘흉물’ 목욕탕 굴뚝… 철거는 느릿", "url": "https://www.twig24.com/news/local_gs/kynam_gs/2023/12/06/20231206009007", "note": "서울신문 (트윅24 게재), 2023-12-06"},
+    {"title": "목욕탕 굴뚝 쉽게 철거한다…부산 민관합동규제발굴회의", "url": "https://www.newsis.com/view/NISX20240508_0002726862", "note": "뉴시스, 2024-05-08"},
+    {"title": "경남 목욕탕 노후 굴뚝 74.1% 미철거…정쌍학 도의원, 국비 지원 촉구", "url": "https://www.gukjenews.com/news/articleView.html?idxno=3753124", "note": "국제뉴스, 2026-11-16"},
+    {"title": "경남도의회, 노후굴뚝 정비 국비지원 대정부 건의안 발의", "url": "https://news.knn.co.kr/news/article/194584", "note": "KNN, 2026-11-17"},
+    {"title": "목욕탕 노후 굴뚝 ‘안전하게 넘어뜨린다’", "url": "https://www.busan.com/view/busan/view.php?code=2026031211301765751", "note": "부산일보, 2026-03-12"},
+    {"title": "부산진구, 연지동 노후 목욕탕 굴뚝 철거 완료", "url": "https://m.joongdo.co.kr/view.php?key=20261113010004741", "note": "중도일보, 2026-11-15"},
+    {"title": "부산진구, 노후 목욕탕 굴뚝 철거로 생활 안전 강화", "url": "https://www.webeconomy.co.kr/news/articleView.html?idxno=2375108", "note": "웹이코노미, 2026-11-13"},
+    {"title": "남녀가 서로 몰랐던 목욕탕 벗겨보기", "url": "https://weekly.khan.co.kr/article/202001031558481", "note": "주간경향, 2020-01-03"},
+    {"title": "목욕탕의 추억이 모락모락…다시 태어난 상도동 '부강탕'", "url": "https://mediahub.seoul.go.kr/archives/2007123", "note": "내 손안에 서울 (서울특별시, 도시건축가 기고), 2023-03-03"},
+    {"title": "더 인천 : 일상 ② 인천의 목욕탕", "url": "https://www.incheon.go.kr/goodmorning/GOOD010601/view?nttNo=2041772", "note": "굿모닝인천 (인천광역시), 2023-02"},
+    {"title": "[사우나+웰니스]② 소문난 목욕탕, 콘텐츠가 되다", "url": "https://bravo.etoday.co.kr/view/atc_view/19517", "note": "브라보 마이 라이프 (이투데이), 2026-07-10"},
+    {"title": "행정안전부 「생활 목욕장업」 인허가 공공데이터", "url": "https://www.data.go.kr/", "note": "행정안전부 (공공데이터포털), 당사 목록 data/places.min.json 의 2026-10-31 기준 자료로 2026-12-15 직접 집계"}
+  ]
+}
