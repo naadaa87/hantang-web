@@ -1,0 +1,19 @@
+{
+  "pillar": "howto",
+  "related": ["etiquette", "first-visit", "phrases", "overnight"],
+  "sources": [
+    {"title": "카메라 등 이용 불법촬영", "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/2958/1-1-1-1/parsed/content.view.html", "note": "찾기쉬운 생활법령정보(정부 생활법령 안내, 기준일 표시 없음), 2026-12 확인 (성폭력처벌법 제14조 제1항: 7년 이하 징역 또는 5천만 원 이하 벌금, 미수범 처벌, 경찰 112)"},
+    {"title": "영상정보처리기기 설치·운영의 제한", "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1257/2-3-3-5/parsed/content.view.html", "note": "찾기쉬운 생활법령정보(정부 생활법령 안내), 2026-12 확인 (개인정보 보호법 제25조 제2항·제25조의2 제2항: 목욕실·화장실·발한실·탈의실 내부 촬영 금지, 5천만 원 이하 과태료, 이동형 기기의 정의)"},
+    {"title": "부산 유명 찜질방서 외국인 여성 4명 촬영 논란", "url": "https://www.seoul.co.kr/news/newsView.php?id=20261110500231", "note": "서울신문, 2026-11-10 (이용객 한 사람의 SNS 글을 전한 기사. 경찰 발표와 입건 여부는 기사에 없음)"},
+    {"title": "[단독] '몰카 위험지대' 공중화장실 옛말…6배 더 많이 발생한 의외의 장소", "url": "https://www.fnnews.com/news/202610111452105539", "note": "파이낸셜뉴스, 2026-10-12 (서울경찰청 자료: 서울의 카메라 이용 촬영 범죄 2025년 2,070건. 목욕장만 따로 센 수치는 없음)"},
+    {"title": "방수팩 속 휴대폰 만지작…\"나 찍었나\" 불안에 떠는 목욕탕", "url": "https://www.news1.kr/articles/5162048", "note": "뉴스1, 2023-09-06 (제목·부제·요약만 읽음. 본문은 열리지 않았음)"},
+    {"title": "한국 찜질방 추천 6곳, 처음 가도 쉬운 이용법과 예절", "url": "https://www.lguplus.com/korea-sim/kor/pc/support/blog/korea_jjimjilbang_guide", "note": "LG유플러스 여행 블로그(기업 블로그, 보조 자료), 2026-11-03 수정 (휴대폰은 찜질 공간에서만 꺼내라는 안내)"},
+    {"title": "“목욕탕에서 잠까지 잔다고?”…외국인이 놀라는 한국 찜질방", "url": "https://www.wikitree.co.kr/articles/1149242", "note": "위키트리, 2026-07-29 (큰 소리 통화와 사진 촬영을 삼가라는 안내)"},
+    {"title": "스파랜드 부산 입장권 | 신세계 센텀시티", "url": "https://pelago.com/ko/activity/pq4ta-busan-spa-land-centum-city-ticket-busan", "note": "Pelago(예매 플랫폼 판매 페이지, 보조 자료), 2026-12-04 글을 쓸 때 확인 (탈의실·사우나 구역의 휴대전화·사진·영상통화 금지). 2026-12-16에는 페이지가 열리지 않아 다시 보지 못함"},
+    {"title": "If your iPhone or iPad gets too hot or too cold", "url": "https://support.apple.com/118431", "note": "Apple 지원, 2026-05-14 게시 (사용 온도 0~35°C)"},
+    {"title": "About splash, water, and dust resistance of iPhone 7 and later", "url": "https://support.apple.com/en-ae/108039", "note": "Apple 지원, 2026-10-28 게시 (사우나·스팀룸 사용을 피할 것, 침수 손상은 보증 대상이 아님)"},
+    {"title": "최적의 배터리 사용환경", "url": "https://www.samsung.com/sec/support/galaxy-battery/care-and-maintenance/", "note": "삼성전자 한국 지원 페이지, 2026-12 확인 (적정 사용 온도 0~35°C, 사우나 같은 고온 환경에서 장시간 사용·방치 금지)"},
+    {"title": "Guide to Jjimjilbang Culture in Korea", "url": "https://blog.trazy.com/guide-to-jjimjilbang-culture-in-korea/", "note": "Trazy 블로그(예매 플랫폼, 보조 자료. 제목은 주소의 표기를 옮김), 2025-11-03 (준비물에 휴대폰 충전기)"},
+    {"title": "Tourist Interpretation 1330", "url": "https://www.hanam.go.kr/english/contents.do?key=9667", "note": "하남시 영문 누리집, 2026-12 확인 (한국관광공사 1330: 24시간, 관광불편신고 접수, 관광경찰 연결, 문자 상담은 한국어·영어·일본어·중국어. 전화 상담의 베트남어·태국어·말레이어·인도네시아어는 08:00~19:00)"}
+  ]
+}
