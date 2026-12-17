@@ -1,0 +1,21 @@
+{
+  "pillar": "korea",
+  "related": ["overnight", "rooms", "history", "health-safety"],
+  "sources": [
+    {"title": "온돌문화(溫突文化)", "url": "https://encykorea.aks.ac.kr/Article/E0077489", "note": "한국민족문화대백과사전(한국학중앙연구원), 2020년 집필·2024-06-05 수정, 2026-12 확인"},
+    {"title": "온돌(溫堗)", "url": "https://dh.aks.ac.kr/sillokwiki/index.php/%EC%98%A8%EB%8F%8C(%E6%BA%AB%E5%A0%97)", "note": "한국학중앙연구원 조선왕조실록사전 위키, 2017-12-10 수정본, 2026-12 확인"},
+    {"title": "2000여년 역사의 온돌 문화, 국가무형문화재 된다", "url": "https://www.khan.co.kr/article/201803161523001", "note": "경향신문, 2018-03-16"},
+    {"title": "문화재청, '온돌문화' 국가무형문화재 지정 예고…특정 보유자·단체 지정은 없다", "url": "https://newspim.com/news/view/20180316000133", "note": "뉴스핌, 2018-03-16"},
+    {"title": "[여적]문화재가 된 '온돌'", "url": "https://www.khan.co.kr/article/201803161535011", "note": "경향신문(논설위원 칼럼), 2018-03-16"},
+    {"title": "[RAS KOREA] Ondol: Korea's unique floor heating", "url": "https://www.koreatimes.co.kr/amp/southkorea/globalcommunity/20210406/ras-korea-ondol-koreas-unique-floor-heating", "note": "The Korea Times(왕립아시아학회 한국지부 회장 칼럼), 2021-04-06"},
+    {"title": "Can Ondol Gain World Heritage Status?", "url": "https://www.koreatimes.co.kr/amp/southkorea/20090306/can-ondol-gain-world-heritage-status", "note": "The Korea Times, 2009-03-06"},
+    {"title": "기록으로 만나는 대한민국 > 생활 > 연탄", "url": "https://theme.archives.go.kr/next/koreaOfRecord/briguette.do", "note": "국가기록원(게시일 표기 없음), 2026-12 확인"},
+    {"title": "(47)서구형 아파트에 정착한 온돌·장독대 문화", "url": "https://weekly.khan.co.kr/article/201901071516251", "note": "주간경향(전북대 한국과학문명학연구소 연구자 연재), 2019-01-07"},
+    {"title": "보일러는 물을 끓이지 않는다? 알쏭달쏭 우리 집 난방 이야기", "url": "https://mediahub.seoul.go.kr/archives/2020294", "note": "서울특별시 내 손안에 서울(과학 칼럼), 2026-12-09"},
+    {"title": "피부가 쓰리고 아픈 이유가 '저온화상'이라구요?", "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148896730", "note": "대한민국 정책브리핑(소방청 카드뉴스), 2021-12-13"},
+    {"title": "[헬스토피아] 핫팩 붙인 곳 가렵고 따끔거리면 '저온화상' 의심", "url": "https://sports.khan.co.kr/article/202201200840003", "note": "스포츠경향, 2022-01-20"},
+    {"title": "경복궁 아미산 굴뚝", "url": "https://encykorea.aks.ac.kr/Article/E0002447", "note": "한국민족문화대백과사전, 1995년 집필·2026-10-12 수정(보물 지정 1985-01-08)"},
+    {"title": "CLASSIC ONDOL ROOM", "url": "https://seoul.intercontinental.com/iccoex/eng/room/Ondol", "note": "인터컨티넨탈 서울 코엑스 공식 누리집, 2026-12 확인(저장본으로 읽음)"},
+    {"title": "Deluxe Ondol Room(Garden View)", "url": "https://www.lottehotel.com/jeju-hotel/en/rooms/deluxe-ondol-room-garden-view", "note": "롯데호텔 제주 공식 누리집, 2026-12 확인"}
+  ]
+}
