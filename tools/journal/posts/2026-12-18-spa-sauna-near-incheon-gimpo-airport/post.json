@@ -1,0 +1,26 @@
+{
+  "pillar": "spot",
+  "related": ["first-visit", "seshin", "overnight", "prices-hours"],
+  "sources": [
+    {"title": "파라다이스시티 홈페이지 FAQ (씨메르)", "url": "https://p-city.com/front/faq?language=KO&mCode=000005", "note": "파라다이스시티 공식 홈페이지(씨메르 운영 시간·입장 마감·입장 연령·수영복·문신 안내·투숙객 할인), 2026-12-18 확인"},
+    {"title": "PARADISE CITY — Notice of Use of Paradise City Cimer Facilities", "url": "https://www.p-city.com/front/cimer/operation", "note": "파라다이스시티 공식 홈페이지 영문판(이용권 종류·요금·성수기·초과 요금·반입 금지 품목), 2026-10-23 저장본으로 확인"},
+    {"title": "[공지] 공항 순환 셔틀 버스 경유지 추가 및 운영 시간 변동 안내", "url": "https://www.p-city.com/front/notice/detail?N_SEQ=5591", "note": "파라다이스시티 공식 공지(2026-03-09 시행: T1 20분 간격 05:00~23:00, T2 10:35~19:35, 14C 정류소 폐지), 2026-12-18 확인"},
+    {"title": "대체교통수단 안내 (Alternative Transportation)", "url": "https://airport.kr/ap_file/ko/file/notice_train.pdf", "note": "인천국제공항 안내문(무료 호텔 순환버스 1층 3C·14C 승차, 파라다이스시티호텔 하차). 게시일 표기 없음"},
+    {"title": "Maglev Train Timetable", "url": "https://airinfo.airport.kr/sites/ap_en/down/MaglevTrain_Timetable.pdf", "note": "인천국제공항 영문 누리집(제1터미널 출발 10:15~16:40, 12회), 2026-12-17 저장본으로 확인"},
+    {"title": "관광객마저 외면…‘붕 떠버린’ 인천공항 자기부상열차", "url": "https://www.khan.co.kr/article/202604262102005/", "note": "경향신문, 2026-04-26 (무료 운행, 교통센터 2층 승차, 파라다이스시티역 정차)"},
+    {"title": "편의 · 공공시설", "url": "https://www.airport.kr/ap_ko/1008/subview.do?srchTerminalId=P01", "note": "인천국제공항 누리집 제1여객터미널 시설 목록(스파앳홈 24H 위치·운영 시간), 2026-12-18 확인"},
+    {"title": "환승투어 안내", "url": "https://www.airport.kr/ap_ko/943/subview.do", "note": "인천국제공항 누리집(입국 요건 참고 사이트 visa.go.kr·k-eta.go.kr), 2026-10-27 저장본으로 확인"},
+    {"title": "Beat the Spring Chill with SPA Spots to Warm Both Body and Mind", "url": "https://eng-itour.incheon.go.kr/cmn/board/BBSMSTR_000000000080/5912bbsDetail.do", "note": "인천광역시 관광 누리집 영문판(솔밭해수방·인천조탕·블루오션웰니스스파 운영 시간·요금), 2026-03-17 등록·2026-12-08 수정"},
+    {"title": "“2인 3만8000원, 90분 단독룸”…영종도에서 즐기는 프라이빗 해수찜", "url": "https://www.news-wa.com/article/travel/tour-korea/2026/12/15/20261215500010", "note": "newsWA, 2026-12-15"},
+    {"title": "“2인 38,000원에 이런 호사가 가능하다니”… 달군 맥반석 75도 해수로 즐기는 프라이빗 찜질방", "url": "https://www.telltrip.com/domestic-travel/yeongjongdo-solbat-haesubang-private-sauna/", "note": "여행을 말하다, 2026-12-09"},
+    {"title": "요즘 인기인 사우나를 좀 더 프라이빗하게 즐길 수 있는 공간 4", "url": "https://allurekorea.com/2026/01/20/%ec%9a%94%ec%a6%98-%ec%9d%b8%ea%b8%b0%ec%9d%b8-%ec%82%ac%ec%9a%b0%eb%82%98%eb%a5%bc-%ec%a2%80-%eb%8d%94-%ed%94%84%eb%9d%bc%ec%9d%b4%eb%b9%97%ed%95%98%ea%b2%8c-%ec%a6%90%ea%b8%b8-%ec%88%98-%ec%9e%88/", "note": "얼루어 코리아, 2026-01-20 (네이처 포레스트 스페이스·솔밭해수방)"},
+    {"title": "네이처 포레스트 라운지 카페 - 영종도 베이커리, 카페 맛집 - 다이닝코드", "url": "https://www.diningcode.com/profile.php?rid=t0P42Pgjxa7b", "note": "맛집 정보 사이트(공식 출처 아님, 보조 자료 — 오늘 영업 표시와 브레이크타임 02:00~07:00), 2026-12-18 확인"},
+    {"title": "세신샵 고운 | 인천광역시 영종구 영종동 | 목욕/스파 | 당근 동네 업체", "url": "https://www.daangn.com/kr/local-profile/%EC%84%B8%EC%8B%A0%EC%83%B5-%EA%B3%A0%EC%9A%B4-ujo27npjjvpd/", "note": "업소가 운영하는 당근 비즈프로필(여성 전용·영업시간·요금), 2026-10-08 수정·2026-10-30 저장본으로 확인"},
+    {"title": "카카오톡채널 - 세신샵 고운", "url": "https://pf.kakao.com/_tGfUxj", "note": "업소 카카오톡 채널(소개 문구만 확인), 2026-09-26 저장본으로 확인"},
+    {"title": "BIDAN「ビダン」2人部屋あり！親子でできる個室アカスリ 金浦空港に近くフライト前後の予約におすすめ<7時～22時/女性専用/金浦空港タクシー20分>", "url": "https://www.veltra.com/jp/asia/korea/seoul/a/194025", "note": "Veltra 예약 페이지(비단 방 구성·코스·요금·예약 시작 시각·가는 길·노쇼 규정), 2026-12-18 확인"},
+    {"title": "Spa Bidan | Women-only Private Bath & Body Scrub", "url": "https://creatrip.com/en/spot/14797", "note": "Creatrip 예약 페이지(예약 확정 1~2일, 표기 영업시간 13:00~22:00), 2026-12 확인"},
+    {"title": "Best Seoul Massage & Spa: 9 Top Spots for Travelers (2026)", "url": "https://creatrip.com/en/blog/14763", "note": "Creatrip 안내 글(비단 주소, 표기 영업시간 07:00~24:00), 2026-12 확인"},
+    {"title": "1600명 집단 사우나, 100년전 찜질방? 그 정체는[함영훈의 멋·맛·쉼]", "url": "https://www.heraldk.com/article/2025122517125060854", "note": "헤럴드경제, 2025-12-25 (인천조탕 위치·해수탕)"},
+    {"title": "행정안전부 「생활 목욕장업」 인허가 공공데이터", "url": "https://www.data.go.kr/", "note": "행정안전부 (공공데이터포털), 당사 목록 data/places.min.json 의 2026-10-31 내려받은 자료 기준(씨메르 2018년 인허가, 스파앳홈 인천공항T2점, 인천조탕·블루오션웰니스스파)"}
+  ]
+}
