@@ -1,0 +1,126 @@
+{
+  "pillar": "trip",
+  "related": [
+    "hot-springs",
+    "regions",
+    "health-safety",
+    "tattoos"
+  ],
+  "sources": [
+    {
+      "title": "Jagalchi Market (부산 자갈치시장)",
+      "url": "https://info.koreacharts.com/tour/en/2382544/contents.html",
+      "note": "KoreaCharts에 실린 한국관광공사 다국어 관광정보(영문, 05:00~22:00·첫째·셋째 화요일 휴무), 2026-12-19 확인"
+    },
+    {
+      "title": "釜山札嘎其市场",
+      "url": "https://info.koreacharts.com/tour/zh-cn/2658292/contents.html",
+      "note": "KoreaCharts에 실린 한국관광공사 다국어 관광정보(중국어 간체, 05:00~22:00·첫째·셋째 화요일 휴무), 페이지 확인일 2026-12-04"
+    },
+    {
+      "title": "동래온천 노천족욕탕",
+      "url": "https://info.koreacharts.com/tour/128706/contents.html",
+      "note": "KoreaCharts에 실린 한국관광공사 관광정보, 2026-12-14 수정"
+    },
+    {
+      "title": "허심청",
+      "url": "https://www.ktriptips.com/kor/tourspot/127419",
+      "note": "K-Trip Tips에 실린 한국관광공사 관광정보, 2026-12-18 갱신"
+    },
+    {
+      "title": "해운대온천센터",
+      "url": "https://info.koreacharts.com/tour/126108/contents.html",
+      "note": "KoreaCharts에 실린 한국관광공사 관광정보, 2026-12-12 수정"
+    },
+    {
+      "title": "할매탕",
+      "url": "https://info.koreacharts.com/tour/3083459/contents.html",
+      "note": "KoreaCharts에 실린 한국관광공사 관광정보, 2026-12-19 수정"
+    },
+    {
+      "title": "Spaland Centum City (스파랜드 센텀시티)",
+      "url": "https://info.koreacharts.com/tour/en/1000306/contents.html",
+      "note": "KoreaCharts에 실린 한국관광공사 다국어 관광정보(영문), 2026-12-19 확인"
+    },
+    {
+      "title": "아쿠아필드 전지점 & 센텀스파랜드 입장권 12월 특가",
+      "url": "https://nol.yanolja.com/leisure/10388821",
+      "note": "NOL(예매 플랫폼, 4시간권·초등학생부터 입장), 판매기간 ~2026-12-31"
+    },
+    {
+      "title": "연 200만명 찾는 동래온천…전국 네 번째 '온천도시' 지정",
+      "url": "https://www.dailian.co.kr/news/view/1696651",
+      "note": "데일리안, 2026-10-01"
+    },
+    {
+      "title": "부산지하철 7개월 만에 또 인상…3일부터 1구간 1600원",
+      "url": "https://www.khan.co.kr/article/202405020956001",
+      "note": "경향신문, 2024-05-02"
+    },
+    {
+      "title": "경남도, 12월 개통 양산도시철도 최초 운임 범위 의결",
+      "url": "https://mobile.newsis.com/view/NISX20260720_0003715291",
+      "note": "뉴시스(부산도시철도 운임체계 1구간 1,600원·2구간 1,800원 준용), 2026-07-20"
+    },
+    {
+      "title": "Busan Metro Introduces Card Payments for Single-Journey Tickets",
+      "url": "https://www.busan.go.kr/eng/bsnews01/1764153",
+      "note": "부산광역시 영문 누리집(부산교통공사 자료), 2026-11-18"
+    },
+    {
+      "title": "Gwangalli M Drone Light Show",
+      "url": "https://www.busan.go.kr/eng/bsevents/1713160",
+      "note": "부산광역시 영문 누리집 행사 안내(매주 토요일, 10~2월 19:00·21:00, 약 12분, 무료), 2026-12-19 확인"
+    },
+    {
+      "title": "Gwangalli M Drone Light Show: December Schedule",
+      "url": "https://www.busan.go.kr/eng/bsnews01/1766064",
+      "note": "부산광역시 영문 누리집, 2026-12-03"
+    },
+    {
+      "title": "Gwangalli Beach",
+      "url": "https://www.busan.go.kr/eng/beaches/1326145",
+      "note": "부산광역시 영문 누리집(광안역 3·5번 출구), 2026-12-19 확인"
+    },
+    {
+      "title": "Explore Everything Haeundae has to Offer",
+      "url": "https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltList.do?crsSn=241",
+      "note": "한국관광공사 VisitKorea 영문 추천 코스(약 5.59 km), 2026-12-19 확인"
+    },
+    {
+      "title": "Jagalchi Fish Market",
+      "url": "https://www.koreatodo.com/jagalchi-market",
+      "note": "KoreaToDo(여행 정보 사이트, 층별 안내·자갈치역 10번 출구 도보 5분), 2026-12-19 확인"
+    },
+    {
+      "title": "Haeundae Beach",
+      "url": "https://www.koreatodo.com/haeundae-beach",
+      "note": "KoreaToDo(여행 정보 사이트, 해운대역 3·5번 출구 도보 5분), 2026-12-19 확인"
+    },
+    {
+      "title": "Jagalchi Market",
+      "url": "https://world.nol.com/pois/eec0b58d-a529-4916-a543-4438fe8725ec?lang=en",
+      "note": "NOL World(예매 앱, BIFF 광장까지 도보 3분), 2026-12-19 확인"
+    },
+    {
+      "title": "Gukje Market",
+      "url": "https://world.nol.com/attractions/003385de-d1ca-41cd-8b15-ebcb7e19ac1a",
+      "note": "NOL World(예매 앱, BIFF 광장에서 도보 5분), 2026-12-19 확인"
+    },
+    {
+      "title": "부산 해운대 & 광안리 감성 코스",
+      "url": "https://blog.namanecard.com/busan-haeundae-gwangalli-course/",
+      "note": "나마네카드 블로그(여행 블로그, 광안역 5번 출구 도보 13분), 2026-07-10 수정"
+    },
+    {
+      "title": "Busan Metro Line 1",
+      "url": "https://en.wikipedia.org/wiki/Busan_Metro_Line_1",
+      "note": "영어 위키백과(이용자 편집 위키 — 역 순서·역 번호·전 구간 소요 시간), 2026-12-19 확인"
+    },
+    {
+      "title": "Busan Metro Line 2",
+      "url": "https://en.wikipedia.org/wiki/Busan_Metro_Line_2",
+      "note": "영어 위키백과(이용자 편집 위키 — 역 순서·역 번호), 2026-12-19 확인"
+    }
+  ]
+}

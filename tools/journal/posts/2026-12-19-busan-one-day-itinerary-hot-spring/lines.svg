@@ -1,0 +1,39 @@
+<svg viewBox="0 0 720 290" role="img" aria-label="Busan metro lines 1 and 2" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 272C70 258 130 266 210 252C290 238 350 248 440 240C505 232 545 208 600 184C650 164 690 158 720 150V290H0z" fill="#EAF2F7"/>
+<path d="M0 272C70 258 130 266 210 252C290 238 350 248 440 240C505 232 545 208 600 184C650 164 690 158 720 150" fill="none" stroke="#1E6E9C" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+<g fill="none" stroke="#1E6E9C" stroke-width="1.5" stroke-linecap="round" opacity="0.45">
+<path d="M250 274c8-5 16 5 24 0s16 5 24 0"/>
+<path d="M520 258c8-5 16 5 24 0s16 5 24 0"/>
+<path d="M640 214c8-5 16 5 24 0s16 5 24 0"/>
+</g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M82 252L118 230M336 44L344 20" stroke="#E8731A" stroke-width="5" stroke-dasharray="2 9"/>
+<path d="M118 230L176 196L300 140L336 44" stroke="#E8731A" stroke-width="5"/>
+<path d="M236 128L300 140M606 150L652 141" stroke="#2E9D4B" stroke-width="5" stroke-dasharray="2 9"/>
+<path d="M300 140L432 212L520 168L606 150" stroke="#2E9D4B" stroke-width="5"/>
+</g>
+<g fill="#FFFFFF" stroke="#2B2A28" stroke-width="2.5">
+<circle cx="118" cy="230" r="7"/>
+<circle cx="176" cy="196" r="7"/>
+<circle cx="300" cy="140" r="10"/>
+<circle cx="336" cy="44" r="7"/>
+<circle cx="432" cy="212" r="7"/>
+<circle cx="520" cy="168" r="7"/>
+<circle cx="606" cy="150" r="7"/>
+</g>
+<circle cx="300" cy="140" r="4" fill="#2B2A28"/>
+<g fill="none" stroke="#C13A2A" stroke-width="2" stroke-linecap="round">
+<path d="M362 50c-4-4 4-7 0-11M370 50c-4-4 4-7 0-11M378 50c-4-4 4-7 0-11M358 55a12 5 0 0 0 24 0"/>
+<path d="M512 200c-4-4 4-7 0-11M520 200c-4-4 4-7 0-11M528 200c-4-4 4-7 0-11M508 205a12 5 0 0 0 24 0"/>
+<path d="M626 128c-4-4 4-7 0-11M634 128c-4-4 4-7 0-11M642 128c-4-4 4-7 0-11M622 133a12 5 0 0 0 24 0"/>
+</g>
+<g font-family="monospace" font-size="16" font-weight="700" fill="#2B2A28" text-anchor="middle">
+<text x="102" y="220">1</text>
+<text x="186" y="224">2</text>
+<text x="300" y="174">3</text>
+<text x="314" y="42">4</text>
+<text x="432" y="196">5</text>
+<text x="514" y="152">6</text>
+<text x="598" y="134">7</text>
+</g>
+</svg>
