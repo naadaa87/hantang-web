@@ -1,0 +1,26 @@
+{
+  "pillar": "howto",
+  "related": ["food", "etiquette", "prices-hours", "health-safety"],
+  "sources": [
+    {"title": "[Seoul] Dongdaemun SPAREX Jjimjilbang Sauna Admission Ticket", "url": "https://www.seoultravelpass.com/en/products/1496-seoul-dongdaemun-sparex-jjimjilbang-sauna-admission-ticket", "note": "Seoul Travel Pass(예매 플랫폼 판매 페이지, 보조 자료), 2026-12-20 확인 (유의사항 5번: 술·음식 반입 금지. 동묘점 판매 페이지 products/1538 도 같은 문구)"},
+    {"title": "SPAREX Sauna Entrance Ticket (Jjimjilbang) - Dongdaemun/Dongmyo Branch", "url": "https://www.trazy.com/experience/detail/sparex-sauna-entrance-ticket-dongdaemun-dongmyo", "note": "Trazy(예매 플랫폼 판매 페이지, 보조 자료), 2026-12-20 확인 (외부 음식·음료 반입 불가)"},
+    {"title": "아쿠아필드 전지점 & 센텀스파랜드 입장권 12월 특가", "url": "https://nol.yanolja.com/leisure/10388821", "note": "NOL(예매 플랫폼 판매 페이지, 보조 자료), 판매기간 ~2026-12-31, 2026-12-20 확인 (유의사항: 음식물 반입 불가. 아쿠아필드·신세계 스파랜드 공식 페이지는 열리지 않았음)"},
+    {"title": "클럽디 오아시스 FAQ", "url": "https://clubdoasis.com/guide/faq", "note": "클럽디 오아시스 공식 홈페이지(게시일 표시 없음), 2026-12-20 확인 (반입 제한 물품: 음식물·돗자리·유리 소재의 모든 제품 등)"},
+    {"title": "CLUBD OASIS User Guidelines", "url": "https://www.clubdoasis.com/guide/en/guide", "note": "클럽디 오아시스 공식 홈페이지 영문판(게시일 표시 없음), 2026-12-20 확인 (외부 음식 전면 금지·음식 보관소, 영유아·알레르기 특별식은 안내 데스크에 요청, 주류 반입 금지, 시설 안에서 파는 주류는 지정 장소에서만)"},
+    {"title": "파라다이스시티 씨메르 시설 안내", "url": "https://www.p-city.com/front/cimer/facility?language=KO", "note": "파라다이스시티 공식 홈페이지(게시일 표시 없음), 2026-12-20 확인 (아쿠아스파존 음식물 반입 금지, 식후 30분 이내 입욕 금지)"},
+    {"title": "파라다이스시티 홈페이지 FAQ (씨메르)", "url": "https://p-city.com/front/faq?language=KO&mCode=000005", "note": "파라다이스시티 공식 홈페이지, 2026-12-18 확인 (물을 제외한 외부 음식·음료 반입 불가). 2026-12-20 에는 열지 못해 다시 보지 못했고 본문에 확인 날짜를 밝힘"},
+    {"title": "영업자 준수사항", "url": "https://www.ddm.go.kr/health/contents.do?key=1317", "note": "서울 동대문구 보건소(수정일 표시 없음), 2026-12-20 확인 (공중위생관리법 시행규칙 별표 4 목욕장업자 준수사항: 목욕장 안의 먹는 물 기준, 음주 등으로 정상적인 이용이 곤란한 사람 출입 금지, 발한실 게시문의 '술을 마신 후 2시간 이내'. 손님의 음식물 반입에 관한 항목은 없음)"},
+    {"title": "공중위생영업자 준수사항", "url": "https://www.geumcheon.go.kr/health/contents.do?key=1435", "note": "서울 금천구 보건소, 최종수정일 2019-07-23, 2026-12-20 확인 (같은 항목. 법령 원문과 관보는 보지 않음)"},
+    {"title": "[포커스] 일부 외부 음식물, 이제 극장 반입 된다", "url": "https://cine21.com/news/view/?mag_id=52760", "note": "씨네21 669호, 2008-09-02 (2008-08-25 공정거래위원회가 CGV·메가박스·롯데시네마·프리머스시네마에 외부 음식물 허용 범위를 넓히도록 권고)"},
+    {"title": "Moviegoers Allowed to Take Foods Bought Outside Into Theaters", "url": "https://www.koreatimes.co.kr/southkorea/20080825/moviegoers-allowed-to-take-foods-bought-outside-into-theaters", "note": "The Korea Times, 2008-08-25 (같은 조치를 '명령'으로 보도. 두 매체의 표현이 달라 본문에는 '범위를 넓히게 했다'고만 씀)"},
+    {"title": "[바른 공정거래-Law] 영화관은 되는데 워터파크는 안 되는 이유", "url": "https://www.etoday.co.kr/news/view/1986015", "note": "이투데이 오피니언(법무법인 변호사 기고), 2021-01-19 (2014년 공정거래위원회가 가져온 음식을 먹을 곳이 근처에 있으면 워터파크의 음식 반입 금지에 위법 소지가 없다고 보고 주의·촉구만 했다는 서술, 식수·이유식은 허용. 공정위 자료는 직접 확인하지 못함)"},
+    {"title": "\"일반 찜질방은 명함도 못 내민다\"… 숯가마 고수들만 안다는 경기도 '겨울 성지'", "url": "https://www.wikitree.co.kr/articles/1115684", "note": "위키트리, 2026-02-14 (용인 운배마루숯가마: 일반 음식물 반입 불가, 고구마·가래떡·옥수수는 허용, 육류·주류·외부 배달 음식·과일·도시락은 금지)"},
+    {"title": "돌아다니기 힘든 겨울 나들이에 딱! 이색 찜질방 3 #가볼만한곳", "url": "https://www.elle.co.kr/article/83268", "note": "엘르 코리아, 2023-12-22 (양주 장흥 참숯가마: 고기·야채·버섯·옥수수를 준비해 가라는 필자의 권유)"},
+    {"title": "사실 맛집이 아닌지 의심되는 서울 근교 이색 찜질방 3", "url": "https://www.elle.co.kr/article/1879439", "note": "엘르 코리아, 2025-03-28 (북수원 온천: 치맥 세트, 생맥주는 1인 2잔까지라는 전언)"},
+    {"title": "숯가마 삼겹살이 있는 전국 찜질방 4", "url": "https://www.esquirekorea.co.kr/article/76041", "note": "에스콰이어 코리아, 2023-03-22 (숲속한방랜드: 매점에서 고구마·떡을 사서 구워 먹는다는 서술)"},
+    {"title": "숲속한방랜드", "url": "https://korean.visitseoul.net/entertainment/2024-sshbl/KOPnnbbgy", "note": "Visit Seoul(서울관광재단), 제작 2024-07-19·수정 2026-11-05 (가래떡과 고구마를 구워 먹는 곳. 외부 음식 반입 여부는 적혀 있지 않음)"},
+    {"title": "인천 파라다이스 호텔의 씨메르에서 보낸 당일치기 가을 스파 여행", "url": "https://www.yeogi.com/content/tripholic-dom-ko-incheon-cimer-spa-tips", "note": "여기어때 여행매거진(이용자 방문기, 보조 자료), 2026-11-20 (시그니처 짬뽕 21,000원)"},
+    {"title": "한국 찜질방 추천 6곳, 처음 가도 쉬운 이용법과 예절", "url": "https://www.lguplus.com/korea-sim/kor/pc/support/blog/korea_jjimjilbang_guide", "note": "LG유플러스 여행 블로그(기업 블로그, 보조 자료), 2026-11-03 수정 (음식은 매점이나 식당처럼 정해진 장소에서 먹고 마신다는 안내)"},
+    {"title": "동네 목욕탕 \"오늘도 목욕합니다\" [S 스토리]", "url": "https://www.segye.com/newsView/20200117510815", "note": "세계일보, 2020-01-19 (세신사가 캔·병 음료와 직접 만든 냉커피·감식초 등을 판다는 서술. 여탕을 설명하는 대목에 나오지만 문장 자체는 여탕이라고 적지 않아 본문에서는 '세신사'로만 씀)"}
+  ]
+}
