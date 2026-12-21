@@ -1,0 +1,20 @@
+{
+  "pillar": "spot",
+  "related": ["hot-springs", "hot-spring-trips", "tattoos", "first-visit"],
+  "sources": [
+    {"title": "제주산방산탄산온천 운영안내", "url": "https://www.tansanhot.com/bbs/board.php?bo_table=yp_guide01&wr_id=1", "note": "시설 공식 누리집(게시 날짜 없음), 2026-12-21 확인 (구역별 영업시간·요금·이용 시간·초과 요금, 도민·소인 요금, 노천탕 복장, 수영복 대여 2,000원, 2004년 5월 온천원보호지구 지정)"},
+    {"title": "제주산방산탄산온천 운영방침", "url": "https://www.tansanhot.com/bbs/board.php?bo_table=yp_introduction02&wr_id=1", "note": "시설 공식 누리집(게시 날짜 없음), 2026-12-21 확인 (2005년 개장·'제주도 최초', 지하 600m·평균 29~31°C, 유리탄산 1,628mg/L, '구명수'의 두 가지 뜻, 입욕 시간대별 설명 표)"},
+    {"title": "제주산방산탄산온천 공지사항: 공항 대중교통 안내(2018.8월 수정)", "url": "https://www.tansanhot.com/bbs/board.php?bo_table=yp_board02&wr_id=7", "note": "시설 공식 누리집 공지, 작성 2015-07-03·제목에 2018년 8월 수정 표기 (공항에서 182·151번 → 정존마을 → 운진항행 252번 → 탄산온천 정류장)"},
+    {"title": "제주산방산탄산온천 공지사항", "url": "https://www.tansanhot.com/bbs/board.php?bo_table=yp_board02", "note": "시설 공식 누리집 공지 목록, 2026-12-21 확인 (최신 공지 2023-08-17, 연중무휴 공지 2021-02-04)"},
+    {"title": "제주 산방산탄산온천", "url": "https://www.ktriptips.com/kor/tourspot/128555", "note": "K-Trip Tips에 실린 한국관광공사 관광정보, 2026-05-22 수정 (개장일 2005-03-05, 연중무휴, 영업시간, 유리 천장과 벽)"},
+    {"title": "겨울철 가볼 만한 온천 6곳…설악의 설경부터 제주 화산 풍경까지", "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148957563", "note": "대한민국 정책브리핑(행정안전부 발표), 2026-01-06 ('2004년 제주 첫 대중 온천'으로 서술)"},
+    {"title": "\"처음엔 서늘한데 조금 지나면 달라진다\"…29~31도 제주의 이색 탄산온천", "url": "https://www.news-wa.com/article/travel/tour-korea/2026/12/08/20261208500019", "note": "뉴스와(newsWA), 2026-12-09 (영업시간·요금·이용 시간, 지하 600m·29~31°C, 수영복 대여 2,000원)"},
+    {"title": "\"뜨거운 온천인 줄 알았는데 미지근하다?\"…31℃ 제주 탄산온천의 반전", "url": "https://news-wa.com/article/travel/tour-korea/2026/11/14/20261114500027", "note": "뉴스와(newsWA), 2026-11-15 (기포가 치료 효과를 보장하지 않는다는 서술, 겨울 야외 온천 뒤 체온 저하 주의)"},
+    {"title": "제주 산방산 탄산온천…지하 600m에서 솟은 천연수로 즐기는 노천탕과 산방산 조망", "url": "https://www.telltrip.com/domestic-travel/sanbangsan-carbonated-hot-spring-jeju-spa/", "note": "여행을 말하다(Telltrip), 2026-02-11 게시·2026-06-12 수정 (실내 탕 구성: 원수탕·미온탕·온탕·열탕·냉탕, 용머리해안 차로 5~7분)"},
+    {"title": "Jeju Island Sanbangsan Mountain Carbonate Hot Springs", "url": "https://www.trazy.com/ko/experience/detail/jeju-island-sanbangsan-mountain-carbonate-hot-springs", "note": "Trazy(예매 플랫폼 판매 페이지, 보조 자료), 2026-12-21 확인 (가온한 탕도 같은 온천수이나 탄산이 덜하다는 설명)"},
+    {"title": "제주특별자치도 252번 버스 노선도·시간표", "url": "https://info.koreacharts.com/citybus/route/JEB405325203/contents.html", "note": "코리아차트(국토교통부 버스정보시스템 TAGO 자료 재게시, 보조 자료), 2026-12-21 갱신 (제주버스터미널~운진항, 정류소 '정존마을'·'덕수초등학교'·'탄산온천')"},
+    {"title": "용머리해안", "url": "https://www.ktriptips.com/kor/tourspot/228854", "note": "K-Trip Tips에 실린 한국관광공사 관광정보, 2026-12-18 수정 (09:00~17:00, 어른 2,000원, 기상 악화·만조 때 출입 통제, 문의 064-794-2940)"},
+    {"title": "“한국에 그랜드캐니언이 있다는 말, 진짜네요”… 180만 년 화산이 새긴 절벽 해안 탐방지", "url": "https://www.telltrip.com/domestic-travel/yongmeori-coast-jeju-low-tide-trail/", "note": "여행을 말하다(Telltrip), 2026-07-08 게시·2026-08-11 수정 (용머리해안 한 바퀴 30분~1시간)"},
+    {"title": "제주를 걷는 새로운 방법③자연 따라 걷기-산방산·용머리해안 지질트레일", "url": "https://m.seoul.co.kr/news/2014/06/05/20140605500169", "note": "서울신문(트래비), 2014-06-05 (용머리해안은 화산재가 겹겹이 쌓여 만들어졌다는 설명, 지질트레일이 산방산 탄산온천을 지난다는 서술)"}
+  ]
+}
