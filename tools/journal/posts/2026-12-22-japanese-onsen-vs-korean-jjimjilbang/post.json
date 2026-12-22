@@ -1,0 +1,106 @@
+{
+  "pillar": "culture",
+  "related": [
+    "bath-types",
+    "etiquette",
+    "tattoos",
+    "hot-springs"
+  ],
+  "sources": [
+    {
+      "title": "温泉の定義",
+      "url": "https://www.env.go.jp/nature/onsen/point/index.html",
+      "note": "環境省 (일본 환경성), 2026-12-22 열람"
+    },
+    {
+      "title": "令和６年度温泉利用状況",
+      "url": "https://www.env.go.jp/nature/onsen/pdf/6-7_p_1.pdf",
+      "note": "環境省, 2025년 3월 말 기준"
+    },
+    {
+      "title": "公衆浴場法概要",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/seikatsu-eisei/seikatsu-eisei04/04.html",
+      "note": "厚生労働省 (일본 후생노동성), 2026-12-22 열람"
+    },
+    {
+      "title": "区内公衆浴場の入浴料金改定のお知らせ",
+      "url": "https://www.city.nerima.tokyo.jp/kankomoyoshi/event/sonota/yokuzyou/nyuuyokuryoukinn.html",
+      "note": "練馬区 (도쿄도 네리마구), 2026-07-24"
+    },
+    {
+      "title": "How to Best Enjoy Japan’s Onsen",
+      "url": "https://www.japan.travel/en/guide/how-to-best-enjoy-onsen/",
+      "note": "Japan National Tourism Organization (JNTO), 2026-01-23"
+    },
+    {
+      "title": "公衆浴場における混浴制限年齢について",
+      "url": "https://www.pref.chiba.lg.jp/eishi/koushuueisei/sonohoka/konyokunenreiseigen.html",
+      "note": "千葉県, 2024-12-25"
+    },
+    {
+      "title": "公衆浴場における混浴制限年齢の引き下げについて（静岡県公衆浴場法施行条例の一部改正）",
+      "url": "https://www.pref.shizuoka.jp/kenkofukushi/eiseiyakuji/eiseionsen/1040424/1053060.html",
+      "note": "静岡県, 2023-03-31"
+    },
+    {
+      "title": "入れ墨（タトゥー）も入浴OKの宿泊施設は約3割、苦情の発生は約半数に　－観光庁調査",
+      "url": "https://www.travelvoice.jp/20151022-53183",
+      "note": "トラベルボイス, 2015-10-22"
+    },
+    {
+      "title": "入れ墨（タトゥー）がある外国人旅行者の入浴に関する対応について",
+      "url": "https://www.mhlw.go.jp/content/11130500/001361312.pdf",
+      "note": "厚生労働省 事務連絡 2016-03-18 (観光庁 2016-03-16 문서 첨부)"
+    },
+    {
+      "title": "Soaking In Tokyo's Rich Sento Culture",
+      "url": "https://www.tokyoupdates.metro.tokyo.lg.jp/en/post-1607/",
+      "note": "TOKYO UPDATES (Tokyo Metropolitan Government), 2025-09-10"
+    },
+    {
+      "title": "Super Sento: Your Guide to Japan's Bath-Themed Amusement Parks",
+      "url": "https://www.tsunagujapan.com/super-sento-bath-themed-amusement-park/",
+      "note": "tsunagu Japan, 2022-08-12 (2024-11-07 수정)"
+    },
+    {
+      "title": "韓国サウナ「チムジルバン」のおすすめ施設まとめ!楽しみ方も徹底解説",
+      "url": "https://onsen.nifty.com/onsen-matome/250619033199/",
+      "note": "ニフティ温泉, 게시 날짜 표기 없음 (2026-12-22 열람)"
+    },
+    {
+      "title": "Busan couple documents Korea's bathhouse heritage",
+      "url": "https://www.koreatimes.co.kr/lifestyle/trends/20250219/busan-couple-documents-koreas-bathhouse-heritage",
+      "note": "The Korea Times, 2025-02-19"
+    },
+    {
+      "title": "한국 목욕탕처럼 행동하면 ‘민폐’…몰라서 낭패 보는 일본 온천 입욕 규칙 [여행&]",
+      "url": "https://www.segye.com/newsView/20260826506020",
+      "note": "세계일보, 2026-08-26"
+    },
+    {
+      "title": "온천법",
+      "url": "https://www.nepla.ai/law/%EC%98%A8%EC%B2%9C%EB%B2%95",
+      "note": "네플라 (법령 사본, 시행 2023-05-16), 관보 원문은 확인하지 않음"
+    },
+    {
+      "title": "공중위생영업자 준수사항",
+      "url": "https://www.geumcheon.go.kr/health/contents.do?key=1435",
+      "note": "금천구 보건소, 2019-07-23 수정 (공중위생관리법 시행규칙 별표 4 게시본)"
+    },
+    {
+      "title": "공중위생업 시설기준",
+      "url": "https://www.guro.go.kr/health/contents.do?key=1425",
+      "note": "구로구 보건소, 2019-10-16 수정"
+    },
+    {
+      "title": "내일부터 목욕탕 남녀동반 출입금지 연령 만5세 → 만4세 하향 조정",
+      "url": "https://www.ytn.co.kr/_ln/0103_202206212321309306",
+      "note": "YTN, 2022-06-21"
+    },
+    {
+      "title": "정장 1벌 1만7천원…세탁료 2년 새 23% 껑충",
+      "url": "https://www.hankyung.com/article/2026092776381",
+      "note": "한국경제, 2026-09-27 (소비자24 개인서비스요금 자료)"
+    }
+  ]
+}
