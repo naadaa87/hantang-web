@@ -1,0 +1,19 @@
+{
+  "pillar": "korea",
+  "related": ["food", "hot-springs", "health-safety", "prices-hours"],
+  "sources": [
+    {"title": "[with+] 목욕탕의 유바바", "url": "https://www.kyeongin.com/article/1763196", "note": "경인일보(소설가 칼럼), 2026-05-07"},
+    {"title": "목욕탕이라는 세계", "url": "https://kbmaeil.com/article/202312050378532", "note": "경북매일(소설가 칼럼), 2023-12-06 게재"},
+    {"title": "[레트로K] 목욕탕서 집밥 한상… 오다가다 이야기꽃, 40년 사랑방 비결", "url": "https://www.kyeongin.com/article/1752954", "note": "경인일보, 2025-10-04(2025-10-17 수정)"},
+    {"title": "남녀가 서로 몰랐던 목욕탕 벗겨보기", "url": "https://weekly.khan.co.kr/article/202001031558481", "note": "주간경향, 2020-01-03"},
+    {"title": "“목욕탕에서 잠까지 잔다고?”…외국인이 놀라는 한국 찜질방", "url": "https://www.wikitree.co.kr/articles/1149242", "note": "위키트리, 2026-07-29"},
+    {"title": "사실 맛집이 아닌지 의심되는 서울 근교 이색 찜질방 3", "url": "https://www.elle.co.kr/article/1879439", "note": "엘르 코리아, 2025-03-28"},
+    {"title": "\"일반 찜질방은 명함도 못 내민다\"… 숯가마 고수들만 안다는 경기도 '겨울 성지'", "url": "https://www.wikitree.co.kr/articles/1115684", "note": "위키트리, 2026-02-14"},
+    {"title": "용인 운배마루 숯가마…1,500도 열기 활용한 4단계 찜질과 3초 초벌 삼겹살 체험", "url": "https://www.telltrip.com/domestic-travel/yongin-unbaemaru-charcoal-sauna-3s-pork/", "note": "여행을 말하다(Telltrip), 2026-02-15(2026-06-12 수정)"},
+    {"title": "눈바람엔 '뜨끈', 옛길엔 '고즈넉'… 겨울 수안보가 부른다", "url": "https://www.segye.com/newsView/20261222509835", "note": "세계일보, 2026-12-22"},
+    {"title": "[K-로컬푸드 스토리] ‘왕의 온천’ 수안보 별미…충주 꿩요리, 관광자원으로 부상", "url": "https://www.foodtoday.or.kr/news/article.html?no=203402", "note": "푸드투데이, 2026-03-25"},
+    {"title": "기장쪽파로 만든 동래파전,나른한 봄철 제 맛이네", "url": "https://www.busan.go.kr/news/specnews/view?dataNo=65235", "note": "부산광역시 누리집(다이내믹 부산 연재, 음식문화칼럼니스트 기고), 2021-03-31"},
+    {"title": "돌아온 사우나 문화, 놓치지 말아야 할 안전 수칙 [건강 나침반]", "url": "https://www.kukinews.com/article/view/kuk202601190048", "note": "쿠키뉴스(가정의학과 전문의 기고), 2026-01-19"},
+    {"title": "\"엄마들 가는 데잖아\" 옛말…MZ 몰리는 사우나, 이렇게 하면 '독'", "url": "https://www.mt.co.kr/thebio/2026/01/20/2026012014435579057", "note": "머니투데이, 2026-01-20"}
+  ]
+}
