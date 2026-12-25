@@ -1,0 +1,22 @@
+{
+  "pillar": "spot",
+  "related": ["families", "seshin", "overnight", "first-visit"],
+  "sources": [
+    {"title": "Spa Lei", "url": "https://english.visitseoul.net/area/Spa-Lei-EN/ENP009746", "note": "서울관광재단 Visit Seoul 영문판(여성 전용·24시간·화요일 정기점검·입장료 22,000원·신사역 5번 출구 280m), 2026-10-28 수정본, 2026-12-25 확인"},
+    {"title": "스파레이", "url": "https://korean.visitseoul.net/entertainment/%EC%8A%A4%ED%8C%8C%EB%A0%88%EC%9D%B4_/9746", "note": "서울관광재단 Visit Seoul 한국어판, 수정일 2026-10-28, 2026-12-25 확인"},
+    {"title": "Spa Lei (스파레이)- VISITKOREA", "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=97971", "note": "한국관광공사 VisitKorea 영문판(12시간 16,000원 표기, 날짜 없음), 2026-12-25 확인"},
+    {"title": "요즘 MZ는 여길 간다고? 셀럽들이 다니는 사우나와 사우나 즐기는 팁!", "url": "https://www.allurekorea.com/2025/12/25/%ec%9a%94%ec%a6%98-mz%eb%8a%94-%ec%97%ac%ea%b8%b8-%ea%b0%84%eb%8b%a4%ea%b3%a0-%ec%85%80%eb%9f%bd%eb%93%a4%ec%9d%b4-%eb%8b%a4%eb%8b%88%eb%8a%94-%ec%82%ac%ec%9a%b0%eb%82%98%ec%99%80-%ec%82%ac%ec%9a%b0/", "note": "얼루어 코리아, 2025-12-25 (스파레이 탕 구성·소나무 장작 한증막)"},
+    {"title": "행정안전부 「생활 목욕장업」 인허가 공공데이터", "url": "https://www.data.go.kr/", "note": "행정안전부 (공공데이터포털), 당사 목록 data/places.min.json 의 2026-10-31 내려받은 자료로 2026-12-25 직접 계산(상호에 '여성'·'남성'이 든 곳 수, 시설별 인허가 연도)"},
+    {"title": "Spa Heum Gangnam: Women-Only Private Korean Body Scrub, Courses & Booking", "url": "https://creatrip.com/en/blog/14693", "note": "Creatrip 안내 글(스파 헤움 여성 전용·영업시간·찾아가는 길·예약금·취소 조건), 2026-12-02 수정본"},
+    {"title": "Spa Heum", "url": "https://creatrip.com/en/spot/14805", "note": "Creatrip 예약 페이지(스파 헤움 코스 8종·요금표 '2025년 3월 기준'), 2026-12-25 확인"},
+    {"title": "손맛의 절대 경지, 직접 경험한 K-세신의 끝", "url": "https://www.vogue.co.kr/2026/07/31/%ec%86%90%eb%a7%9b%ec%9d%98-%ec%a0%88%eb%8c%80-%ea%b2%bd%ec%a7%80-%ec%a7%81%ec%a0%91-%ea%b2%bd%ed%97%98%ed%95%9c-k-%ec%84%b8%ec%8b%a0%ec%9d%98-%eb%81%9d/", "note": "보그 코리아, 2026-07-31 (스파 헤움 체험 기사, 코스 요금 154,000·165,000원)"},
+    {"title": "프라이빗 목욕탕 가실 분?", "url": "https://www.harpersbazaar.co.kr/article/1898177", "note": "하퍼스 바자 코리아, 2026-03-04 (스파 헤움 여성 전용·08:00~24:00)"},
+    {"title": "[㈜스파헤움] 기업정보", "url": "https://www.albamon.com/jobs/detail-company/5mdvgOTdTGrVmcp25nylvg==", "note": "알바몬 기업 정보(프라이빗 1인 세신샵, 2026-12-01 수정 — 영업 여부 확인용)"},
+    {"title": "Bathhouses that cater to just you ― no more awkward nudity", "url": "https://www.koreaherald.com/article/10522102", "note": "The Korea Herald, 2025-07-02 (1인 세신샵의 여성 전용 방침, 스파 헤움·술리스·슬릭)"},
+    {"title": "Seoul Body Scrub: Where to Book a Private Room (12 Spas, 2027)", "url": "https://creatrip.com/en/blog/14716", "note": "Creatrip 안내 글(수련·슬릭·ONA 동대문점의 요금·영업시간·이용 대상), 2026-12-22 수정본"},
+    {"title": "중구 신당역 세신샵수련 세신마사지", "url": "https://www.makangs.com/shop.php?code=4418", "note": "마캉스 예약 페이지(수련 코스·영업시간, 날짜 표기 없음), 2026-12-25 확인"},
+    {"title": "한국의 세신 문화를 재해석하다, 단오풍정", "url": "https://heypop.kr/n/133163/", "note": "헤이팝, 2026-01-28 (여성 전용으로 연 이유에 대한 창업자 인터뷰)"},
+    {"title": "전통 세신에 빠진 외국인들… '핫플'로 부상한 한국식 목욕탕", "url": "https://www.koreajoongangdaily.com/lifestyle/11136681", "note": "Korea JoongAng Daily, 2025-08-29 (일반 목욕탕 세신 2만~4만 원)"},
+    {"title": "Korea Jjimjilbang Guide: 10 Korean Saunas from the Capital Area to Busan and Jeju (2027)", "url": "https://creatrip.com/en/blog/347", "note": "Creatrip 안내 글(황금사우나 명동을 여성 전용 24시간 시설로 소개), 2026-12-10 수정본"}
+  ]
+}
