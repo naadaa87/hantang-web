@@ -1,0 +1,81 @@
+{
+  "pillar": "trip",
+  "related": [
+    "hot-springs",
+    "overnight",
+    "health-safety",
+    "hot-spring-trips"
+  ],
+  "sources": [
+    {
+      "title": "2027년 새해 첫 해 몇 시에 뜰까…독도 7시 26분, 서울 7시 47분",
+      "url": "https://www.yesmda.com/news/75524",
+      "note": "예스타임즈(한국천문연구원 해 출몰 시각 자료 인용, 강릉 07:40·속초 07:42), 2026-12-17"
+    },
+    {
+      "title": "2026년 마지막 해넘이·2027년 첫 해돋이 시각 총정리",
+      "url": "https://www.gukjenews.com/news/articleView.html?idxno=3792134",
+      "note": "국제뉴스(한국천문연구원 자료 인용, 정동진 07:39·시민박명 07:10), 2026-12-24"
+    },
+    {
+      "title": "강릉 새해 해맞이 주문진까지 확대…도깨비 불꽃 축제 첫 개최, 경포·정동진 등 3곳서 신년 행사",
+      "url": "https://www.kukinews.com/article/view/kuk202612220025",
+      "note": "쿠키뉴스, 2026-12-22"
+    },
+    {
+      "title": "강릉시, 해맞이 행사 주문진까지 확대…새해 0시 불꽃 터진다",
+      "url": "https://www.fnnews.com/news/202612221142431461",
+      "note": "파이낸셜뉴스, 2026-12-22"
+    },
+    {
+      "title": "강원 동해안 50만 해맞이 인파…‘병오년’ 새해 일출에 희망 기원",
+      "url": "https://www.kwnews.co.kr/article/202601012086908",
+      "note": "강원일보, 2026-01-02(지면)"
+    },
+    {
+      "title": "동해안 해맞이객 ‘전국 최대’ 전망… 안전관리 비상",
+      "url": "https://www.kado.net/news/articleView.html?idxno=2093326",
+      "note": "강원도민일보(행정안전부 전망치 인용), 2026-12-23"
+    },
+    {
+      "title": "코레일 서울본부, 서울-강릉 해돋이 임시열차 운행",
+      "url": "https://www.redaily.co.kr/news/articleView.html?idxno=18279",
+      "note": "철도경제신문, 2026-11-24"
+    },
+    {
+      "title": "10만 원대, 알찬 새해 일출 여행…열차로 떠나요",
+      "url": "https://biz.heraldcorp.com/article/10961641",
+      "note": "헤럴드경제, 2026-12-07"
+    },
+    {
+      "title": "정동진 바다서 볼까, 가리왕산서 맞을까…새해 첫 해돋이 열차 뜬다",
+      "url": "https://www.thepublic.kr/news/articleView.html?idxno=330334",
+      "note": "더퍼블릭, 2026-12-07"
+    },
+    {
+      "title": "속초 척산온천휴양촌, 53℃ 천연 온천… 1만1000원에 노천탕과 금강송 숲길",
+      "url": "https://thetravelnews.co.kr/2026/12/sokcho-cheoksan-hot-spring-resort/",
+      "note": "여행레저신문, 2026-12-05"
+    },
+    {
+      "title": "\"11,000원에 4,000m에서 용출되는 천연수?\"... 새벽 5시 반부터 열리는 53℃ 온천",
+      "url": "https://www.telltrip.com/domestic-travel/cheoksan-hot-springs-sokcho-forest-resort/",
+      "note": "여행을 말하다(여행 웹진, 찜질방 요금·마을버스·남녀 노천탕), 2026-12-11"
+    },
+    {
+      "title": "\"16,000원에 바데탕·온천탕·사우나를 한 번에\"... 온천수 미네랄 성분 압도적 높은 힐링 명소",
+      "url": "https://www.ardentnews.co.kr/news/articleView.html?idxno=23223",
+      "note": "아던트뉴스(여행 웹진, 호텔탑스텐 금진온천), 2026-12-21"
+    },
+    {
+      "title": "바다 도시 속초의 따끈한 겨울 명소, 척산온천",
+      "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=2891d858-8e5c-4aee-a83b-d6703c4a1d07",
+      "note": "한국관광공사 대한민국 구석구석(서울–속초 버스 첫차·소요 시간), 2019-04 갱신"
+    },
+    {
+      "title": "척산족욕공원",
+      "url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=d26a267e-4bfe-4a1d-b54f-72a0005bafb7",
+      "note": "한국관광공사 대한민국 구석구석(매년 3월 1일~11월 30일 운영), 2026-12-26 확인"
+    }
+  ]
+}
