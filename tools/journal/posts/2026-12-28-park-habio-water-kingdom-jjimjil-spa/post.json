@@ -1,0 +1,18 @@
+{
+  "pillar": "spot",
+  "related": ["families", "first-visit", "tattoos", "prices-hours"],
+  "sources": [
+    {"title": "파크하비오 워터킹덤 – 서울 도심 실내 워터파크 & 찜질스파", "url": "https://korean.visitseoul.net/entertainment/ParkHabio-WaterKingdom/KOP0jakmu", "note": "Visit Seoul(서울관광재단, 서울 공식 관광정보), 제작 2025-07-21·수정 2026-11-06 (찜질방 07:00~22:00·사우나 07:00~23:00·워터파크 10:00~18:00·마감 1시간 전까지 입장, 화·수 워터파크 휴장, 매달 마지막 주 수요일 전체 휴장, 산토리니 테마, 장지역 4번 출구 536m, 라커키 후불 결제, 홈페이지 언어 한국어)"},
+    {"title": "Park Habio Water Kingdom – Indoor Water Park & Jjimjil Spa", "url": "https://english.visitseoul.net/entertainment/ParkHabio-WaterKingdom/ENP0jakmu", "note": "Visit Seoul 영문판, 게시 2025-07-21·수정 2026-11-06 (영업시간·휴무·주소·교통이 국문판과 같음)"},
+    {"title": "파크하비오 워터킹덤&스파", "url": "https://www.ktriptips.com/kor/tourspot/2606150", "note": "K-Trip Tips에 실린 한국관광공사 관광정보, 갱신 2026-10-13 (개장일 2017-03-25, 요금: 사우나 평일 15,000·주말 16,000, 찜질스파 평일 18,000·주말 20,000, 소인 요금, 워터파크 시즌별 55,000~75,000, 370m 실내 토렌트리버, 외국인 현장 예매 가능)"},
+    {"title": "Park Habio Water Kingdom Water Park & Jjimjil Spa (파크하비오 워터킹덤&스파)", "url": "https://www.ktriptips.com/eng/tourspot/3405270", "note": "K-Trip Tips에 실린 한국관광공사 영문 관광정보, 수정 2025-10-24 (워터파크 55,000~75,000원, 찜질스파 15,000~20,000원, 개장일 2017-03-25)"},
+    {"title": "파크하비오 워터킹덤&스파 - 서울 송파구 여행 가볼 만한 곳, 추천 코스와 주차 꿀팁", "url": "https://info.koreacharts.com/tour/2606150/contents.html", "note": "코리아차트(한국관광공사 자료 재게시, 보조 자료), 정보 기준일 2026-12-28 (영업시간·쉬는 날·요금이 한국관광공사 자료와 같음)"},
+    {"title": "파크하비오 찜질스파 상시 06.02~01.31", "url": "https://leisure-web.yanolja.com/leisure/10338165", "note": "NOL(야놀자) 입장권 판매 페이지에 실린 운영사 이용안내, 2026-12-28 확인·판매 및 유효기간 2027-01-31까지 (온라인 판매가 대인 주중 16,000·주말 18,000, 대인·소인 기준, 13개월 미만 무료, 시간제·초과 시간당 5,000원, 재입장 불가, 수건 지급, 음식물 반입 금지, 95cm·48개월 이상 혼욕 불가, 미성년자 보호자 동의, 화·수 워터파크 미운영, 마지막 주 수요일 전체 휴장, 장지역 4번 출구 길 안내)"},
+    {"title": "파크하비오 레저/티켓 할인 예약", "url": "https://nol.yanolja.com/leisure/brand/18", "note": "NOL(야놀자) 브랜드 목록, 2026-12-28 확인 (워터킹덤&찜질스파 통합이용권 31,500원부터·01.31까지)"},
+    {"title": "파크하비오 워터킹덤&스파 | 여기유", "url": "https://xn--ok0b236bp0a.com/place/12786", "note": "여기유(장소 정보 사이트, 보조 자료), 2024년 8월 등록·2026-12-28 확인 (찜질방 구성: 황등석 한증막·고온방·아이스방·소금방·보석방·황토방·참숯방, 워터파크 시설 이름)"},
+    {"title": "Park Habio Water Kingdom Seoul 2026: Indoor Waterpark Fun for Families", "url": "https://www.trvlogue.com/en/seoul-water-kingdom-family-guide", "note": "Trvlogue(방문자 블로그, 보조 자료), 2026-09-07 게시·2026-09-12 수정 (파도풀·슬라이드, 워터파크는 수건을 따로 챙겨야 한다는 서술)"},
+    {"title": "서울 지하철 8호선", "url": "https://itwiki.kr/w/%EC%84%9C%EC%9A%B8_%EC%A7%80%ED%95%98%EC%B2%A0_8%ED%98%B8%EC%84%A0", "note": "IT위키(이용자 편집 위키, 보조 자료), 2026-09-29 편집본 (역 순서: 잠실 814–석촌–송파–가락시장–문정–장지 819)"},
+    {"title": "잠실↔남양주 단 27분! 8호선 별내선, 8월 10일 개통", "url": "https://mediahub.seoul.go.kr/archives/2011685", "note": "내 손안에 서울(서울특별시), 2024-07-11 (8호선 환승: 2호선 잠실·3호선 가락시장·9호선 석촌)"},
+    {"title": "“어서와 K-때밀이는 처음이지?”…찜질방·세신숍에 반한 외국인들", "url": "https://v.daum.net/v/VIncRw6bJU", "note": "매일경제(다음 뉴스), 2026-03-29. 2026-12-28에는 기사 본문을 다시 열지 못해, 저널 2026-11-15 글에서 확인해 둔 내용(파크하비오 직원에게 양머리 접는 법을 배우는 외국인 손님)만 옮겼다"}
+  ]
+}
