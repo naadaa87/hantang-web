@@ -1,0 +1,13 @@
+{
+  "pillar": "culture",
+  "related": ["regions", "history", "bath-types", "first-visit"],
+  "sources": [
+    {"title": "행정안전부 「생활 목욕장업」 인허가 공공데이터", "url": "https://www.data.go.kr/", "note": "행정안전부 (공공데이터포털), 당사 목록 data/places.min.json 의 2026-10-31 기준 자료로 2026-12-29 직접 집계"},
+    {"title": "행정동별 주민등록 인구 및 세대현황", "url": "https://jumin.mois.go.kr/statMonth.do", "note": "행정안전부 주민등록 인구통계, 2026년 11월 말 기준 (2026-12-29 확인)"},
+    {"title": "부산에 '목욕 특별시' 만든다…목욕탕 덕후의 새 실험", "url": "https://www.newsis.com/view/NISX20261224_0003922856", "note": "뉴시스, 2026-12-25"},
+    {"title": "Busan couple documents Korea's bathhouse heritage", "url": "https://www.koreatimes.co.kr/lifestyle/trends/20250219/busan-couple-documents-koreas-bathhouse-heritage", "note": "The Korea Times, 2025-02-19"},
+    {"title": "<목욕탕 해부학: BUSAN>목욕탕으로 부산을 읽다", "url": "https://heypop.kr/?p=137127", "note": "헤이팝 (heyPOP, 디자인프레스), 2026-05-18"},
+    {"title": "[사우나+웰니스]① 뜨거워야 ‘시원~’하다", "url": "https://bravo.etoday.co.kr/view/atc_view/19515", "note": "브라보 마이 라이프 (이투데이), 2026-07-09"},
+    {"title": "Preserving Korea's declining bathhouse culture: As fewer people bathe outside of their homes, spaces are changing", "url": "https://www.koreajoongangdaily.com/2020/01/06/koreanHeritage/Preserving-Koreas-declining-bathhouse-culture-As-fewer-people-bathe-outside-of-their-homes-spaces-are-changing/3072275.html", "note": "Korea JoongAng Daily, 2020-01-06 (국립민속박물관 보고서 인용)"}
+  ]
+}
