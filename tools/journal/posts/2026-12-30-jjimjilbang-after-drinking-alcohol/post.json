@@ -1,0 +1,18 @@
+{
+  "pillar": "howto",
+  "related": ["health-safety", "etiquette", "overnight", "phrases"],
+  "sources": [
+    {"title": "영업자 준수사항", "url": "https://www.ddm.go.kr/health/contents.do?key=1317", "note": "서울 동대문구 보건소(수정일 표시 없음), 2026-12-30 확인 (공중위생관리법 시행규칙 별표 4 목욕장업자 준수사항의 요약: '음주 등으로 목욕장의 정상적인 이용이 곤란하다고 인정되는 자'를 출입시켜서는 안 됨, 발한실 안과 밖에 붙이는 주의사항 게시문의 '술을 마신 후 2시간 이내의 사람'. 법령 원문은 직접 보지 않음)"},
+    {"title": "대법원 2010. 2. 11. 선고 2009도9807 판결 [업무상과실치사·공중위생관리법위반]", "url": "https://www.law.go.kr/%ED%8C%90%EB%A1%80/(2009%EB%8F%849807)", "note": "국가법령정보센터(법제처), 2026-12-30 확인 (2007년 6월 찜질방 발한실 사망 사건: 뒷문으로 나가 술을 더 마시고 몰래 들어온 손님, 부검 혈중알코올농도 0.270%, 원심 파기환송. 환송 뒤 결과는 찾지 못함)"},
+    {"title": "춘천지방법원 2008. 9. 19. 선고 2007고단1210 판결", "url": "https://www.nepla.ai/case/%EC%B6%98%EC%B2%9C%EC%A7%80%EB%B0%A9%EB%B2%95%EC%9B%90/2007%EA%B3%A0%EB%8B%A81210", "note": "네플라(판결문 게시), 2026-12-30 확인 (같은 사건의 1심: 피해자 35세, 탈수증과 고체온증으로 사망, 업주와 종업원 유죄)"},
+    {"title": "춘천지방법원 2009. 8. 28. 선고 2008노690 판결", "url": "https://www.nepla.ai/case/%EC%B6%98%EC%B2%9C%EC%A7%80%EB%B2%95/2008%EB%85%B8690", "note": "네플라(판결문 게시), 2026-12-30 확인 (같은 사건의 항소심: 오후 7시부터 다음 날 7시까지 종업원 한 명이 카운터와 청소를 맡음, 출입 금지 규정은 당사자의 건강·안전도 보호한다는 판단, 유죄. 이 판결은 대법원에서 파기됨)"},
+    {"title": "찜질방에서 수면 중 사망한 피해자의 과실 등을 참작하여 찜질방을 운영하고 있던 피고인에 대하여 벌금형을 선고한 사례", "url": "https://www.scourt.go.kr/portal/dcboard/DcNewsViewAction.work?gubun=44&seqnum=7276", "note": "대한민국 법원 '전국법원 주요판결', 대구지방법원 2010-08-24 게시 (음주 뒤 숯가마에서 자다 숨진 사건. 숯가마 안에서 잠을 자지 말라는 안내판과 음주 뒤 이용 금지 규칙이 있었음. 선고일·벌금 액수는 게시문에 없음)"},
+    {"title": "Characteristics of sauna deaths in Korea in relation to different blood alcohol concentrations", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6097023/", "note": "Forensic Science, Medicine, and Pathology 14(3), 2018 (국립과학수사연구원·서울대 의대 연구진: 2008~2015년 부검 31,123건 가운데 찜질방 사우나실 사망 103건, 혈중 알코올 검출 81건·0.08% 이상 76건, 엎드린 자세 35/76 대 2/27)"},
+    {"title": "Death in sauna", "url": "https://pubmed.ncbi.nlm.nih.gov/18471223/", "note": "Journal of Forensic Sciences 53(3), 2008, 초록 (핀란드 1990~2002년 사우나 사망: 절반이 음주 상태, 취한 사람을 사우나에 혼자 두지 말라는 권고)"},
+    {"title": "Alcohol and sauna bathing: effects on cardiac rhythm, blood pressure, and serum electrolyte and cortisol concentrations", "url": "https://pubmed.ncbi.nlm.nih.gov/1588256/", "note": "Journal of Internal Medicine 231(4), 1992, 초록 (건강한 남성 10명: 과음 뒤 사우나에서 수축기 혈압 136 → 113mmHg, 술 없이 한 사우나는 기준선 유지)"},
+    {"title": "어제 술 마셨다면 오늘 사우나는 금물…혈압 뚝·심장 부담 [헬스픽]", "url": "https://www.seoul.co.kr/news/life/health-news/2026/12/20/20261220500074", "note": "서울신문, 2026-12-20 (가톨릭대 서울성모병원 인용: 알코올은 대부분 간에서 분해되고 땀·호흡으로 나가는 양은 극히 일부. 분해에 수 시간에서 하루, 탈수 상태에서 혈관 확장·혈압 저하·어지럼·심장 부담은 기사 자체 서술)"},
+    {"title": "[Seoul] Dongdaemun SPAREX Jjimjilbang Sauna Admission Ticket", "url": "https://www.seoultravelpass.com/en/products/1496-seoul-dongdaemun-sparex-jjimjilbang-sauna-admission-ticket", "note": "Seoul Travel Pass(예매 플랫폼 판매 페이지, 보조 자료), 2026-12-30 확인 (유의사항 5번 술·음식 반입 금지, 8번 'excessive drinker' 입장 제한. 입장을 거절당했을 때의 환불 안내는 없음)"},
+    {"title": "119 safety report center aids foreign nationals, Koreans abroad", "url": "https://www.korea.net/NewsFocus/Society/view?articleId=304396", "note": "Korea.net(해외문화홍보원), 2026-12-10 (소방청 119안전신고센터: 12월 10일부터 영어·중국어·일본어 온라인 신고 접수)"},
+    {"title": "보신각에서 여는 '붉은 양의 해'…제야의 종 타종행사", "url": "https://mediahub.seoul.go.kr/archives/2020492", "note": "서울시 '내 손안에 서울', 2026-12-28 게시·12-30 수정 (지하철 1~8호선 서울교통공사 구간·9호선·우이신설선·신림선 막차가 종착역에 새벽 2시 도착하도록 연장, 12월 31일 밤 11시부터 1호선 종각역 무정차 통과)"}
+  ]
+}
