@@ -1,0 +1,136 @@
+{
+  "pillar": "spot",
+  "related": [
+    "hot-springs",
+    "hot-spring-trips",
+    "families",
+    "tattoos"
+  ],
+  "sources": [
+    {
+      "title": "테르메덴",
+      "url": "https://termeden.com/",
+      "note": "테르메덴 공식 홈페이지 첫 화면, 2027-01-01 열람 (판매 상품: 하이시즌 풀앤스파권 26.12.1~27.3.1·주중/주말 구분 없음, 하이시즌 오후권 오후 2시 입장, Winter All Day Spa 패키지는 실내외 풀+온천대욕장+찜질스파·대여료 별도. 요금은 글자가 아니라 그림이라 읽지 못함. 하단 운영사 표기 애경자산관리(주) 이천지점, 문의 031-645-2000)"
+    },
+    {
+      "title": "테르메덴 소개",
+      "url": "https://termeden.com/ak_termeden_intro.html",
+      "note": "테르메덴 공식 홈페이지 소개, 2027-01-01 열람 (이름은 독일어 Therme와 Eden을 합친 말, 실내외 모든 풀은 100% 천연 온천수, 인피니티 풀·마운틴 슬라이드·유아 슬라이드, 카라반 30동)"
+    },
+    {
+      "title": "테르메덴 부대시설",
+      "url": "https://termeden.com/poolspa_convenience.html",
+      "note": "테르메덴 공식 홈페이지 부대시설, 2027-01-01 열람 (하이시즌 26.12.01~27.03.01 대여료: 비치타올 5,000원·구명조끼 6,000원, 수영복 매장은 판매만 하고 대여 불가)"
+    },
+    {
+      "title": "테르메덴 이용안내",
+      "url": "https://termeden.com/poolspa_infomation_use.html",
+      "note": "테르메덴 공식 홈페이지 이용안내. 2027-01-01에 받은 것은 2026-12-23 저장본이며 '사이트 점검 중' 화면만 있어 영업시간·복장 규정·휴장일을 공식 문서로 확인하지 못했다"
+    },
+    {
+      "title": "테르메덴",
+      "url": "https://www.ktriptips.com/kor/tourspot/128870",
+      "note": "K-Trip Tips에 실린 한국관광공사 관광정보(국문), 최초 등록 2006-03-27·최종 수정 2026-11-06 (개장일 2006년 1월 14일, 쉬는 날 매주 화·수요일, 이용시간·요금은 시즌별로 달라 홈페이지 참조, 주차 무료, 풀&스파 문의 031-645-2000)"
+    },
+    {
+      "title": "Termeden Spa & Resort (테르메덴)",
+      "url": "https://ktriptips.com/eng/tourspot/583142",
+      "note": "K-Trip Tips에 실린 한국관광공사 관광정보(영문), 갱신 2026-12-29 (독일식 온천 리조트 모델, 바데풀 지름 30m·수심 120cm, 쉬는 날 없음·연중무휴, 주차 무료, 주소 984 Sasil-ro, Moga-myeon, Icheon-si)"
+    },
+    {
+      "title": "Termeden Spa & Resort (테르메덴)",
+      "url": "https://english.visitkorea.or.kr/enu/SI/SI_EN_3_1_1_1.jsp?cid=583142",
+      "note": "한국관광공사 VisitKorea 영문판, 2027-01-01 열람·수정일 표시 없음 (연중무휴, 요금·시간은 시즌별, 바데풀에 물 분사 마사지, 주차 무료)"
+    },
+    {
+      "title": "★LIVE★ 이천 테르메덴 풀앤스파 종일권",
+      "url": "https://nol.yanolja.com/leisure/10391303",
+      "note": "NOL(야놀자) 입장권 판매 페이지에 실린 운영사 이용안내, 2027-01-01 열람·유효기간 2026.12.01~2027.03.01·판매 종료 (수영복 필수·수영모는 필수 아님, 36개월 미만 무료·증빙서류·방수 기저귀, 음료와 껍질 벗긴 과일 반입 가능·유리 용기 불가, ONE-KEY 후불 정산, 찜질복 대여 5,000원, 주차 무료)"
+    },
+    {
+      "title": "Icheon Termeden Spa Discount Ticket",
+      "url": "https://www.trazy.com/experience/detail/icheon-termeden-spa-discount-ticket",
+      "note": "Trazy 영문 입장권 판매 페이지, 2027-01-01 열람·9~11월 상품 (스파에서는 수영복 착용, 음식물 반입 금지, ONE-KEY 결제, 36개월 미만 무료, 150cm 미만 어린이 구명조끼)"
+    },
+    {
+      "title": "\"비행기 타고 독일 온천 여행 갈 필요 없네\"... 직경 30m 원형 바데풀 갖춘 13만 평 힐링 온천탕",
+      "url": "https://www.ardentnews.co.kr/news/articleView.html?idxno=22674",
+      "note": "아던트뉴스, 2026-12-09 (하이시즌 2026-12-01~2027-03-01 요금: 종일권 대인 55,000·소인 45,000, 오후권 29,000, 야간권 25,000, 온천대욕장 18,000. 구역별 영업시간: 실내 월~목 09~19·금~일 09~21, 실외 09~18·09~20, 찜질 11~19·10~21, 온천대욕장 09~20·09~22)"
+    },
+    {
+      "title": "바데풀 수압 마사지부터 온천대욕장까지… 가족과 떠나는 숲속 스파 여행지",
+      "url": "https://www.balpumnews.com/travel/icheon-termeden-spa-3",
+      "note": "발품뉴스, 2026-12-28 (같은 요금·영업시간, 대인은 중학생 이상·소인은 36개월~초등학생, 찜질복 대여 5,000원, 수영모는 필수 아님, 1.4m 미만 어린이 구명조끼, 사전 구매 할인, 8203·26-1·26-10번 버스 태루미앞 하차 도보 약 7분)"
+    },
+    {
+      "title": "\"지름 30m 원형 탕에 몸 담그면 숲이 통째로 보여요\"… 국내 첫 독일식으로 문 연 겨울 온천 명소",
+      "url": "https://www.ardentnews.co.kr/news/articleView.html?idxno=23182",
+      "note": "아던트뉴스, 2026-12-20 (매주 화·수요일 휴장, 수영복과 함께 수영모·야구모자·두건 중 하나 착용)"
+    },
+    {
+      "title": "\"지하 1200m에서 끌어올린 온천수\"… 숲속 인피니티풀까지 갖춘 국내 최초 독일식 온천",
+      "url": "https://www.balpumnews.com/travel/icheon-termeden-spa-2",
+      "note": "발품뉴스, 2026-12-18 (같은 요금, 수영복과 수영모·야구모자·두건 착용)"
+    },
+    {
+      "title": "“물레 앞에서 숲속 온천까지”…7~8시간 이천 겨울 당일치기",
+      "url": "https://www.news-wa.com/article/travel/tour-korea/2026/12/29/20261229500109",
+      "note": "뉴스와, 2026-12-30 (매주 화·수요일 클린데이 휴장, 수영복·수영모 필수, 1.4m 미만 어린이 구명조끼. 요금은 종일권 대인 49,000·소인 40,000원 등 다른 값을 적어 본문에는 쓰지 않았다)"
+    },
+    {
+      "title": "AK레저, 복합 휴양 공간 ‘테르메덴’ 오픈…“호텔급 어매니티 구비한 카라반도 마련”",
+      "url": "https://www.kukinews.com/article/view/kuk201907160290",
+      "note": "쿠키뉴스, 2019-07-17, 애경그룹 자료 인용 (2006년 개장, 2013년 AK레저 인수, 2019년 재단장, 실외 3,966㎡→12,231㎡, 카라반 30동)"
+    },
+    {
+      "title": "'수도권 워터파크 역사를 새로 쓰다' 확 새로워진 이천 테르메덴",
+      "url": "https://www.sportsseoul.com/news/read/795709",
+      "note": "스포츠서울, 2019-07-24 (2019년 7월 재단장 개장, 서울에서 자동차로 1시간 30분)"
+    },
+    {
+      "title": "\"일본 갈 돈으로 여기 갑니다\"... 지하 800m에서 끌어올린 한국 최초 독일식 온천",
+      "url": "https://www.ardentnews.co.kr/news/articleView.html?idxno=9207",
+      "note": "아던트뉴스, 2025-12-12 게시·2026-12-09 갱신 (서울에서 약 60km, 남이천IC에서 사실로를 따라 2km)"
+    },
+    {
+      "title": "이천 테르메덴, 5천 평 규모 100% 천연온천수와 10여 종 수치료 바데풀 즐기기",
+      "url": "https://www.telltrip.com/domestic-travel/icheon-termeden-german-style-thermal-spa/",
+      "note": "여행을 말하다, 2026-01-17 게시·2026-06-12 수정 (실내 수온 40℃·실외 바데풀 38℃ 안팎, 서울에서 차로 1시간, 서울고속버스터미널에서 이천행 버스)"
+    },
+    {
+      "title": "경기도 이천 테르메덴, 3배 확장된 실외 공간과 10여 종 수치료 시설 갖춘 독일식 온천스파",
+      "url": "https://www.telltrip.com/domestic-travel/icheon-thermeden-forest-hot-spring-resort/",
+      "note": "여행을 말하다, 2026-01-31 게시·2026-06-12 수정 (주말·공휴일 강남역 직행 셔틀 언급. 시간표가 없고 다른 출처로 확인하지 못함)"
+    },
+    {
+      "title": "[겨울 → 봄, 2월 충전 여행] ② [회복] 이천·여주 온기와 미식",
+      "url": "https://gnews.gg.go.kr/news/news_detail.do?SchMonth=&SchYear=&number=202602121004034308C049&page=1&s_code=C049",
+      "note": "경기도뉴스포털(경기도청), 2026-02-12 (이천 쌀밥 거리는 테르메덴에서 19km·차로 약 22분)"
+    },
+    {
+      "title": "테르메덴",
+      "url": "https://xn--ok0b236bp0a.com/place/8441",
+      "note": "여기유(장소 정보 사이트, 보조 자료), 2024년 8월 등록 (찜질스파: 소금방·황토방·맥반석방·편백나무방, 남녀 온천대욕탕·노천탕)"
+    },
+    {
+      "title": "수도권 전철 경강선",
+      "url": "https://itwiki.kr/w/%EC%88%98%EB%8F%84%EA%B6%8C_%EC%A0%84%EC%B2%A0_%EA%B2%BD%EA%B0%95%EC%84%A0",
+      "note": "IT위키(이용자 편집 위키, 보조 자료), 2027-01-01 편집본 (판교 K409~이천 K417~여주, 판교에서 신분당선 환승)"
+    },
+    {
+      "title": "평택시 8203번 직행좌석버스 노선",
+      "url": "https://info.koreacharts.com/citybus/route/GGB228000425/contents.html",
+      "note": "코리아차트(국토교통부 TAGO 자료 재게시, 보조 자료), 갱신 2026-12-18 (안성종합버스터미널~이천터미널, 이천역 다음 정류장 태루미앞, 첫차 05:00·막차 21:00)"
+    },
+    {
+      "title": "이천 → 서울경부 고속버스 시간표",
+      "url": "https://braindetox.kr/bus/icheon/seoul-gyeongbu/",
+      "note": "브레인디톡스(국토교통부 TAGO 자료 재게시, 보조 자료), 시간표 기준일 2026-12-28 (하루 16회, 1시간, 우등 7,300원·심야우등 8,700원)"
+    },
+    {
+      "title": "Termeden Spa Discount & Essentials 2026: What to Bring!",
+      "url": "https://www.trvlogue.com/en/icheon-termeden-winter-spa-guide",
+      "note": "Trvlogue(방문자 블로그·제휴 링크 포함, 보조 자료), 2026-12-21 (하이시즌 12/1~3/1 현장 요금이 위 기사와 같고 온라인 예매가 더 싸다는 서술)"
+    }
+  ]
+}
